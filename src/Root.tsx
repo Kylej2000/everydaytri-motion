@@ -1,21 +1,20 @@
-import {Composition, Folder, type CalculateMetadataFunction} from 'remotion';
-import {loadAudio, type AudioManifest} from './audio/manifest';
+import {Composition, Folder} from 'remotion';
 import './brand/fonts';
 import {ContactSheet, sheetSize} from './components/ContactSheet';
 import cadenceDemo from '../content/CadenceDemo.json';
+import firstBikeWorkout from '../content/FirstBikeWorkout.json';
 import {CadenceDemo} from './videos/cadence-demo/CadenceDemo';
 import {cadenceDemoSchema, type CadenceDemoProps} from './videos/cadence-demo/schema';
 import {DURATION} from './videos/cadence-demo/timeline';
 import {Loops} from './videos/library/Loops';
 import {CourseSheet, DataSheet, DiagramSheet} from './videos/library/Sheets';
-
-type WithAudio = CadenceDemoProps & {manifest?: AudioManifest | null};
-
-const withAudio: CalculateMetadataFunction<WithAudio> = async ({props}) => ({
-  props: {...cadenceDemoSchema.parse(props), manifest: await loadAudio('CadenceDemo')},
-});
+import {withAudio} from './videos/register';
+import {WorkoutVideo} from './videos/workout/WorkoutVideo';
+import {workoutVideoSchema, type WorkoutVideoProps} from './videos/workout/schema';
+import {DURATION as WORKOUT_DURATION} from './videos/workout/timeline';
 
 const SHEET = Array.from({length: 15}, (_, i) => Math.min(DURATION - 1, i * 31 + 8));
+const WORKOUT_SHEET = [30, 110, 150, 200, 262, 292, 330, 385, 455, 560, 640, 730, 768, 880, 1010];
 
 export const Root: React.FC = () => (
   <>
@@ -29,7 +28,7 @@ export const Root: React.FC = () => (
         height={1920}
         schema={cadenceDemoSchema}
         defaultProps={cadenceDemo}
-        calculateMetadata={withAudio}
+        calculateMetadata={withAudio('CadenceDemo', cadenceDemoSchema)}
       />
       {/* Render frame 0 as a still: one image of the whole video. Needs the full duration so frames can be frozen. */}
       <Composition
@@ -44,6 +43,30 @@ export const Root: React.FC = () => (
         {...sheetSize(SHEET.length)}
         schema={cadenceDemoSchema}
         defaultProps={cadenceDemo}
+      />
+      <Composition
+        id="FirstBikeWorkout"
+        component={WorkoutVideo}
+        durationInFrames={WORKOUT_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+        schema={workoutVideoSchema}
+        defaultProps={workoutVideoSchema.parse(firstBikeWorkout)}
+        calculateMetadata={withAudio('FirstBikeWorkout', workoutVideoSchema)}
+      />
+      <Composition
+        id="FirstBikeWorkoutSheet"
+        component={(props: WorkoutVideoProps) => (
+          <ContactSheet frames={WORKOUT_SHEET}>
+            <WorkoutVideo {...props} audio={false} />
+          </ContactSheet>
+        )}
+        durationInFrames={WORKOUT_DURATION}
+        fps={30}
+        {...sheetSize(WORKOUT_SHEET.length)}
+        schema={workoutVideoSchema}
+        defaultProps={workoutVideoSchema.parse(firstBikeWorkout)}
       />
     </Folder>
     <Folder name="Library">

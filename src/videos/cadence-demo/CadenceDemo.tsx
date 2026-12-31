@@ -1,10 +1,10 @@
 import {AbsoluteFill, Sequence} from 'remotion';
 import {AudioBed} from '../../audio/AudioBed';
 import {spokenWords, type AudioManifest} from '../../audio/manifest';
-import {SplitWipe, WIPE_FRAMES} from '../../brand/SplitWipe';
-import {color} from '../../brand/tokens';
-import {EndCard} from '../../components/EndCard';
-import {Subtitles} from '../../components/Subtitles';
+import {SplitWipe, WIPE_FRAMES} from './original/brand/SplitWipe';
+import {color} from './original/brand/tokens';
+import {EndCard} from './original/components/EndCard';
+import {Subtitles} from './original/components/Subtitles';
 import {CompareScene} from './Compare';
 import {GraphScene} from './Graph';
 import {HookScene} from './Hook';

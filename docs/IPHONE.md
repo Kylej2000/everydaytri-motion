@@ -25,24 +25,26 @@ No pull request yet? Ask Claude to open one.
 ## Watch or download it
 
 1. On the finished run's page, scroll down to **Artifacts**.
-2. Tap `EverydayTri-CadenceDemo-final.mp4`. It is a plain video file, not a zip.
+2. Tap `EverydayTri-FirstBikeWorkout-final.mp4`. It is a plain video file, not a zip.
 3. If Safari asks, tap **Download**. The file goes to the **Files** app, in **Downloads**.
 4. Open it in Files, tap **Share**, then **Save Video**. It is now in Photos, ready to post.
 
-`EverydayTri-CadenceDemo-overview.jpg` is one image showing the whole video, handy for a quick look.
+`EverydayTri-FirstBikeWorkout-overview.jpg` is one image showing the whole video, handy for a quick look.
 
 Files are kept for 14 days. You can always render again.
 
 ## Change the words or numbers
 
-1. Open `content/CadenceDemo.json` in the repository.
+1. Open `content/FirstBikeWorkout.json` in the repository.
 2. Tap the pencil to edit. Change text inside the quote marks only, or a number.
 3. Tap **Commit changes**.
 4. Render a **draft** to check it, then a **final**.
 
-`*` at the start of a headline line makes it teal. If text is too long or a number is out of range, the render stops and names the problem.
+Words after a `*` in a headline are coral. If text is too long or a number is out of range, the render stops and names the problem.
 
-If you change the two cadences, update `graphTitle` too: "A third less" is only true for 60 and 90.
+Change `minutes`, `rounds` or `rpe` in the `workout` part and the graph, tiles and total update themselves. Two things are plain text, so change them too if the session changes: "30 minutes" in `promise`, and the narration in `content/FirstBikeWorkout.audio.json`.
+
+To make a run or swim version, ask Claude: the same template draws all three sports.
 
 ## Ask Claude for something new
 

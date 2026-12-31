@@ -1,0 +1,23 @@
+{
+  "voice": {
+    "voiceId": "",
+    "modelId": "eleven_multilingual_v2",
+    "stability": 0.5,
+    "similarityBoost": 0.75,
+    "speed": 1
+  },
+  "narration": [
+    {"id": "hook", "startSeconds": 0.2, "text": "Training for your first triathlon? Try this simple thirty-minute bike session."},
+    {"id": "warm-up", "startSeconds": 5.8, "text": "Start with eight minutes of easy cycling."},
+    {"id": "main-set", "startSeconds": 9.2, "text": "Then complete three rounds of three minutes at a moderate effort, followed by two minutes easy. You should be working, but always in control."},
+    {"id": "cool-down", "startSeconds": 20.3, "text": "Finish with seven minutes of relaxed cycling."},
+    {"id": "summary", "startSeconds": 25.2, "text": "No power meter, no complicated numbers. Just thirty minutes of structured training."},
+    {"id": "save", "startSeconds": 31.6, "text": "Save this workout for your next ride."}
+  ],
+  "music": {
+    "prompt": "Warm, modern electronic underscore for a sports education film. Soft analogue pads, muted steady percussion around 90 BPM, gently lifting energy between 9 and 20 seconds, then relaxing. Confident, friendly, uncluttered, clean ending.",
+    "durationSeconds": 35,
+    "volume": 0.4
+  },
+  "effects": []
+}

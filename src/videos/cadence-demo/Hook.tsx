@@ -1,11 +1,11 @@
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Airflow} from '../../athletes/Airflow';
-import {Cyclist} from '../../athletes/Cyclist';
-import {Road} from '../../athletes/Road';
-import {Backdrop} from '../../brand/Backdrop';
-import {BrandBug} from '../../brand/Logo';
-import {safe, video} from '../../brand/tokens';
-import {Hook} from '../../components/Type';
+import {Airflow} from './original/athletes/Airflow';
+import {Cyclist} from './original/athletes/Cyclist';
+import {Road} from './original/athletes/Road';
+import {Backdrop} from './original/brand/Backdrop';
+import {BrandBug} from './original/brand/Logo';
+import {safe, video} from './original/brand/tokens';
+import {Hook} from './original/components/Type';
 import {BIKE, wheelDegrees} from '../../motion/cycling';
 import {settle} from '../../motion/ease';
 import type {CadenceDemoProps} from './schema';

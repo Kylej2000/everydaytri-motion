@@ -16,9 +16,9 @@ const Wheel: React.FC<{readonly at: {x: number; y: number}; readonly angle: numb
   const samples = 5;
   return (
     <g transform={`translate(${at.x} ${at.y})`}>
-      <circle r={r - 13} fill="none" stroke="#1E2D33" strokeWidth={26} />
+      <circle r={r - 13} fill="none" stroke={color.carbon} strokeWidth={26} />
       <circle r={r - 2} fill="none" stroke={color.carbonLight} strokeWidth={3} />
-      <circle r={r - 26 - rim / 2} fill="none" stroke={color.carbon} strokeWidth={rim} />
+      <circle r={r - 26 - rim / 2} fill="none" stroke="#24313A" strokeWidth={rim} />
       <circle r={r - 27} fill="none" stroke={color.carbonLight} strokeWidth={2.5} />
       <circle r={inner} fill="none" stroke={color.carbonLight} strokeWidth={2.5} />
       <g opacity={1 / samples + 0.12}>
@@ -32,11 +32,10 @@ const Wheel: React.FC<{readonly at: {x: number; y: number}; readonly angle: numb
           </g>
         ))}
       </g>
-      {/* Rim marks: three arcs, one long, echoing the split bars */}
-      <g transform={`rotate(${angle})`} fill="none" stroke={color.teal} strokeWidth={9} opacity={0.95}>
-        <path d={arc(r - 26 - rim / 2, 0, 44 + shutter)} />
-        <path d={arc(r - 26 - rim / 2, 130, 152 + shutter)} />
-        <path d={arc(r - 26 - rim / 2, 235, 268 + shutter)} />
+      {/* Two coral rim marks make the wheel's speed readable */}
+      <g transform={`rotate(${angle})`} fill="none" stroke={color.coral} strokeWidth={10}>
+        <path d={arc(r - 26 - rim / 2, 0, 38 + shutter)} />
+        <path d={arc(r - 26 - rim / 2, 180, 218 + shutter)} />
       </g>
       <circle r={22} fill={color.carbonLight} />
       <circle r={9} fill={color.mist} />
@@ -51,8 +50,10 @@ export const BikeWheels: React.FC<{readonly angle: number; readonly blur: number
   </>
 );
 
-/** Triathlon frame, fork, saddle and cockpit. Deep tubes, no brand marks. */
-export const BikeFrame: React.FC = () => (
+export type Cockpit = 'aero' | 'road';
+
+/** Frame, fork, saddle and handlebar. `aero` has triathlon extensions; `road` is the drop bar most beginners own. */
+export const BikeFrame: React.FC<{readonly cockpit?: Cockpit}> = ({cockpit = 'aero'}) => (
   <g>
     {/* Fork */}
     <path d="M424 -474 L476 -468 C500 -360 560 -190 612 -78 L590 -66 C534 -160 462 -330 424 -474 Z" fill={color.frame} />
@@ -69,21 +70,37 @@ export const BikeFrame: React.FC = () => (
     <path d="M-142 -528 L396 -566 L397 -556 L-139 -517 Z" fill={color.frameLight} />
     {/* Head tube */}
     <path d="M376 -582 L432 -588 L480 -462 L420 -450 Z" fill={color.frame} />
-    {/* Split bars on the down tube */}
-    <g transform="translate(118 -148) rotate(-52.5)" fill={color.teal}>
-      <path d="M0 -18 L96 -18 L90 -9 L-6 -9 Z" />
-      <path d="M-9 -4 L170 -4 L164 5 L-15 5 Z" />
-      <path d="M-18 10 L112 10 L106 19 L-24 19 Z" />
+    {/* Brand divider on the down tube */}
+    <g transform="translate(118 -148) rotate(-52.5)">
+      <rect x={0} y={-8} width={84} height={16} rx={8} fill={color.teal} />
+      <rect x={94} y={-8} width={84} height={16} rx={8} fill={color.coral} />
+      <rect x={188} y={-8} width={84} height={16} rx={8} fill={color.chalk} />
     </g>
     {/* Saddle */}
     <path d="M-268 -716 C-236 -724 -180 -712 -128 -706 C-84 -702 -30 -704 4 -696 C6 -684 -10 -678 -40 -678 L-150 -676 C-210 -676 -262 -686 -268 -716 Z" fill={color.carbonLight} />
-    {/* Base bar, stem and aero extensions */}
+    {cockpit === 'road' ? <RoadBar /> : <AeroBar />}
+  </g>
+);
+
+const AeroBar: React.FC = () => (
+  <g>
     <path d="M372 -604 L436 -608 L438 -580 L378 -574 Z" fill={color.carbonLight} />
     <path d="M404 -604 L520 -596 C556 -592 566 -566 560 -540 L538 -540 C540 -560 534 -570 512 -572 L404 -580 Z" fill={color.carbonLight} />
     <path d="M330 -606 C340 -616 420 -616 436 -606 L432 -594 L336 -594 Z" fill={color.carbonLight} />
     <path d="M400 -608 L560 -618 C612 -624 640 -650 676 -690 L692 -678 C660 -632 624 -604 564 -600 L400 -592 Z" fill={color.carbonLight} />
-    {/* Bottle between the arms' line and the frame */}
-    <path d="M150 -300 L262 -446 L306 -412 L194 -266 Z" fill={color.tealInk} />
+  </g>
+);
+
+/** Stem, drop bar and brake hood. */
+const RoadBar: React.FC = () => (
+  <g>
+    <path d="M372 -604 L436 -608 L438 -580 L378 -574 Z" fill={color.carbonLight} />
+    <path d="M392 -628 L500 -640 L504 -612 L396 -598 Z" fill={color.carbonLight} />
+    <path d="M498 -626 L566 -632 C628 -634 640 -574 606 -532 C584 -506 548 -494 498 -492" fill="none" stroke={color.carbonLight} strokeWidth={25} strokeLinecap="round" />
+    <path d="M498 -626 L566 -632 C628 -634 640 -574 606 -532 C584 -506 548 -494 498 -492" fill="none" stroke={color.frameLight} strokeWidth={5} strokeLinecap="round" opacity={0.6} transform="translate(-3 -6)" />
+    {/* Brake lever hangs from the hood */}
+    <path d="M640 -652 C668 -628 666 -572 636 -520 L626 -526 C648 -572 646 -616 624 -636 Z" fill={color.frameLight} />
+    <path d="M552 -644 C590 -652 616 -662 634 -690 C644 -702 660 -696 658 -680 C654 -640 632 -616 588 -612 L556 -614 Z" fill={color.carbon} />
   </g>
 );
 
@@ -92,9 +109,9 @@ const Crank: React.FC<{readonly angle: number; readonly far?: boolean}> = ({angl
   return (
     <g>
       <g transform={`rotate(${angle})`}>
-        <path d="M-17 6 L-12 -170 A12 12 0 0 1 12 -170 L17 6 Z" fill={far ? '#2A3B41' : color.mist} />
+        <path d="M-17 6 L-12 -170 A12 12 0 0 1 12 -170 L17 6 Z" fill={far ? '#3A4851' : color.mist} />
       </g>
-      <rect x={p.x - 38} y={p.y - 5} width={76} height={15} rx={6} fill={far ? '#2A3B41' : color.slate} />
+      <rect x={p.x - 38} y={p.y - 5} width={76} height={15} rx={6} fill={far ? '#3A4851' : color.slate} />
     </g>
   );
 };

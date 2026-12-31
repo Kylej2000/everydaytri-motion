@@ -1,54 +1,69 @@
 /**
- * EverydayTri design tokens. Every colour, size and safe area in the studio
- * comes from here, so a brand change is a change to this one file.
+ * EverydayTri design tokens. Every colour, size, margin and safe area comes
+ * from here, so a brand change is a change to this one file.
+ *
+ * Colours and measurements were read from the pixels of the brand reference
+ * video (docs/BRAND.md says how). Do not add a colour that is not derived from it.
  */
 export const color = {
   // Surfaces, darkest first
-  ink: '#070D10',
-  deep: '#0B1417',
-  panel: '#101D21',
-  line: '#22353B',
-  // Teal: the brand accent
-  teal: '#12A594',
-  tealLight: '#4FD3C2',
-  tealDeep: '#0C5D56',
-  tealInk: '#0A302F',
+  ink: '#161E25',
+  base: '#1E2830',
+  panel: '#2D373E',
+  line: '#4F5960',
+  // Coral: the emphasis colour
+  coral: '#F0663B',
+  coralLight: '#FFA383',
+  coralDeep: '#8A4835',
+  coralInk: '#473230',
+  // Teal: the second colour
+  teal: '#4CB5BA',
+  tealLight: '#9ADDE0',
+  tealDeep: '#256D76',
+  tealInk: '#1E3840',
   // Text
-  chalk: '#F4F7F6',
-  mist: '#A9BABC',
-  slate: '#6B8085',
-  // Second data colour (heart rate, warnings). Validated against teal for colour blindness.
-  copper: '#C9773A',
-  // Athlete planes: a printed, three-tone figure rather than a cartoon
-  skin: '#CBD5D1',
-  skinShade: '#93A5A5',
-  skinFar: '#5D7074',
-  skinFarShade: '#4A5C60',
-  suit: '#1F4349',
-  suitShade: '#16323A',
-  suitFar: '#142B31',
-  suitFarShade: '#10232A',
-  carbon: '#1A272C',
-  carbonLight: '#3B5057',
-  frame: '#2C4149',
-  frameLight: '#5B747C',
+  chalk: '#F2F5F8',
+  mist: '#BAC3C9',
+  slate: '#7E8A92',
+  // Athlete planes: a printed, flat-toned figure rather than a cartoon
+  skin: '#DDE4E6',
+  skinShade: '#A2AFB5',
+  skinFar: '#75858D',
+  skinFarShade: '#5F6F77',
+  suit: '#2B7680',
+  suitShade: '#1F5A64',
+  suitFar: '#1D4750',
+  suitFarShade: '#183B44',
+  shoe: '#F2F5F8',
+  shoeShade: '#C3CBD0',
+  shoeFar: '#87949B',
+  shoeFarShade: '#6A7880',
+  carbon: '#10171C',
+  carbonLight: '#5E6E77',
+  frame: '#4A5C66',
+  frameLight: '#93A3AB',
 } as const;
 
-/** Five training zones as one teal ramp: effort reads as brightness. */
-export const zoneRamp = ['#1C4A4B', '#176A67', '#12857B', '#23AD9B', '#7FE0D2'] as const;
+/** Effort from easy to all out: teal is easy, coral is hard, everywhere in the brand. */
+export const zoneRamp = ['#2F7F88', '#4CB5BA', '#FFA383', '#F0663B', '#C23E17'] as const;
 
 export const video = {width: 1080, height: 1920, fps: 30} as const;
 
 /**
- * Keep text and data inside this box. Reels, TikTok and Facebook cover the
- * edges with their own buttons, captions and account names.
+ * Keep words inside this box. Reels, TikTok and Facebook cover the edges with
+ * their own buttons, captions and account names. Above `railTop` there are no
+ * buttons on the right, so headlines may use the full margin width there.
  */
-export const safe = {top: 230, bottom: 420, left: 80, right: 130} as const;
+export const safe = {top: 230, bottom: 420, left: 80, right: 130, railTop: 880} as const;
+
+/** The reference grid: 80 px margins, logo at 255, headline from 330. */
+export const grid = {left: 80, width: 920, logoTop: 250, headlineTop: 336} as const;
 
 export const type = {
-  hero: 132,
-  title: 92,
-  lead: 52,
+  hero: 112,
+  title: 104,
+  statement: 76,
+  lead: 50,
   body: 44,
   label: 34,
   small: 30,

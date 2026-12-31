@@ -43,8 +43,8 @@ export const HeartRate: React.FC<{readonly bpm: number; readonly width?: number}
     <Metric label="Heart rate" value={String(Math.round(bpm))} unit="bpm">
       <svg width={width} height={height}>
         <linearGradient id={id}>
-          <stop offset="0" stopColor={color.copper} stopOpacity={0} />
-          <stop offset="0.5" stopColor={color.copper} />
+          <stop offset="0" stopColor={color.coral} stopOpacity={0} />
+          <stop offset="0.5" stopColor={color.coral} />
         </linearGradient>
         <path d={d} fill="none" stroke={`url(#${id})`} strokeWidth={4} strokeLinejoin="round" />
       </svg>

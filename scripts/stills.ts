@@ -1,8 +1,10 @@
 /**
  * Quick look at single frames, without rendering a video.
  *   npm run stills -- CadenceDemo --frames 0,60,120 --scale 0.5
+ * --content <file.json> tries different content without changing the video.
  */
 import {openBrowser, renderStill, selectComposition} from '@remotion/renderer';
+import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {browserExecutable, bundleStudio, chromiumOptionsFor, contentFor, flag, root} from './lib';
 
@@ -16,7 +18,8 @@ const [serveUrl, puppeteerInstance] = await Promise.all([
   bundleStudio(),
   openBrowser('chrome', {browserExecutable, chromiumOptions: chromiumOptionsFor(id)}),
 ]);
-const inputProps = contentFor(id);
+const content = flag('content');
+const inputProps = content ? (JSON.parse(readFileSync(content, 'utf8')) as Record<string, unknown>) : contentFor(id);
 const composition = await selectComposition({serveUrl, id, inputProps, puppeteerInstance});
 await Promise.all(
   frames.map(async (frame) => {

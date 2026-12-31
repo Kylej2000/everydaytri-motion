@@ -1,21 +1,23 @@
 # Narration, music and sound effects
 
-The demo currently uses a **free placeholder soundtrack** made by code. Nothing has been bought from ElevenLabs.
+Both videos currently use a **free placeholder soundtrack** made by code. Nothing has been bought from ElevenLabs.
 
 ## How it works
 
 1. `content/<Video>.audio.json` says what to speak, what music to make, and when.
 2. The **Generate audio (ElevenLabs)** workflow lists what it would buy. It stops there unless you type `SPEND`.
 3. The audio is saved in `public/audio/<Video>/`, with the time of every spoken word.
-4. The next render picks it up: narration plays, music dips under speech, and subtitles follow the words.
+4. The next render picks it up: narration plays, music dips under speech, and the voice lines start at the times in the script. `CadenceDemo` also shows subtitles; `FirstBikeWorkout` does not, because its words are already on screen.
 
 ## When you are ready
 
 1. **Add your key.** In Safari: repository **Settings → Secrets and variables → Actions → New repository secret**. Name it `ELEVENLABS_API_KEY` and paste the key from your ElevenLabs account. GitHub hides it from then on, including from you. Set a credit limit on the key in ElevenLabs if your plan offers it.
-2. **Choose a voice.** Put its ID in `voiceId` in `content/CadenceDemo.audio.json`.
+2. **Choose a voice.** Put its ID in `voiceId` in `content/FirstBikeWorkout.audio.json`.
 3. **Check the plan.** **Actions → Generate audio (ElevenLabs) → Run workflow**, leaving *confirm* empty. The run summary shows how many characters and seconds it would buy.
 4. **Generate.** Run it again with `SPEND` in *confirm*.
 5. **Render** the video as usual.
+
+`FirstBikeWorkout` is ready to buy: 425 characters of speech in six timed lines and 35 seconds of music. To pay for the voice only, change `music` to `null`; the placeholder soundtrack then goes too.
 
 ## What protects your credits and key
 

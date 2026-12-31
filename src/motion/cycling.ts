@@ -35,6 +35,42 @@ export const pedalLeg = (crankDeg: number, hip: Vec = BIKE.hip): LegPose => {
   return {hip, knee: solveJoint(hip, ankle, BIKE.thigh, BIKE.shank, 1), ankle, pedal, pitch};
 };
 
+/** Upper body on a road bike with hands on the brake hoods. */
+export const HOODS = {
+  torso: 498,
+  upperArm: 298,
+  forearm: 252,
+  wrist: {x: 548, y: -662},
+} as const;
+
+export type RiderPose = {shoulder: Vec; elbow: Vec; wrist: Vec; head: Vec; headPitch: number};
+
+/** Aero position: forearms on the pads, back flat. */
+export const AERO_POSE: RiderPose = {
+  shoulder: BIKE.shoulder,
+  elbow: BIKE.elbow,
+  wrist: BIKE.wrist,
+  head: add(BIKE.shoulder, {x: 192, y: -78}),
+  headPitch: 7,
+};
+
+/**
+ * Hands on the hoods. `load` 0 is relaxed and more upright; 1 is working, a
+ * little lower with softer elbows. The hands never move, so the pose can glide
+ * between efforts. The elbow is solved from the arm bones.
+ */
+export const hoodsPose = (load: number): RiderPose => {
+  const lean = -36 + 5 * load;
+  const shoulder = add(BIKE.hip, polar(lean, HOODS.torso));
+  return {
+    shoulder,
+    elbow: solveJoint(shoulder, HOODS.wrist, HOODS.upperArm, HOODS.forearm, -1),
+    wrist: HOODS.wrist,
+    head: add(shoulder, {x: 138 + 8 * load, y: -150 + 8 * load}),
+    headPitch: 4,
+  };
+};
+
 /** Which muscles work, 0-1, at a crank angle. Simplified from published EMG patterns. */
 export const pedalMuscles = (crankDeg: number) => {
   const p = crankDeg / 360;

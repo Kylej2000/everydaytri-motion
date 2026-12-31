@@ -9,7 +9,7 @@ import {crankDegrees, wheelDegrees} from '../../motion/cycling';
 export const Loops: React.FC = () => {
   const t = useCurrentFrame() / useVideoConfig().fps;
   return (
-    <AbsoluteFill style={{backgroundColor: color.deep}}>
+    <AbsoluteFill style={{backgroundColor: color.base}}>
       <svg viewBox="-1100 -460 2200 1040" width={1080} height={510} style={{position: 'absolute', top: 60}}>
         <Swimmer phase={t * 0.6} seconds={t} />
       </svg>

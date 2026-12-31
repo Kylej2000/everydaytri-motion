@@ -1,11 +1,11 @@
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Cyclist} from '../../athletes/Cyclist';
-import {Backdrop} from '../../brand/Backdrop';
-import {BrandBug} from '../../brand/Logo';
-import {text} from '../../brand/fonts';
-import {color, safe, type, video} from '../../brand/tokens';
-import {CadenceDial} from '../../components/Metrics';
-import {Headline} from '../../components/Type';
+import {Cyclist} from './original/athletes/Cyclist';
+import {Backdrop} from './original/brand/Backdrop';
+import {BrandBug} from './original/brand/Logo';
+import {text} from './original/brand/fonts';
+import {color, safe, type, video} from './original/brand/tokens';
+import {CadenceDial} from './original/components/Metrics';
+import {Headline} from './original/components/Type';
 import {pedalPushKg} from '../../data/physics';
 import {crankDegrees, wheelDegrees} from '../../motion/cycling';
 import {progress} from '../../motion/ease';

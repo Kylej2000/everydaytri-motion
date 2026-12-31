@@ -7,8 +7,9 @@ on:
       video:
         description: Which video
         type: choice
-        default: CadenceDemo
+        default: FirstBikeWorkout
         options:
+          - FirstBikeWorkout
           - CadenceDemo
       confirm:
         description: Type SPEND to use ElevenLabs credits. Leave empty for a free plan.

@@ -1,9 +1,9 @@
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
-import {Backdrop} from '../../brand/Backdrop';
-import {BrandBug} from '../../brand/Logo';
-import {color, safe} from '../../brand/tokens';
-import {LineChart, type Point} from '../../charts/LineChart';
-import {Copy, Headline} from '../../components/Type';
+import {Backdrop} from './original/brand/Backdrop';
+import {BrandBug} from './original/brand/Logo';
+import {color, safe} from './original/brand/tokens';
+import {LineChart, type Point} from './original/charts/LineChart';
+import {Copy, Headline} from './original/components/Type';
 import {pedalPushKg} from '../../data/physics';
 import {drive, progress} from '../../motion/ease';
 import {Footnote} from './Compare';

@@ -88,7 +88,7 @@ export const LineChart: React.FC<{
       {markers.map((m) => (
         <g key={m.label} opacity={m.show}>
           <line x1={px(m.x)} x2={px(m.x)} y1={py(m.y)} y2={py(y[0])} stroke={color.mist} strokeWidth={2} strokeDasharray="9 7" />
-          <circle cx={px(m.x)} cy={py(m.y)} r={15 * m.show} fill={m.fill} stroke={color.deep} strokeWidth={5} />
+          <circle cx={px(m.x)} cy={py(m.y)} r={15 * m.show} fill={m.fill} stroke={color.base} strokeWidth={5} />
           <text x={px(m.x)} y={py(m.y) + (m.dy ?? -36)} textAnchor={m.anchor ?? 'start'} fill={color.chalk} style={{...text.data, fontSize: 64}}>
             {m.label}
           </text>

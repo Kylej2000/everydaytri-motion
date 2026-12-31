@@ -1,0 +1,13 @@
+{
+  "source": "placeholder",
+  "tracks": [
+    {
+      "id": "placeholder",
+      "kind": "music",
+      "file": "audio/FirstBikeWorkout/placeholder.mp3",
+      "startSeconds": 0,
+      "durationSeconds": 35,
+      "volume": 0.9
+    }
+  ]
+}

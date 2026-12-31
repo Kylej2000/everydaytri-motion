@@ -3,7 +3,7 @@
  *   npm run render -- CadenceDemo --quality draft    540 x 960, small file, for checking on a phone
  *   npm run render -- CadenceDemo --quality final    1080 x 1920, for posting
  */
-import {renderMedia, renderStill, getCompositions} from '@remotion/renderer';
+import {getCompositions, renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import {execFileSync} from 'node:child_process';
 import {appendFileSync, mkdirSync, statSync} from 'node:fs';
 import {availableParallelism} from 'node:os';
@@ -25,10 +25,12 @@ const started = Date.now();
 const inputProps = contentFor(id);
 const chromiumOptions = chromiumOptionsFor(id);
 const serveUrl = await bundleStudio();
-const compositions = await getCompositions(serveUrl, {inputProps, browserExecutable, chromiumOptions});
-const composition = compositions.find((c) => c.id === id);
-if (!composition) throw new Error(`No video called "${id}". Available: ${compositions.map((c) => c.id).join(', ')}`);
-const sheet = compositions.find((c) => c.id === `${id}Sheet`);
+// List without content first: each video's content only fits its own schema
+const ids = (await getCompositions(serveUrl, {browserExecutable, chromiumOptions})).map((c) => c.id);
+if (!ids.includes(id)) throw new Error(`No video called "${id}". Available: ${ids.join(', ')}`);
+const select = (which: string) => selectComposition({serveUrl, id: which, inputProps, browserExecutable, chromiumOptions});
+const composition = await select(id);
+const sheet = ids.includes(`${id}Sheet`) ? await select(`${id}Sheet`) : null;
 
 mkdirSync(path.join(root, 'out'), {recursive: true});
 const name = `EverydayTri-${id}-${quality}`;

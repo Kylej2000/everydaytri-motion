@@ -1,19 +1,12 @@
-import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2';
+import sora from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2';
 import {cancelRender, continueRender, delayRender} from 'remotion';
 
-/**
- * Archivo, bundled from npm so renders never wait on a font server.
- * One family does everything: its width axis (62-125%) separates wide
- * headlines from condensed data.
- */
-export const fontFamily = 'Archivo Studio';
+/** Sora, the typeface of the brand reference, bundled from npm so renders never wait on a font server. */
+export const fontFamily = 'Sora Studio';
 
 if (typeof document !== 'undefined') {
-  const handle = delayRender('Loading Archivo');
-  const face = new FontFace(fontFamily, `url(${archivo}) format('woff2')`, {
-    weight: '100 900',
-    stretch: '62% 125%',
-  });
+  const handle = delayRender('Loading Sora');
+  const face = new FontFace(fontFamily, `url(${sora}) format('woff2')`, {weight: '100 800'});
   face
     .load()
     .then(() => {
@@ -24,16 +17,14 @@ if (typeof document !== 'undefined') {
 }
 
 export const text = {
-  /** Wide and heavy: headlines, wordmark */
-  display: {fontFamily, fontWeight: 800, fontStretch: '118%', letterSpacing: '-0.025em'},
-  /** Normal width: sentences */
-  body: {fontFamily, fontWeight: 500, fontStretch: '100%', letterSpacing: '-0.005em'},
-  /** Condensed, equal-width digits: numbers that change every frame */
-  data: {
-    fontFamily,
-    fontWeight: 700,
-    fontStretch: '78%',
-    fontVariantNumeric: 'tabular-nums',
-    letterSpacing: '-0.02em',
-  },
+  /** Uppercase headlines: heavy and very tight */
+  display: {fontFamily, fontWeight: 800, letterSpacing: '-0.055em', textTransform: 'uppercase'},
+  /** Uppercase second line under a headline, at natural width */
+  statement: {fontFamily, fontWeight: 800, letterSpacing: '-0.01em', textTransform: 'uppercase'},
+  /** Small spaced-out uppercase labels */
+  label: {fontFamily, fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase'},
+  /** Sentences */
+  body: {fontFamily, fontWeight: 600, letterSpacing: '-0.02em'},
+  /** Numbers, with equal-width digits so they do not jump as they change */
+  data: {fontFamily, fontWeight: 800, letterSpacing: '-0.05em', fontVariantNumeric: 'tabular-nums'},
 } as const;

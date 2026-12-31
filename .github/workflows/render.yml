@@ -6,8 +6,9 @@ on:
       video:
         description: Which video
         type: choice
-        default: CadenceDemo
+        default: FirstBikeWorkout
         options:
+          - FirstBikeWorkout
           - CadenceDemo
       quality:
         description: draft is a small file for checking, final is for posting
@@ -37,7 +38,7 @@ concurrency:
 
 env:
   # The video rendered automatically after a push
-  VIDEO: ${{ inputs.video || 'CadenceDemo' }}
+  VIDEO: ${{ inputs.video || 'FirstBikeWorkout' }}
   QUALITY: ${{ inputs.quality || 'draft' }}
 
 jobs:

@@ -32,15 +32,15 @@ export const DataSheet: React.FC = () => {
   const power = sampleRide.map((s) => [s.minute, s.watts] as const);
   return (
     <AbsoluteFill>
-      <Backdrop liftY="40%" />
+      <Backdrop />
       <BrandBug />
-      <div style={{position: 'absolute', left: safe.left, top: 230, width: 900, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '26px 60px'}}>
+      <div style={{position: 'absolute', left: safe.left, top: 330, width: 900, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '26px 60px'}}>
         <HeartRate bpm={valueAt(heart, minute)} />
         <Power watts={valueAt(power, minute)} threshold={THRESHOLD_WATTS} />
         <Cadence rpm={88} />
         <Pace secondsPerUnit={368} />
       </div>
-      <div style={{position: 'absolute', left: safe.left, top: 868}}>
+      <div style={{position: 'absolute', left: safe.left, top: 960}}>
         <LineChart
           width={900}
           height={420}
@@ -51,13 +51,13 @@ export const DataSheet: React.FC = () => {
           xTitle="Minutes"
           yTitle="Heart rate, bpm"
           progress={p}
-          series={[{id: 'bpm', points: heart, stroke: color.copper}]}
+          series={[{id: 'bpm', points: heart, stroke: color.coral}]}
         />
       </div>
-      <div style={{position: 'absolute', left: safe.left, top: 1310}}>
+      <div style={{position: 'absolute', left: safe.left, top: 1386}}>
         <TimeInZones width={900} delay={20} shares={timeInZones(sampleRide.map((s) => s.bpm), THRESHOLD_BPM, HEART_ZONES)} />
       </div>
-      <Note top={1668}>Simulated workout, for testing the charts</Note>
+      <Note top={1744}>Simulated workout, for testing the charts</Note>
     </AbsoluteFill>
   );
 };
@@ -72,17 +72,17 @@ export const DiagramSheet: React.FC = () => {
   const leg = pedalLeg(crank);
   return (
     <AbsoluteFill>
-      <Backdrop liftY="45%" />
+      <Backdrop />
       <BrandBug />
-      <div style={{position: 'absolute', top: 244, left: safe.left}}>
-        <Headline lines={['Where the', 'push happens']} size={104} />
+      <div style={{position: 'absolute', top: 336, left: safe.left}}>
+        <Headline lines={['Where the', '*push happens']} size={104} />
       </div>
-      <svg width={1080} height={690} viewBox="-1150 -1180 2300 1470" style={{position: 'absolute', top: 470, left: 0}}>
+      <svg width={1080} height={690} viewBox="-1150 -1180 2300 1470" style={{position: 'absolute', top: 540, left: 0}}>
         <Cyclist crank={crank} />
         <Callout at={[(BIKE.hip.x + leg.knee.x) / 2 + 20, (BIKE.hip.y + leg.knee.y) / 2 - 30]} to={[620, -470]} label="Quads" show={progress(frame, 16, 20)} k={2.13} />
         <Callout at={[BIKE.hip.x - 70, BIKE.hip.y - 10]} to={[-440, -620]} label="Glutes" show={progress(frame, 24, 20)} k={2.13} />
       </svg>
-      <div style={{position: 'absolute', left: safe.left - 10, top: 1170, display: 'flex', alignItems: 'center', gap: 40}}>
+      <div style={{position: 'absolute', left: safe.left - 10, top: 1236, display: 'flex', alignItems: 'center', gap: 40}}>
         <PedalClock angle={crank} size={410} reveal={progress(frame, 8, 30)} />
         <div style={{width: 380}}>
           <Copy delay={20} size={48} tone="chalk">
@@ -90,7 +90,7 @@ export const DiagramSheet: React.FC = () => {
           </Copy>
         </div>
       </div>
-      <Subtitles words={SAMPLE_WORDS} bottom={260} />
+      <Subtitles words={SAMPLE_WORDS} bottom={230} />
     </AbsoluteFill>
   );
 };
@@ -99,14 +99,14 @@ const COURSE = [0, 12, 30, 22, 60, 118, 164, 150, 96, 70, 104, 142, 88, 40, 26, 
 
 export const CourseSheet: React.FC = () => (
   <AbsoluteFill>
-    <Backdrop liftY="50%" />
+    <Backdrop />
     <BrandBug />
-    <div style={{position: 'absolute', top: 244, left: safe.left}}>
-      <Headline lines={['Know the hills', 'before race day']} size={104} />
+    <div style={{position: 'absolute', top: 336, left: safe.left}}>
+      <Headline lines={['Know the hills', '*before race day']} size={104} />
     </div>
-    <div style={{position: 'absolute', top: 480}}>
+    <div style={{position: 'absolute', top: 560}}>
       <CourseRelief points={COURSE} width={1080} height={1000} />
     </div>
-    <Note top={1490}>Example 40 km course, not a real race</Note>
+    <Note top={1560}>Example 40 km course, not a real race</Note>
   </AbsoluteFill>
 );

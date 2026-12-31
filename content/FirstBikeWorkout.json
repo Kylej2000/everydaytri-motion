@@ -1,0 +1,24 @@
+{
+  "workout": {
+    "sport": "bike",
+    "warmUp": {"minutes": 8, "effort": "Easy", "rpe": [2, 3]},
+    "rounds": 3,
+    "work": {"minutes": 3, "effort": "Moderate", "rpe": [5, 6]},
+    "recover": {"minutes": 2, "effort": "Easy", "rpe": [2, 3]},
+    "coolDown": {"minutes": 7, "effort": "Easy", "rpe": [2, 3]}
+  },
+  "hookLines": ["Your first", "triathlon", "*bike workout."],
+  "promise": ["30 minutes.", "No power meter needed."],
+  "warmUpTitle": ["1. *Warm up."],
+  "warmUpNote": "Start gently. Gradually build your effort.",
+  "mainTitle": ["2. Build", "*your engine."],
+  "mainNote": "Working harder, but still in control.",
+  "coolDownTitle": ["3. *Cool down."],
+  "coolDownNote": "Finish feeling like you could do a little more.",
+  "summaryTitle": ["Simple. Structured.", "*Built for beginners."],
+  "cardLabel": "Your first triathlon bike workout",
+  "endAction": ["Save this", "*workout."],
+  "endLine": ["Your first triathlon", "starts here."],
+  "url": "everydaytri.com",
+  "audio": true
+}

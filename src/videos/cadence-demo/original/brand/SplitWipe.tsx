@@ -1,5 +1,5 @@
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {drive, progress} from '../motion/ease';
+import {drive, progress} from '../../../../motion/ease';
 import {color} from './tokens';
 
 export const WIPE_FRAMES = 28;

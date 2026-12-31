@@ -1,36 +1,73 @@
-# EverydayTri visual identity
+# EverydayTri design system
 
-**Idea: The Splits.** A triathlon is three legs, so the brand is three bars: swim the shortest, bike the longest, run between them. Together they lean forward and read as an E. The same three bars are the logo, the scene transition, the marks on the kit and wheels, and the closing scene, where swim, bike and run lanes fold down into the logo.
+Everything here was measured from the brand reference video supplied by the owner. That video is the only source of the brand. All values live in `src/brand`, so every video inherits a change made there.
 
-All values are in `src/brand/tokens.ts`.
+## Wordmark
+
+**EveryDay** in white, **Tri** in coral, set in Sora ExtraBold. There is no separate symbol or icon. Use `<Wordmark>`; never retype or redraw it. `<BrandBug>` puts it at its fixed place, 80 px from the left and 250 px from the top.
 
 ## Colour
 
-| Use | Colour |
-| --- | --- |
-| Background | `#070D10` to `#0B1417`, with one soft lift of light |
-| Accent and hero data | Teal `#12A594` |
-| Teal for text and highlights | `#4FD3C2` |
-| Main text | `#F4F7F6` |
-| Secondary text | `#A9BABC` |
-| Second data colour (heart rate, warnings) | Copper `#C9773A` |
+| Use | Token | Value |
+| --- | --- | --- |
+| Emphasis, moderate and hard effort | `coral` | `#F0663B` |
+| Second colour, easy effort | `teal` | `#4CB5BA` |
+| Background | `base` | `#1E2830` |
+| Text | `chalk` | `#F2F5F8` |
+| Cards and resting pills | `panel` | `#2D373E` |
+| Card borders, tracks | `line` | `#4F5960` |
+| Secondary text | `mist` | `#BAC3C9` |
 
-- In a comparison, teal is the point of the story and grey is the baseline.
-- Training zones are one teal ramp: brighter means harder.
-- No glows, neon or rainbow scales.
+Values are the median of solid areas in the video. Compression can move them by a few steps from the original artwork, so if you have the exact brand codes, put them in `tokens.ts`.
+
+- **Teal means easy, coral means working**, in graphs, muscles, tiles and scales alike.
+- Colour is never the only signal: every bar and tile also has words.
+- No glows. The web address button has a flat halo, as in the reference.
+
+## Background
+
+Charcoal, with teal light from the top centre, coral light from the bottom centre, and a fine 1 px line every 4 px. `<Backdrop>` draws it and drifts the light slowly.
 
 ## Type
 
-One family, Archivo. Its width does the work: **wide and heavy** for headlines, normal for sentences, **condensed** for numbers so digits do not jump around as they change.
+One family, Sora, found by comparing letter shapes from the reference with about 60 open typefaces.
 
-## Athletes
+| Style | Setting | Use |
+| --- | --- | --- |
+| `display` | 800, uppercase, −0.055 em | Headlines, 76–112 px |
+| `statement` | 800, uppercase, −0.01 em | The line under a headline, usually teal |
+| `label` | 800, uppercase, +0.14 em | Small chips and labels |
+| `body` | 600, −0.02 em | Sentences, 30 px or larger |
+| `data` | 800, equal-width digits | Numbers |
 
-Three flat tones, like a printed anatomy plate. No drawn faces and no outlines. Working muscles light up in teal in time with the movement. The patterns are simplified for teaching, not measured from a person.
+Highlight part of a headline in coral with `*`: `"1. *Warm up."`. Headlines shrink to fit rather than clip.
+
+## Signature divider
+
+Three rounded bars, teal, coral, white, drawn on from the left. Use `<Divider>`. The same three colours are the stripe on the athletes' kit and the bike frame.
 
 ## Layout
 
-Text stays clear of the top 230, bottom 420, left 80 and right 130 pixels, where the apps put their own buttons and captions. Main headlines are 104 px or larger; nothing is below 30 px.
+- Margins of 80 px, content 920 px wide.
+- Wordmark at 250 px, headline from 336 px.
+- Words stay clear of the top 230 and bottom 420 px. Below 880 px they also stay clear of the right 130 px, where the apps put their buttons.
+
+## Motion
+
+- The background, athlete and graph carry on through every cut. Only the words change.
+- Words fade in 7 frames, then the next headline rises from behind a mask.
+- Everything eases. Nothing bounces.
+
+## Athletes
+
+Flat-toned technical figures with teal kit and coral trim. No drawn faces beyond the profile, no outlines. Working muscles light up in time with the movement: teal for easy, coral for moderate and above. The patterns are simplified for teaching, not measured from a person.
+
+Rhythm and speed do not change with effort, so a video never suggests that harder means a set cadence.
 
 ## Words
 
-Plain English and British spelling, for people doing their first triathlon. Explain a term the first time ("cadence" becomes "pedal turns a minute"). Numbers must be true: calculate them in `src/data/physics.ts`, state the assumptions on screen, and label simulated data as simulated.
+Plain English and British spelling, for people doing their first triathlon. Explain a term the first time. Numbers must be true: build them from data in `src/data`, state assumptions on screen, and label simulated data as simulated.
+
+## The first demo
+
+`CadenceDemo` was made before this design system. It is kept exactly as it was, with its own frozen copy of the old look in `src/videos/cadence-demo/original`. Do not import from there.
