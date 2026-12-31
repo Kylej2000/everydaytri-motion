@@ -1,0 +1,49 @@
+{
+  "name": "everydaytri-motion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EverydayTri video production studio: Remotion, React and TypeScript, rendered in the cloud by GitHub Actions.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "tsx scripts/render.ts",
+    "stills": "tsx scripts/stills.ts",
+    "audio:plan": "tsx scripts/audio/generate.ts",
+    "audio:placeholder": "tsx scripts/audio/placeholder.ts",
+    "lint": "eslint src scripts tests",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm run test"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "6.0.2",
+    "@react-three/fiber": "9.5.0",
+    "@remotion/cli": "4.0.553",
+    "@remotion/media": "4.0.553",
+    "@remotion/three": "4.0.553",
+    "@remotion/zod-types": "4.0.553",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.553",
+    "three": "0.182.0",
+    "zod": "4.6.7",
+    "@remotion/bundler": "4.0.553",
+    "@remotion/renderer": "4.0.553"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.553",
+    "@types/node": "22.20.8",
+    "@types/react": "19.2.7",
+    "@types/three": "0.182.0",
+    "eslint": "9.39.5",
+    "tsx": "4.23.18",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "ws": "8.23.4"
+  }
+}

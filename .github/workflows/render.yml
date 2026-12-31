@@ -1,0 +1,78 @@
+name: Render video
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: Which video
+        type: choice
+        default: CadenceDemo
+        options:
+          - CadenceDemo
+      quality:
+        description: draft is a small file for checking, final is for posting
+        type: choice
+        default: draft
+        options:
+          - draft
+          - final
+  # Every change Claude pushes to a working branch gets a draft automatically
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'src/**'
+      - 'content/**'
+      - 'public/**'
+      - 'scripts/*.ts'
+      - 'package-lock.json'
+      - '.github/workflows/render.yml'
+
+permissions:
+  contents: read
+
+# A newer change replaces a draft that is still rendering
+concurrency:
+  group: render-${{ github.ref }}-${{ inputs.quality || 'auto' }}
+  cancel-in-progress: true
+
+env:
+  # The video rendered automatically after a push
+  VIDEO: ${{ inputs.video || 'CadenceDemo' }}
+  QUALITY: ${{ inputs.quality || 'draft' }}
+
+jobs:
+  render:
+    name: Render
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Reuse the render browser
+        uses: actions/cache@v6
+        with:
+          path: node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: remotion-browser-${{ runner.os }}-
+      - run: npx remotion browser ensure
+      - name: Render
+        run: npm run render -- "$VIDEO" --quality "$QUALITY"
+      # archive: false gives a plain .mp4, so iPhone needs no unzip step
+      - name: Video
+        uses: actions/upload-artifact@v7
+        with:
+          path: out/EverydayTri-${{ env.VIDEO }}-${{ env.QUALITY }}.mp4
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+      - name: Overview image
+        uses: actions/upload-artifact@v7
+        with:
+          path: out/EverydayTri-${{ env.VIDEO }}-overview.jpg
+          archive: false
+          if-no-files-found: ignore
+          retention-days: 14

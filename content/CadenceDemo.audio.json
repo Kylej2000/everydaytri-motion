@@ -1,0 +1,21 @@
+{
+  "voice": {
+    "voiceId": "",
+    "modelId": "eleven_multilingual_v2",
+    "stability": 0.5,
+    "similarityBoost": 0.75,
+    "speed": 1
+  },
+  "narration": [
+    {"id": "hook", "startSeconds": 0.3, "text": "Pedal faster, push less."},
+    {"id": "compare", "startSeconds": 3.4, "text": "Same power, two cadences. Slow pedalling means a heavier push every turn."},
+    {"id": "graph", "startSeconds": 8.3, "text": "Go from sixty to ninety, and each push drops by a third."},
+    {"id": "close", "startSeconds": 13, "text": "Everyday Tri."}
+  ],
+  "music": {
+    "prompt": "Restrained modern electronic underscore for a sports science film. Warm analogue bass, soft muted percussion, 90 BPM, confident and uncluttered, clean ending.",
+    "durationSeconds": 15,
+    "volume": 0.5
+  },
+  "effects": []
+}

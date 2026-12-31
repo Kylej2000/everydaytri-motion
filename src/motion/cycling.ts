@@ -1,0 +1,60 @@
+import {add, polar, rotate, solveJoint, sub, type Vec} from './vec';
+import {burst} from './curves';
+
+/**
+ * Pedalling, in millimetres around the bottom bracket (0,0).
+ * The foot is fixed to the pedal and the knee is solved from it, so the
+ * movement stays correct at any cadence.
+ */
+export const BIKE = {
+  crank: 170,
+  thigh: 430,
+  shank: 425,
+  hip: {x: -185, y: -772},
+  shoulder: {x: 292, y: -916},
+  elbow: {x: 388, y: -634},
+  wrist: {x: 634, y: -690},
+  /** Ankle to pedal axle, measured with the foot flat */
+  foot: {x: 125, y: 95},
+  rearHub: {x: -398, y: -75},
+  frontHub: {x: 600, y: -75},
+  wheel: 336,
+  ground: 261,
+} as const;
+
+/** Toe-down angle of the foot: flattest while pushing, steepest on the way up. */
+export const footPitch = (crankDeg: number) => 20 + 13 * Math.cos(((crankDeg - 285) * Math.PI) / 180);
+
+export type LegPose = {hip: Vec; knee: Vec; ankle: Vec; pedal: Vec; pitch: number};
+
+/** crankDeg: 0 is top of the stroke, 90 is pedal forward. */
+export const pedalLeg = (crankDeg: number, hip: Vec = BIKE.hip): LegPose => {
+  const pedal = polar(crankDeg - 90, BIKE.crank);
+  const pitch = footPitch(crankDeg);
+  const ankle = sub(pedal, rotate(BIKE.foot, pitch));
+  return {hip, knee: solveJoint(hip, ankle, BIKE.thigh, BIKE.shank, 1), ankle, pedal, pitch};
+};
+
+/** Which muscles work, 0-1, at a crank angle. Simplified from published EMG patterns. */
+export const pedalMuscles = (crankDeg: number) => {
+  const p = crankDeg / 360;
+  return {
+    glute: burst(p, 0.2, 0.16),
+    quad: burst(p, 0.13, 0.17),
+    hamstring: burst(p, 0.42, 0.18),
+    calf: burst(p, 0.35, 0.16),
+  };
+};
+
+/** Tiny upper-body sway, twice per turn, so the rider never looks frozen. */
+export const riderSway = (crankDeg: number): Vec => ({
+  x: 0,
+  y: 2.5 * Math.sin((2 * crankDeg * Math.PI) / 180),
+});
+
+export const crankDegrees = (cadence: number, seconds: number, start = 0) => start + cadence * 6 * seconds;
+
+export const wheelDegrees = (kmh: number, seconds: number) =>
+  ((kmh / 3.6) * seconds * 1000 * 180) / (Math.PI * BIKE.wheel);
+
+export const withSway = (v: Vec, crankDeg: number): Vec => add(v, riderSway(crankDeg));

@@ -1,0 +1,25 @@
+import {z} from 'zod';
+
+/** What to say, play and trigger for one video. Lives in content/<id>.audio.json. */
+export const audioScript = z.object({
+  voice: z.object({
+    /** From your ElevenLabs voice library. Empty means narration cannot be generated yet. */
+    voiceId: z.string(),
+    modelId: z.string(),
+    stability: z.number().min(0).max(1),
+    similarityBoost: z.number().min(0).max(1),
+    speed: z.number().min(0.7).max(1.2),
+  }),
+  narration: z.array(z.object({id: z.string().regex(/^[a-z0-9-]+$/), text: z.string().min(1).max(600), startSeconds: z.number().min(0)})),
+  music: z.object({prompt: z.string().min(1).max(2000), durationSeconds: z.number().min(3).max(180), volume: z.number().min(0).max(1)}).nullable(),
+  effects: z.array(
+    z.object({
+      id: z.string().regex(/^[a-z0-9-]+$/),
+      prompt: z.string().min(1).max(450),
+      startSeconds: z.number().min(0),
+      durationSeconds: z.number().min(0.5).max(30),
+      volume: z.number().min(0).max(1),
+    }),
+  ),
+});
+export type AudioScript = z.infer<typeof audioScript>;

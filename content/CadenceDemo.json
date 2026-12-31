@@ -1,0 +1,14 @@
+{
+  "hookLines": ["Pedal", "faster,", "*push less."],
+  "promise": "Cadence, explained in 15 seconds",
+  "watts": 200,
+  "crankMm": 170,
+  "slowRpm": 60,
+  "fastRpm": 90,
+  "compareTitle": ["Same power,", "two cadences"],
+  "graphTitle": ["A third less", "push per turn"],
+  "takeaway": "Your legs work lighter. Your heart works a little harder.",
+  "endLine": "Triathlon training for beginners",
+  "url": "everydaytri.com",
+  "audio": true
+}

@@ -1,0 +1,13 @@
+{
+  "source": "placeholder",
+  "tracks": [
+    {
+      "id": "placeholder",
+      "kind": "music",
+      "file": "audio/CadenceDemo/placeholder.mp3",
+      "startSeconds": 0,
+      "durationSeconds": 15,
+      "volume": 0.9
+    }
+  ]
+}

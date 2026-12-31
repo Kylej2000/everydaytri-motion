@@ -1,0 +1,62 @@
+name: Generate audio (ElevenLabs)
+
+# Manual only. Without the word SPEND it lists what it would buy and stops.
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: Which video
+        type: choice
+        default: CadenceDemo
+        options:
+          - CadenceDemo
+      confirm:
+        description: Type SPEND to use ElevenLabs credits. Leave empty for a free plan.
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: audio
+  cancel-in-progress: false
+
+env:
+  VIDEO: ${{ inputs.video }}
+  CONFIRM: ${{ inputs.confirm }}
+
+jobs:
+  audio:
+    name: Audio
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      # Saves the audio to the branch, so later renders reuse it for free
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Plan (free)
+        # Named shell, so a failed plan is not hidden by the pipe
+        shell: bash
+        run: npm run audio:plan -- "$VIDEO" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Generate (uses credits)
+        if: inputs.confirm == 'SPEND'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: npm run audio:plan -- "$VIDEO" --spend
+      - name: Save audio to the branch
+        # Also after a partial failure: anything already paid for must be kept
+        if: always() && inputs.confirm == 'SPEND'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/audio
+          git diff --cached --quiet && exit 0
+          git commit -m "Add generated audio for $VIDEO"
+          git push
