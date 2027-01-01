@@ -1,3 +1,4 @@
+import {PromoAthletes, PromoDesk, PromoFigures} from './promo/PromoViews';
 import whatIfYouDid from '../content/WhatIfYouDid.json';
 import {STORY_SHEET_FRAMES, WhatIfYouDid, WhatIfYouDidSheet, whatIfYouDidMetadata} from './videos/story/WhatIfYouDid';
 import {whatIfYouDidSchema} from './videos/story/schema';
@@ -224,6 +225,9 @@ export const Root: React.FC = () => (
       <Composition id="StoryViews" component={StoryViews} width={1080} height={1920} fps={30} durationInFrames={180} />
       <Composition id="StoryGear" component={StoryGear} width={1080} height={1920} fps={30} durationInFrames={180} />
       <Composition id="ShotTest" component={ShotTest} width={1080} height={1920} fps={30} durationInFrames={3300} />
+      <Composition id="PromoFigures" component={PromoFigures} width={1080} height={1920} fps={30} durationInFrames={180} />
+      <Composition id="PromoDesk" component={PromoDesk} width={1080} height={1920} fps={30} durationInFrames={180} />
+      <Composition id="PromoAthletes" component={PromoAthletes} width={1080} height={1920} fps={30} durationInFrames={180} />
       <Composition id="Course3D" component={CourseSheet} width={1080} height={1920} fps={30} durationInFrames={150} />
     </Folder>
   </>

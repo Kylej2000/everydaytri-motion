@@ -33,7 +33,7 @@ export const swell = (s: Solid, by: number): Solid => ({...s, ra: s.ra + by, rb:
 
 type Fn = (x: number, y: number, z: number) => number;
 
-const fieldOf = (s: Solid): Fn => {
+export const fieldOf = (s: Solid): Fn => {
   let f: Fn;
   if (s.egg) {
     const [[ux, rx], [uy, ry], [uz, rz]] = s.egg;

@@ -25,7 +25,10 @@ export type Look = {
   readonly noFeet?: boolean;
 };
 
-const arm = (a: Arm, look: Look, detail: boolean): Solid[] => {
+/** The parts of a look that shape a body, without its clothes */
+export type Build = Pick<Look, 'heft' | 'curve'>;
+
+export const arm = (a: Arm, look: Build, detail: boolean): Solid[] => {
   const fat = look.heft;
   const k = 0.97 + fat * 0.34 - look.curve * 0.13;
   const fore = unit(sub(a.wrist, a.elbow));
@@ -70,7 +73,7 @@ const arm = (a: Arm, look: Look, detail: boolean): Solid[] => {
   return out;
 };
 
-const legSolids = (l: Leg, look: Look): Solid[] => {
+export const legSolids = (l: Leg, look: Build): Solid[] => {
   const f = look.heft;
   const k = 0.94 + f * 0.3 + look.curve * 0.06;
   const shin = unit(sub(l.ankle, l.knee));
@@ -88,7 +91,7 @@ const legSolids = (l: Leg, look: Look): Solid[] => {
 };
 
 /** Foot and shoe from the ankle joint, 78 mm above the sole */
-const footSolids = (l: Leg, grow = 0): {upper: Solid[]; sole: Solid[]} => {
+export const footSolids = (l: Leg, grow = 0): {upper: Solid[]; sole: Solid[]} => {
   const side = unit(cross(l.toe, l.top));
   const q = (x: number, y: number, z = 0): V => along(l.ankle, [l.toe, x], [l.top, y], [side, z]);
   const b = (l.bend * Math.PI) / 180;
@@ -110,7 +113,7 @@ const footSolids = (l: Leg, grow = 0): {upper: Solid[]; sole: Solid[]} => {
   };
 };
 
-const torso = (p: Pose, look: Look): Solid[] => {
+export const torso = (p: Pose, look: Build): Solid[] => {
   const f = look.heft;
   const c = look.curve;
   const {low, high, axis} = p;
@@ -130,7 +133,7 @@ const torso = (p: Pose, look: Look): Solid[] => {
   ];
 };
 
-const neckAndHead = (p: Pose, look: Look): Solid[] => {
+export const neckAndHead = (p: Pose, look: Build): Solid[] => {
   const {ear, face, crown, right} = p.head;
   const h = (x: number, y: number, z = 0): V => along(ear, [face, x], [crown, y], [right, z]);
   const f = look.heft;
