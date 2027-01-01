@@ -102,6 +102,15 @@ export const scenery = {
   poolDeck: '#46555D',
   poolDeckNear: '#35434B',
   poolEdge: '#93A3AB',
+  // Running paths: packed earth is charcoal warmed with the brand coral
+  trailFar: '#4C5256',
+  trail: '#4A4546',
+  trailNear: '#4B3B39',
+  trunk: '#14242B',
+  leafFar: '#25505A',
+  leaf: '#1A3E47',
+  leafLit: '#2C6A73',
+  rail: '#3D5660',
 } as const;
 
 /** Effort from easy to all out: teal is easy, coral is hard, everywhere in the brand. */

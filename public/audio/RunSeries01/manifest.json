@@ -1,0 +1,458 @@
+{
+  "source": "elevenlabs",
+  "tracks": [
+    {
+      "id": "narration",
+      "kind": "voice",
+      "file": "audio/RunSeries01/narration.mp3",
+      "startSeconds": 0.25,
+      "durationSeconds": 33.53,
+      "volume": 1,
+      "words": [
+        {
+          "text": "Training",
+          "start": 0.08,
+          "end": 0.4
+        },
+        {
+          "text": "for",
+          "start": 0.44,
+          "end": 0.48
+        },
+        {
+          "text": "your",
+          "start": 0.56,
+          "end": 0.64
+        },
+        {
+          "text": "first",
+          "start": 0.72,
+          "end": 0.88
+        },
+        {
+          "text": "triathlon?",
+          "start": 0.96,
+          "end": 1.72
+        },
+        {
+          "text": "Here's",
+          "start": 1.92,
+          "end": 2.08
+        },
+        {
+          "text": "a",
+          "start": 2.16,
+          "end": 2.24
+        },
+        {
+          "text": "simple",
+          "start": 2.44,
+          "end": 2.64
+        },
+        {
+          "text": "twenty-five-minute",
+          "start": 2.72,
+          "end": 3.52
+        },
+        {
+          "text": "run",
+          "start": 3.6,
+          "end": 3.68
+        },
+        {
+          "text": "workout",
+          "start": 3.76,
+          "end": 4.08
+        },
+        {
+          "text": "to",
+          "start": 4.16,
+          "end": 4.24
+        },
+        {
+          "text": "get",
+          "start": 4.32,
+          "end": 4.4
+        },
+        {
+          "text": "you",
+          "start": 4.44,
+          "end": 4.48
+        },
+        {
+          "text": "started.",
+          "start": 4.56,
+          "end": 5.28
+        },
+        {
+          "text": "And",
+          "start": 5.85,
+          "end": 5.97
+        },
+        {
+          "text": "no,",
+          "start": 6.05,
+          "end": 6.29
+        },
+        {
+          "text": "you",
+          "start": 6.37,
+          "end": 6.53
+        },
+        {
+          "text": "don't",
+          "start": 6.57,
+          "end": 6.77
+        },
+        {
+          "text": "have",
+          "start": 6.85,
+          "end": 6.93
+        },
+        {
+          "text": "to",
+          "start": 7.01,
+          "end": 7.09
+        },
+        {
+          "text": "run",
+          "start": 7.17,
+          "end": 7.25
+        },
+        {
+          "text": "the",
+          "start": 7.33,
+          "end": 7.41
+        },
+        {
+          "text": "whole",
+          "start": 7.53,
+          "end": 7.65
+        },
+        {
+          "text": "thing.",
+          "start": 7.77,
+          "end": 8.37
+        },
+        {
+          "text": "Start",
+          "start": 9.09,
+          "end": 9.21
+        },
+        {
+          "text": "with",
+          "start": 9.29,
+          "end": 9.45
+        },
+        {
+          "text": "five",
+          "start": 9.53,
+          "end": 9.69
+        },
+        {
+          "text": "minutes",
+          "start": 9.77,
+          "end": 10.01
+        },
+        {
+          "text": "of",
+          "start": 10.09,
+          "end": 10.17
+        },
+        {
+          "text": "brisk",
+          "start": 10.21,
+          "end": 10.49
+        },
+        {
+          "text": "walking.",
+          "start": 10.57,
+          "end": 11.29
+        },
+        {
+          "text": "Then",
+          "start": 12.21,
+          "end": 12.33
+        },
+        {
+          "text": "complete",
+          "start": 12.41,
+          "end": 12.73
+        },
+        {
+          "text": "five",
+          "start": 12.81,
+          "end": 13.05
+        },
+        {
+          "text": "rounds",
+          "start": 13.13,
+          "end": 13.37
+        },
+        {
+          "text": "of",
+          "start": 13.45,
+          "end": 13.61
+        },
+        {
+          "text": "one",
+          "start": 13.69,
+          "end": 13.77
+        },
+        {
+          "text": "minute",
+          "start": 13.85,
+          "end": 14.09
+        },
+        {
+          "text": "of",
+          "start": 14.17,
+          "end": 14.25
+        },
+        {
+          "text": "easy",
+          "start": 14.37,
+          "end": 14.49
+        },
+        {
+          "text": "running,",
+          "start": 14.57,
+          "end": 15.09
+        },
+        {
+          "text": "followed",
+          "start": 15.13,
+          "end": 15.37
+        },
+        {
+          "text": "by",
+          "start": 15.49,
+          "end": 15.61
+        },
+        {
+          "text": "two",
+          "start": 15.69,
+          "end": 15.77
+        },
+        {
+          "text": "minutes",
+          "start": 15.85,
+          "end": 16.09
+        },
+        {
+          "text": "of",
+          "start": 16.17,
+          "end": 16.25
+        },
+        {
+          "text": "walking.",
+          "start": 16.61,
+          "end": 17.01
+        },
+        {
+          "text": "Forget",
+          "start": 17.55,
+          "end": 17.79
+        },
+        {
+          "text": "about",
+          "start": 17.87,
+          "end": 18.11
+        },
+        {
+          "text": "pace.",
+          "start": 18.43,
+          "end": 18.803
+        },
+        {
+          "text": "Keep",
+          "start": 19.257,
+          "end": 19.31
+        },
+        {
+          "text": "your",
+          "start": 19.39,
+          "end": 19.47
+        },
+        {
+          "text": "running",
+          "start": 19.63,
+          "end": 19.79
+        },
+        {
+          "text": "comfortable",
+          "start": 19.91,
+          "end": 20.19
+        },
+        {
+          "text": "enough",
+          "start": 20.27,
+          "end": 20.51
+        },
+        {
+          "text": "to",
+          "start": 20.55,
+          "end": 20.59
+        },
+        {
+          "text": "hold",
+          "start": 20.67,
+          "end": 20.75
+        },
+        {
+          "text": "a",
+          "start": 20.83,
+          "end": 20.87
+        },
+        {
+          "text": "conversation.",
+          "start": 20.91,
+          "end": 22.07
+        },
+        {
+          "text": "Finish",
+          "start": 22.61,
+          "end": 22.85
+        },
+        {
+          "text": "with",
+          "start": 22.93,
+          "end": 23.09
+        },
+        {
+          "text": "five",
+          "start": 23.17,
+          "end": 23.41
+        },
+        {
+          "text": "minutes",
+          "start": 23.57,
+          "end": 23.73
+        },
+        {
+          "text": "of",
+          "start": 23.77,
+          "end": 23.81
+        },
+        {
+          "text": "relaxed",
+          "start": 23.89,
+          "end": 24.29
+        },
+        {
+          "text": "walking.",
+          "start": 24.37,
+          "end": 25.13
+        },
+        {
+          "text": "That's",
+          "start": 25.72,
+          "end": 25.96
+        },
+        {
+          "text": "twenty-five",
+          "start": 26.12,
+          "end": 26.52
+        },
+        {
+          "text": "minutes",
+          "start": 26.64,
+          "end": 26.76
+        },
+        {
+          "text": "of",
+          "start": 26.84,
+          "end": 26.92
+        },
+        {
+          "text": "structured",
+          "start": 27,
+          "end": 27.4
+        },
+        {
+          "text": "training,",
+          "start": 27.64,
+          "end": 27.96
+        },
+        {
+          "text": "with",
+          "start": 28.04,
+          "end": 28.12
+        },
+        {
+          "text": "no",
+          "start": 28.24,
+          "end": 28.36
+        },
+        {
+          "text": "pressure",
+          "start": 28.52,
+          "end": 28.68
+        },
+        {
+          "text": "to",
+          "start": 28.76,
+          "end": 28.84
+        },
+        {
+          "text": "run",
+          "start": 28.92,
+          "end": 29
+        },
+        {
+          "text": "continuously.",
+          "start": 29.08,
+          "end": 30.131
+        },
+        {
+          "text": "Save",
+          "start": 30.8,
+          "end": 30.96
+        },
+        {
+          "text": "this",
+          "start": 31.04,
+          "end": 31.2
+        },
+        {
+          "text": "session",
+          "start": 31.44,
+          "end": 31.68
+        },
+        {
+          "text": "and",
+          "start": 32.05,
+          "end": 32.17
+        },
+        {
+          "text": "follow",
+          "start": 32.33,
+          "end": 32.49
+        },
+        {
+          "text": "for",
+          "start": 32.57,
+          "end": 32.65
+        },
+        {
+          "text": "episode",
+          "start": 32.89,
+          "end": 33.13
+        },
+        {
+          "text": "two.",
+          "start": 33.25,
+          "end": 33.61
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "kind": "music",
+      "file": "audio/RunSeries01/music.mp3",
+      "startSeconds": 0,
+      "durationSeconds": 38,
+      "volume": 0.214
+    }
+  ]
+}

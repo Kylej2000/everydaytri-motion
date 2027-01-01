@@ -5,6 +5,7 @@ import {Card} from '../brand/Pills';
 import {color, grid, scenery} from '../brand/tokens';
 import {SwimBlocks, partColor} from '../charts/SwimBlocks';
 import {WorkoutGraph} from '../charts/WorkoutGraph';
+import {moveColor} from '../data/run';
 import type {Series} from '../data/series';
 import {SWIM_PARTS, formatRest, formatSet, swimLengths, swimMetres, type SwimWorkout} from '../data/swim';
 import {formatRpe, totalMinutes, type Workout} from '../data/workout';
@@ -20,7 +21,8 @@ type Row = {readonly name: string; readonly ink: string; /** Side bar, if it is 
 type Shared = {
   readonly series: Series;
   readonly title: readonly string[];
-  readonly note: string;
+  /** One line, or two */
+  readonly note: string | readonly string[];
   /** 0-1: coral edge, for the moment the viewer is asked to save it */
   readonly highlight?: number;
 };
@@ -28,7 +30,7 @@ type Shared = {
 /**
  * The numbered card every episode of every series ends on: the whole workout,
  * made to be screenshotted. Carries its own wordmark, so it still says whose
- * it is when shared alone. Use <SwimCard> or <MinutesCard> to fill it.
+ * it is when shared alone. Use <SwimCard>, <MinutesCard> or <RunCard> to fill it.
  */
 export const SeriesCard: React.FC<Shared & {readonly facts: readonly string[]; readonly graph: React.ReactNode; readonly rows: readonly Row[]; readonly total: string}> = ({series, title, facts, graph, rows, total, note, highlight = 0}) => {
   const frame = useCurrentFrame();
@@ -78,7 +80,7 @@ export const SeriesCard: React.FC<Shared & {readonly facts: readonly string[]; r
           <div style={{...set, fontSize: 60}}>
             Total: <span style={{color: color.coral}}>{total}</span>
           </div>
-          <div style={{...text.body, fontSize: 37, lineHeight: 1.2, color: color.chalk, marginTop: 14}}>{note}</div>
+          <div style={{...text.body, fontSize: 37, lineHeight: 1.2, color: color.chalk, marginTop: 14}}>{typeof note === 'string' ? note : note.map((n) => <div key={n}>{n}</div>)}</div>
         </div>
       </Card>
       <div style={{position: 'absolute', inset: 0, borderRadius: 44, border: `6px solid ${color.coral}`, opacity: highlight}} />
@@ -103,7 +105,41 @@ export const SwimCard: React.FC<Shared & {readonly workout: SwimWorkout}> = ({wo
   );
 };
 
-/** The card for a session measured in minutes: bike, and run when that series starts. */
+/** Work above, recovery below, in the same colours as the graph */
+const ROUND_BAR = `linear-gradient(${color.coral} 64%, transparent 64%, transparent 69%, ${color.teal} 69%)`;
+
+/** The card for a run or a run-walk. Effort is given for the running only: the walking is as easy as it feels. */
+export const RunCard: React.FC<Shared & {readonly workout: Workout; readonly level: string; /** Such as "Run-walk" */ readonly kind: string}> = ({workout, level, kind, ...shared}) => {
+  const frame = useCurrentFrame();
+  const {warmUp, work, recover, coolDown, rounds} = workout;
+  const total = totalMinutes(workout);
+  return (
+    <SeriesCard
+      {...shared}
+      facts={[`${total} minutes`, level, kind]}
+      graph={<WorkoutGraph workout={workout} width={INNER} height={86} minute={total * progress(frame, 10, 26)} grow={(_, i) => progress(frame, 4 + i * 1.5, 16)} names={0} details={0} />}
+      rows={[
+        {name: 'Warm-up', ink: moveColor(warmUp.effort), set: `${warmUp.minutes} min ${warmUp.effort}`, detail: ''},
+        {
+          name: 'Main set',
+          ink: color.coral,
+          bar: ROUND_BAR,
+          set: (
+            <>
+              {rounds} × ({work.minutes} min {work.effort}
+              <br />+ {recover.minutes} min {recover.effort})
+            </>
+          ),
+          detail: `RPE ${formatRpe(work.rpe)}/10`,
+        },
+        {name: 'Cool-down', ink: moveColor(coolDown.effort), set: `${coolDown.minutes} min ${coolDown.effort}`, detail: ''},
+      ]}
+      total={`${total} minutes`}
+    />
+  );
+};
+
+/** The card for a bike session, measured in minutes. */
 export const MinutesCard: React.FC<Shared & {readonly workout: Workout; readonly level: string; /** Where it can be done */ readonly place: string}> = ({workout, level, place, ...shared}) => {
   const frame = useCurrentFrame();
   const {warmUp, work, recover, coolDown, rounds} = workout;
@@ -119,8 +155,7 @@ export const MinutesCard: React.FC<Shared & {readonly workout: Workout; readonly
         {
           name: 'Main set',
           ink: color.coral,
-          // Work above, recovery below, in the same colours as the graph
-          bar: `linear-gradient(${color.coral} 64%, transparent 64%, transparent 69%, ${color.teal} 69%)`,
+          bar: ROUND_BAR,
           set: (
             <>
               {rounds} × ({work.minutes} min {work.effort}

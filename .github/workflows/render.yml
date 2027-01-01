@@ -6,8 +6,9 @@ on:
       video:
         description: Which video
         type: choice
-        default: FirstBikeWorkoutV2
+        default: RunSeries01
         options:
+          - RunSeries01
           - SwimSeries01
           - FirstBikeWorkoutV2
           - FirstBikeWorkout
@@ -40,7 +41,7 @@ concurrency:
 
 env:
   # The video rendered automatically after a push
-  VIDEO: ${{ inputs.video || 'FirstBikeWorkoutV2' }}
+  VIDEO: ${{ inputs.video || 'RunSeries01' }}
   QUALITY: ${{ inputs.quality || 'final' }}
   # Matches the file names in scripts/render.ts
   SIZE: ${{ inputs.quality == 'draft' && 'PREVIEW-540x960' || 'FINAL-1080x1920' }}

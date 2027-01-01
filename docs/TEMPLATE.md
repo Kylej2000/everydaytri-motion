@@ -34,7 +34,7 @@ The approved look, movement and sound of `FirstBikeWorkoutV2`, which is Bike Ser
 - Narration of up to about 33 seconds, because the shared music lasts 38 seconds.
 - The render stops with a plain message if the closing line promises the wrong episode.
 - The render stops with a plain message if the headline says a different number of minutes or rounds from the workout.
-- For swimming, use [the Swim Series template](SWIM.md). There is no 3D runner yet: for running use `src/videos/workout`, the flat template.
+- For swimming, use [the Swim Series template](SWIM.md). For running, use [the Run Series template](RUN.md).
 
 ## What the template is made of
 
@@ -70,6 +70,7 @@ Azimuth 0 is side-on, 90 is head-on and −90 is from behind. Pedalling comes fr
 | `<EffortRoad view workout minute>` | The workout as a landscape: length is time, height is effort |
 | `<TurboRoom view>` with `<TrainerBehind>` and `<TrainerBefore>` | Indoor trainer |
 | `<SwimInPool view at pose stroke>` | A 25 m pool above and under the water, with the swimmer in it. See [SWIM.md](SWIM.md) |
+| `<RunOutdoors view metres surface pose>` and `<RunIndoors>` | A country lane, a tree-lined path or a treadmill, with the runner on it. See [RUN.md](RUN.md) |
 | `<Shade>`, `<Weave>` | Readable text over a busy picture, and the brand texture |
 
 ### Graphics: `src/components`, `src/charts`, `src/brand`

@@ -53,7 +53,7 @@ Change `minutes`, `rounds` or `rpe` in the `workout` part and the graph, tiles a
 
 Leave the `cues` part alone. It tells the video which spoken words start each scene, so scene lengths follow the voice.
 
-To make a run or swim version, ask Claude: the same template draws all three sports.
+To make another bike, swim or run episode, describe the session to Claude: each series has its own template.
 
 ## Ask Claude for something new
 

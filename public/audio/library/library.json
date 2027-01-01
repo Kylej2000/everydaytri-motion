@@ -131,5 +131,35 @@
     "peak": -19.5,
     "source": "ElevenLabs sound effects, made for SwimSeries01",
     "prompt": "Single soft swimmer's hand entering calm water, one small smooth splash, gentle and restrained, short natural tail, no voices"
+  },
+  {
+    "id": "countryside",
+    "use": "Open country in the early morning",
+    "file": "audio/library/countryside.mp3",
+    "seconds": 40,
+    "lufs": -24,
+    "peak": -10.6,
+    "source": "ElevenLabs sound effects, made for RunSeries01",
+    "prompt": "Quiet open countryside in the early morning, very light breeze through leaves, a few distant soft birds, smooth and continuous, calm, no traffic, no voices, no footsteps, no music"
+  },
+  {
+    "id": "run-step",
+    "use": "One running footstep",
+    "file": "audio/library/run-step.mp3",
+    "seconds": 1,
+    "lufs": -33.2,
+    "peak": -10.8,
+    "source": "ElevenLabs sound effects, made for RunSeries01",
+    "prompt": "One single light running footstep, soft cushioned running shoe landing on a smooth country path, close, gentle and short, one step only, no breathing, no voices"
+  },
+  {
+    "id": "walk-step",
+    "use": "One walking footstep",
+    "file": "audio/library/walk-step.mp3",
+    "seconds": 1,
+    "lufs": -45.6,
+    "peak": -21.7,
+    "source": "ElevenLabs sound effects, made for RunSeries01",
+    "prompt": "One single relaxed walking footstep, soft trainer rolling from heel to toe on a smooth country path, close, quiet and short, one step only, no voices"
   }
 ]

@@ -1,0 +1,60 @@
+{
+  "voice": {
+    "voiceId": "EvfUC5EzfWjmoPWebkXG",
+    "modelId": "eleven_v4",
+    "stability": 0.35,
+    "similarityBoost": 0.75,
+    "speed": 1
+  },
+  "narration": [
+    {
+      "id": "narration",
+      "startSeconds": 0.25,
+      "text": "[warmly] [conversational] Training for your first triathlon? Here's a simple twenty-five-minute run workout to get you started.\n\nAnd no, you don't have to run the whole thing.\n\nStart with five minutes of brisk walking.\n\nThen complete five rounds of one minute of easy running, followed by two minutes of walking.\n\nForget about pace. Keep your running comfortable enough to hold a conversation.\n\nFinish with five minutes of relaxed walking.\n\nThat's twenty-five minutes of structured training, with no pressure to run continuously.\n\n[warmly] Save this session and follow for episode two.",
+      "pauses": [
+        {
+          "after": "started.",
+          "seconds": 0.45
+        },
+        {
+          "after": "thing.",
+          "seconds": 0.6
+        },
+        {
+          "after": "walking.",
+          "seconds": 0.8
+        },
+        {
+          "after": "walking.",
+          "seconds": 0.5
+        },
+        {
+          "after": "pace.",
+          "seconds": 0.4
+        },
+        {
+          "after": "conversation.",
+          "seconds": 0.5
+        },
+        {
+          "after": "walking.",
+          "seconds": 0.55
+        },
+        {
+          "after": "continuously.",
+          "seconds": 0.6
+        },
+        {
+          "after": "session",
+          "seconds": 0.25
+        }
+      ]
+    }
+  ],
+  "music": {
+    "prompt": "Premium minimalist sports documentary soundtrack. Warm atmospheric textures, understated organic percussion, subtle rhythmic pulse, soft ambient synth layers and a gentle sense of forward momentum. Modern, sophisticated and quietly motivating. Suitable for an educational endurance sports video. No vocals, no aggressive electronic dance music, no epic cinematic drums, no corporate advertising sound, no dramatic drops. Keep the arrangement sparse enough to sit comfortably underneath spoken narration. Smooth beginning and gentle ending.",
+    "durationSeconds": 38,
+    "volume": 0.3
+  },
+  "effects": []
+}

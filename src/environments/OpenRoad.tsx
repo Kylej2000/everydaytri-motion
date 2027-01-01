@@ -11,7 +11,8 @@ const M = 1000;
 export const ROAD = {left: -900, centre: 2250, right: 5400} as const;
 
 const columns = (step = 15) => Array.from({length: Math.ceil(video.width / step) + 3}, (_, i) => (i - 1) * step);
-const toBase = (pts: readonly {x: number; y: number}[], base: number) => `${pathOf(pts, false)}L${video.width + 30} ${base}L-30 ${base}Z`;
+/** Everything below a skyline, down to `base` */
+export const toBase = (pts: readonly {x: number; y: number}[], base: number) => `${pathOf(pts, false)}L${video.width + 30} ${base}L-30 ${base}Z`;
 
 /** Mountains: so far away that only turning the camera moves them. */
 const range = (view: View, {seed, rise, grain}: {seed: number; rise: number; grain: number}) =>
@@ -23,7 +24,7 @@ const range = (view: View, {seed, rise, grain}: {seed: number; rise: number; gra
   });
 
 /** Land beside the road at a real distance, so nearer layers slide past faster. */
-const bank = (view: View, metres: number, away: number, height: (x: number) => number): Dot[] =>
+export const bank = (view: View, metres: number, away: number, height: (x: number) => number): Dot[] =>
   columns().map((sx) => {
     const d = view.ray(sx);
     const side = d.z < 0 ? -away * M : away * M;

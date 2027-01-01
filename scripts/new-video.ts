@@ -2,6 +2,7 @@
  * Starts a new video from a narrated template. Free: it copies words and settings, and buys nothing.
  *   npm run new:ride -- SecondBikeWorkout
  *   npm run new:swim -- SwimSeries02
+ *   npm run new:run -- RunSeries02
  *   npm run new:swim -- SwimSeries03 --from SwimSeries02
  */
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
@@ -10,14 +11,16 @@ import {followLines, seriesSchema} from '../src/data/series';
 import {flag, root} from './lib';
 
 const TEMPLATES = {
-  ride: {from: 'FirstBikeWorkoutV2', list: 'src/videos/ride/rides.ts', schema: 'rideSchema', guide: 'docs/TEMPLATE.md'},
-  swim: {from: 'SwimSeries01', list: 'src/videos/swim/swims.ts', schema: 'swimSchema', guide: 'docs/SWIM.md'},
+  ride: {from: 'FirstBikeWorkoutV2', list: 'src/videos/ride/rides.ts', schema: 'rideSchema', guide: 'docs/TEMPLATE.md', example: 'SecondBikeWorkout'},
+  swim: {from: 'SwimSeries01', list: 'src/videos/swim/swims.ts', schema: 'swimSchema', guide: 'docs/SWIM.md', example: 'SwimSeries02'},
+  run: {from: 'RunSeries01', list: 'src/videos/run/runs.ts', schema: 'runSchema', guide: 'docs/RUN.md', example: 'RunSeries02'},
 } as const;
-const kind = process.argv[2] === 'swim' ? 'swim' : 'ride';
+const asked = process.argv[2];
+const kind = asked === 'swim' || asked === 'run' ? asked : 'ride';
 const template = TEMPLATES[kind];
 const id = process.argv[3] ?? '';
 const from = flag('from') ?? template.from;
-if (!/^[A-Z][A-Za-z0-9]+$/.test(id) || /Sheet$/.test(id)) throw new Error(`Usage: npm run new:${kind} -- <Name>, in PascalCase, such as ${kind === 'swim' ? 'SwimSeries02' : 'SecondBikeWorkout'}`);
+if (!/^[A-Z][A-Za-z0-9]+$/.test(id) || /Sheet$/.test(id)) throw new Error(`Usage: npm run new:${kind} -- <Name>, in PascalCase, such as ${template.example}`);
 
 const at = (file: string) => path.join(root, file);
 for (const ext of ['json', 'audio.json']) {

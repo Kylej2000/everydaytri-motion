@@ -13,6 +13,7 @@
     "stills": "tsx scripts/stills.ts",
     "new:ride": "tsx scripts/new-video.ts ride",
     "new:swim": "tsx scripts/new-video.ts swim",
+    "new:run": "tsx scripts/new-video.ts run",
     "audio:plan": "tsx scripts/audio/generate.ts",
     "audio:master": "tsx scripts/audio/generate.ts --master",
     "audio:library": "tsx scripts/audio/library.ts",

@@ -4,11 +4,13 @@ import {describe, expect, it} from 'vitest';
 import {SERIES, followLines, followProblem, seriesSchema} from '../src/data/series';
 import {RIDES} from '../src/videos/ride/rides';
 import {rideSchema} from '../src/videos/ride/schema';
+import {RUNS} from '../src/videos/run/runs';
 import {SWIMS} from '../src/videos/swim/swims';
 
 const episodes = [
   ...Object.entries(RIDES).map(([id, v]) => ({id, sport: 'bike' as const, v})),
   ...Object.entries(SWIMS).map(([id, v]) => ({id, sport: 'swim' as const, v})),
+  ...Object.entries(RUNS).map(([id, v]) => ({id, sport: 'run' as const, v})),
 ];
 
 describe('every episode of every series', () => {

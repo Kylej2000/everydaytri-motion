@@ -1,6 +1,6 @@
 # Narration, music and sound effects
 
-`FirstBikeWorkoutV2` and `SwimSeries01` have their finished ElevenLabs sound. It is saved in this repository, so **rendering it again never costs credits**.
+`FirstBikeWorkoutV2`, `SwimSeries01` and `RunSeries01` have their finished ElevenLabs sound. It is saved in this repository, so **rendering it again never costs credits**.
 
 ## What was made
 

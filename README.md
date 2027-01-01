@@ -4,6 +4,7 @@ A video studio for EverydayTri that runs entirely in the cloud. Videos are writt
 
 - **Render and download from your iPhone:** [docs/IPHONE.md](docs/IPHONE.md)
 - **Make another video from the approved template:** [docs/TEMPLATE.md](docs/TEMPLATE.md)
+- **Make the next swim or run episode:** [docs/SWIM.md](docs/SWIM.md), [docs/RUN.md](docs/RUN.md)
 - **Brand rules:** [docs/BRAND.md](docs/BRAND.md)
 - **Narration and music:** [docs/AUDIO.md](docs/AUDIO.md)
 - **Notes for Claude when making a new video:** [CLAUDE.md](CLAUDE.md)
@@ -27,6 +28,7 @@ Output is 1080 × 1920, 30 fps, H.264 with AAC audio, for Instagram Reels, TikTo
 | Hook, headline, effort scale, summary card, subtitles, end card | `src/components` | Text and closing scene |
 | Wordmark, divider, backdrop, chips, pills, cards, colours, type | `src/brand` | The EverydayTri design system |
 | Workout video template | `src/videos/workout` | A 35-second workout video for bike, run or swim, built from one JSON file |
+| Runner in real space | `src/space/Runner3D.tsx`, `src/motion/gait.ts` | Five walking and running cycles that change smoothly and never slide. See [docs/RUN.md](docs/RUN.md) |
 | Narrated ride template | `src/videos/ride` | A documentary-style bike workout. Every cut is timed from the recorded voice |
 | Narration cues, music, ducking, effects | `src/audio` | `cues.ts` finds spoken words, `mix.ts` holds every level, `SoundEffects` plays the shared library |
 | Mastering | `scripts/audio` | Evens out the voice, measures loudness and builds the sound library. Free |
@@ -36,6 +38,7 @@ Output is 1080 × 1920, 30 fps, H.264 with AAC audio, for Instagram Reels, TikTo
 
 | Name | What it is |
 | --- | --- |
+| `RunSeries01` | 37 seconds: Run Series episode 01, a 25-minute first run-walk with Ryan's narration |
 | `SwimSeries01` | 38 seconds: Swim Series episode 01, a 400 m first pool session with Ryan's narration |
 | `FirstBikeWorkoutV2` | 33 seconds: Bike Series episode 01, a 30-minute first ride with Ryan's narration |
 | `FirstBikeWorkout` | 35 seconds: the first version of the same session, kept for comparison |
