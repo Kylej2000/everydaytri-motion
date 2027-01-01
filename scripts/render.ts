@@ -81,6 +81,9 @@ const renderInParts = async () => {
         outputLocation: pictures[part]!,
         separateAudioTo: sounds[part]!,
         forSeamlessAacConcatenation: true,
+        // Film grain is hard to compress. Without a ceiling a minute is over 300 MB, too big for a phone, and looks no better
+        encodingMaxRate: '20M',
+        encodingBufferSize: '30M',
         frameRange: [part * framesPerChunk, Math.min(frames, (part + 1) * framesPerChunk) - 1],
         concurrency: 1,
         onProgress: ({progress}) => {

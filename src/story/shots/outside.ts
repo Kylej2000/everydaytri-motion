@@ -131,7 +131,7 @@ export const longGrass: Make = () => {
     scene,
     at: (t) => {
       const {x, phase} = going(GAITS.steadyRun, t, 0.3);
-      dev.pose(moved(gaitPose(GAITS.steadyRun, phase), [x, 0, 0]), 0.012);
+      dev.pose(moved(gaitPose(GAITS.steadyRun, phase), [x, 0, 0]), 0.0085);
       return {
         eye: {at: [x + 0.55 - t * 0.25, 0.85, 4.1], to: [x + 0.25, 1.22, 0], fov: 41, focus: 4.1, aperture: 42},
         light: {sun: [-0.34, 0.25, -0.9], sunColor: '#FFC07A', sunPower: 1.05, sky: '#8E97A0', ground: '#7A6A4E', air: '#F0CDA2', airSun: '#FFE0A8', haze: 85, rim: 1.1, shadow: {at: [x, 0.7, 0.5], size: 3.4}},
