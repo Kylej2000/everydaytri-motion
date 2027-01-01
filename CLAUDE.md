@@ -13,7 +13,7 @@ Vertical videos (1080 × 1920, 30 fps) for a beginner triathlon brand. The owner
 
 ## Making a new video
 
-For another bike workout with narration, follow `docs/TEMPLATE.md`. `npm run new:ride -- <Name>` copies and registers everything; then edit the two content files. Keep the `music` setting as it is, so the existing recording is reused and only the narration is bought. Scene lengths come from the voice through `cues`, so never set them by hand. For a run or swim session without narration, reuse `src/videos/workout` the same way with `WorkoutVideo`.
+For another bike workout with narration, follow `docs/TEMPLATE.md`. `npm run new:ride -- <Name>` copies and registers everything; then edit the two content files. Keep the `music` setting as it is, so the existing recording is reused and only the narration is bought. Scene lengths come from the voice through `cues`, so never set them by hand. For another Swim Series episode, follow `docs/SWIM.md`: `npm run new:swim -- SwimSeries02`, then edit its two content files. For a run session without narration, reuse `src/videos/workout` the same way with `WorkoutVideo`.
 
 1. For anything else, copy the pattern in `src/videos/workout`: `schema.ts` (what the owner can edit), `timeline.ts` (scene frames), scenes. Build with the parts in `src/brand`, `src/components` and `src/charts`.
 2. Put words and numbers in `content/<Video>.json`. IDs are PascalCase, and the file name matches the composition ID.
@@ -32,5 +32,6 @@ For another bike workout with narration, follow `docs/TEMPLATE.md`. `npm run new
 - Compute sports numbers in `src/data/physics.ts` and test them. Do not invent athlete data.
 - Sound: levels live in `src/audio/mix.ts`, shared effects in `public/audio/library`. Reuse those before buying new ones, and never delete `audio/originals`. Ryan is voice `EvfUC5EzfWjmoPWebkXG`.
 - `src/videos/ride` is the owner's approved, permanent template. `tests/template.test.ts` records its look and sound: never update that snapshot unless the owner asks for a new look.
+- Swim videos: the swimmer is `src/space/swimmerPose.ts` (movement) and `Swimmer3D.tsx` (drawing), the pool is `src/environments/Pool.tsx`. Never show or say breath-holding, hypoxic sets or pushing through breathlessness.
 - `FirstBikeWorkout` is the first version of `FirstBikeWorkoutV2`, kept for comparison. Leave it as it is.
 - ElevenLabs costs money. Never run `--spend` or the audio workflow with `SPEND` unless the owner asks for it in that conversation. The key lives only in GitHub Secrets.

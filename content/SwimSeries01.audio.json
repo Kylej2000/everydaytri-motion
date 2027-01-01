@@ -1,0 +1,56 @@
+{
+  "voice": {
+    "voiceId": "EvfUC5EzfWjmoPWebkXG",
+    "modelId": "eleven_v4",
+    "stability": 0.35,
+    "similarityBoost": 0.75,
+    "speed": 1
+  },
+  "narration": [
+    {
+      "id": "narration",
+      "startSeconds": 0.25,
+      "text": "[warmly] [conversational] New to triathlon swimming? Try this simple four-hundred-metre workout.\n\nYou don't need to swim continuously. We're taking it one length at a time.\n\nStart with four lengths of easy freestyle, resting for twenty to thirty seconds between each.\n\nThen complete eight lengths at a steady, controlled effort, taking the same recovery.\n\nFocus on relaxed breathing and smooth strokes.\n\nFinish with four easy lengths, resting whenever you need to.\n\nThat's four hundred metres of structured swimming.\n\n[warmly] Save this session and follow for episode two.",
+      "pauses": [
+        {
+          "after": "workout.",
+          "seconds": 0.35
+        },
+        {
+          "after": "time.",
+          "seconds": 0.4
+        },
+        {
+          "after": "each.",
+          "seconds": 0.4
+        },
+        {
+          "after": "recovery.",
+          "seconds": 0.35
+        },
+        {
+          "after": "strokes.",
+          "seconds": 0.55
+        },
+        {
+          "after": "to.",
+          "seconds": 0.5
+        },
+        {
+          "after": "swimming.",
+          "seconds": 1.5
+        },
+        {
+          "after": "session",
+          "seconds": 0.4
+        }
+      ]
+    }
+  ],
+  "music": {
+    "prompt": "Premium minimalist sports documentary soundtrack. Warm atmospheric textures, understated organic percussion, subtle rhythmic pulse, soft ambient synth layers and a gentle sense of forward momentum. Modern, sophisticated and quietly motivating. Suitable for an educational endurance sports video. No vocals, no aggressive electronic dance music, no epic cinematic drums, no corporate advertising sound, no dramatic drops. Keep the arrangement sparse enough to sit comfortably underneath spoken narration. Smooth beginning and gentle ending.",
+    "durationSeconds": 38,
+    "volume": 0.3
+  },
+  "effects": []
+}

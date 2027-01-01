@@ -31,7 +31,7 @@ The approved look, movement and sound of `FirstBikeWorkoutV2`, ready to reuse. A
 - Bike sessions with 2 to 5 rounds, a warm-up of 5 minutes or more, and a main set of 30 minutes or less. Checked with 2 × (5 + 3), 3 × (3 + 2), 4 × (4 + 2) and 5 × (2 + 1).
 - Narration of up to about 33 seconds, because the shared music lasts 38 seconds.
 - The render stops with a plain message if the headline says a different number of minutes or rounds from the workout.
-- There are no 3D swimmers or runners yet. For those sports use `src/videos/workout`, the flat template.
+- For swimming, use [the Swim Series template](SWIM.md). There is no 3D runner yet: for running use `src/videos/workout`, the flat template.
 
 ## What the template is made of
 
@@ -66,6 +66,7 @@ Azimuth 0 is side-on, 90 is head-on and −90 is from behind. Pedalling comes fr
 | `<OpenRoad view metres>` | Mountains, hills, verge and a road that moves with the wheels |
 | `<EffortRoad view workout minute>` | The workout as a landscape: length is time, height is effort |
 | `<TurboRoom view>` with `<TrainerBehind>` and `<TrainerBefore>` | Indoor trainer |
+| `<SwimInPool view at pose stroke>` | A 25 m pool above and under the water, with the swimmer in it. See [SWIM.md](SWIM.md) |
 | `<Shade>`, `<Weave>` | Readable text over a busy picture, and the brand texture |
 
 ### Graphics: `src/components`, `src/charts`, `src/brand`
@@ -73,6 +74,8 @@ Azimuth 0 is side-on, 90 is head-on and −90 is from behind. Pedalling comes fr
 | Component | What it does |
 | --- | --- |
 | `<DividerWipe progress>` | The branded transition, made from the three divider bars |
+| `<SurfaceWipe progress way>` | Crossing the waterline, up or down |
+| `<Moment>`, `<Appear>` | Words on screen between two spoken moments |
 | `<PlanCard workout label>` | The summary worth saving |
 | `<WorkoutGraph workout>` | Any session as bars, with an optional playhead |
 | `<EffortBar>`, `<Headline>`, `<Statement>` | Effort out of 10, and the two headline styles |
@@ -91,6 +94,8 @@ Azimuth 0 is side-on, 90 is head-on and −90 is from behind. Pedalling comes fr
 | Shared effect | Use |
 | --- | --- |
 | `road`, `drivetrain` | 40-second background sounds |
+| `underwater`, `poolside` | 40-second pool sounds, below and above the surface |
+| `splash` | One hand going into the water |
 | `chime`, `chime-2`, `chime-3` | Something arriving, each a step higher |
 | `whoosh`, `whoosh-low`, `swish` | Camera moves and wipes |
 | `sting` | The branded ending |

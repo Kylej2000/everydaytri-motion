@@ -62,16 +62,22 @@ Three rounded bars, teal, coral, white, drawn on from the left. Use `<Divider>`.
 
 ## Places
 
-`src/environments` holds three: an open country road, the workout as a landscape, and an indoor room with a turbo trainer.
+`src/environments` holds four: an open country road, the workout as a landscape, an indoor room with a turbo trainer, and a 25-metre pool.
 
 - They are built from the brand background: teal light above, coral light low on the ground, the weave over everything. Tones come from `scenery` in `tokens.ts`.
 - Far things are lighter and greener, near things darker. Hills are placed at real distances, so they slide past at the right speeds.
 - Nothing passes between the camera and the rider, and no trees stand behind the end card's button.
 - In the workout landscape, length is time and height is effort. Coral ground is work, teal ground is easy, with one tick for each minute.
 
+- The pool is the brand teal at three depths. Lane ropes are coral for the last five metres, as in real pools. The weave is a third as strong there, because water has lines of its own.
+
+## Series
+
+A series carries its name and number top right, level with the wordmark: `SWIM SERIES / 01`. It stays there until the workout card, which carries the same tag. Use `<SeriesTag>` and `<SeriesCard>`.
+
 ## Athletes
 
-`src/space` draws the rider and bike in true perspective, so never stretch or skew a side view to fake an angle.
+`src/space` draws the rider and bike in true perspective, so never stretch or skew a side view to fake an angle. The swimmer is built the same way and cut by the real waterline.
 
 Flat-toned technical figures with teal kit and coral trim. No drawn faces beyond the profile, no outlines. Working muscles light up in time with the movement: teal for easy, coral for moderate and above. The patterns are simplified for teaching, not measured from a person.
 

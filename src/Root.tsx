@@ -9,11 +9,16 @@ import {cadenceDemoSchema, type CadenceDemoProps} from './videos/cadence-demo/sc
 import {DURATION} from './videos/cadence-demo/timeline';
 import {Loops} from './videos/library/Loops';
 import {CourseSheet, DataSheet, DiagramSheet} from './videos/library/Sheets';
+import {SwimViews} from './videos/library/SwimViews';
+import {SwimTurntable} from './videos/library/SwimTurntable';
 import {Turntable} from './videos/library/Turntable';
 import {withAudio} from './videos/register';
 import {RideSheet, RideVideo, SHEET_FRAMES, rideMetadata} from './videos/ride/RideVideo';
 import {RIDES} from './videos/ride/rides';
 import {rideSchema} from './videos/ride/schema';
+import {SHEET_FRAMES as SWIM_SHEET_FRAMES, SwimSheet, SwimVideo, swimMetadata} from './videos/swim/SwimVideo';
+import {swimSchema} from './videos/swim/schema';
+import {SWIMS} from './videos/swim/swims';
 import {WorkoutVideo} from './videos/workout/WorkoutVideo';
 import {workoutVideoSchema, type WorkoutVideoProps} from './videos/workout/schema';
 import {DURATION as WORKOUT_DURATION} from './videos/workout/timeline';
@@ -99,10 +104,37 @@ export const Root: React.FC = () => (
           />
         </Fragment>
       ))}
+      {Object.entries(SWIMS).map(([id, content]) => (
+        <Fragment key={id}>
+          <Composition
+            id={id}
+            component={SwimVideo}
+            durationInFrames={1120}
+            fps={30}
+            width={1080}
+            height={1920}
+            schema={swimSchema}
+            defaultProps={content}
+            calculateMetadata={swimMetadata(id)}
+          />
+          <Composition
+            id={`${id}Sheet`}
+            component={SwimSheet}
+            durationInFrames={1120}
+            fps={30}
+            {...sheetSize(SWIM_SHEET_FRAMES)}
+            schema={swimSchema}
+            defaultProps={content}
+            calculateMetadata={swimMetadata(id)}
+          />
+        </Fragment>
+      ))}
     </Folder>
     <Folder name="Library">
       <Composition id="Loops" component={Loops} width={1080} height={1920} fps={30} durationInFrames={300} />
       <Composition id="Turntable" component={Turntable} width={1080} height={1920} fps={30} durationInFrames={1} />
+      <Composition id="SwimTurntable" component={SwimTurntable} width={1080} height={1920} fps={30} durationInFrames={1} />
+      <Composition id="SwimViews" component={SwimViews} width={1080} height={1920} fps={30} durationInFrames={480} />
       <Composition id="Data" component={DataSheet} width={1080} height={1920} fps={30} durationInFrames={240} />
       <Composition id="Diagram" component={DiagramSheet} width={1080} height={1920} fps={30} durationInFrames={180} />
       <Composition id="Course3D" component={CourseSheet} width={1080} height={1920} fps={30} durationInFrames={150} />

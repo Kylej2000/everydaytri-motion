@@ -1,0 +1,438 @@
+{
+  "source": "elevenlabs",
+  "tracks": [
+    {
+      "id": "narration",
+      "kind": "voice",
+      "file": "audio/SwimSeries01/narration.mp3",
+      "startSeconds": 0.25,
+      "durationSeconds": 34.13,
+      "volume": 1,
+      "words": [
+        {
+          "text": "New",
+          "start": 0.24,
+          "end": 0.32
+        },
+        {
+          "text": "to",
+          "start": 0.4,
+          "end": 0.48
+        },
+        {
+          "text": "triathlon",
+          "start": 0.56,
+          "end": 0.96
+        },
+        {
+          "text": "swimming?",
+          "start": 1.04,
+          "end": 1.56
+        },
+        {
+          "text": "Try",
+          "start": 1.76,
+          "end": 1.92
+        },
+        {
+          "text": "this",
+          "start": 2.04,
+          "end": 2.16
+        },
+        {
+          "text": "simple",
+          "start": 2.24,
+          "end": 2.64
+        },
+        {
+          "text": "four-hundred-metre",
+          "start": 2.72,
+          "end": 3.44
+        },
+        {
+          "text": "workout.",
+          "start": 3.52,
+          "end": 4.24
+        },
+        {
+          "text": "You",
+          "start": 4.63,
+          "end": 4.67
+        },
+        {
+          "text": "don't",
+          "start": 4.75,
+          "end": 4.83
+        },
+        {
+          "text": "need",
+          "start": 4.91,
+          "end": 4.99
+        },
+        {
+          "text": "to",
+          "start": 5.03,
+          "end": 5.07
+        },
+        {
+          "text": "swim",
+          "start": 5.11,
+          "end": 5.31
+        },
+        {
+          "text": "continuously.",
+          "start": 5.51,
+          "end": 6.35
+        },
+        {
+          "text": "We're",
+          "start": 6.39,
+          "end": 6.51
+        },
+        {
+          "text": "taking",
+          "start": 6.67,
+          "end": 6.83
+        },
+        {
+          "text": "it",
+          "start": 6.95,
+          "end": 7.07
+        },
+        {
+          "text": "one",
+          "start": 7.15,
+          "end": 7.23
+        },
+        {
+          "text": "length",
+          "start": 7.31,
+          "end": 7.55
+        },
+        {
+          "text": "at",
+          "start": 7.59,
+          "end": 7.63
+        },
+        {
+          "text": "a",
+          "start": 7.71,
+          "end": 7.79
+        },
+        {
+          "text": "time.",
+          "start": 7.95,
+          "end": 8.59
+        },
+        {
+          "text": "Start",
+          "start": 9.07,
+          "end": 9.31
+        },
+        {
+          "text": "with",
+          "start": 9.43,
+          "end": 9.55
+        },
+        {
+          "text": "four",
+          "start": 9.67,
+          "end": 9.79
+        },
+        {
+          "text": "lengths",
+          "start": 9.91,
+          "end": 10.11
+        },
+        {
+          "text": "of",
+          "start": 10.19,
+          "end": 10.27
+        },
+        {
+          "text": "easy",
+          "start": 10.35,
+          "end": 10.59
+        },
+        {
+          "text": "freestyle,",
+          "start": 10.67,
+          "end": 11.39
+        },
+        {
+          "text": "resting",
+          "start": 11.51,
+          "end": 11.71
+        },
+        {
+          "text": "for",
+          "start": 11.79,
+          "end": 11.87
+        },
+        {
+          "text": "twenty",
+          "start": 11.95,
+          "end": 12.19
+        },
+        {
+          "text": "to",
+          "start": 12.27,
+          "end": 12.43
+        },
+        {
+          "text": "thirty",
+          "start": 12.483,
+          "end": 12.59
+        },
+        {
+          "text": "seconds",
+          "start": 12.75,
+          "end": 13.07
+        },
+        {
+          "text": "between",
+          "start": 13.23,
+          "end": 13.39
+        },
+        {
+          "text": "each.",
+          "start": 13.47,
+          "end": 14.11
+        },
+        {
+          "text": "Then",
+          "start": 14.59,
+          "end": 14.75
+        },
+        {
+          "text": "complete",
+          "start": 14.83,
+          "end": 15.31
+        },
+        {
+          "text": "eight",
+          "start": 15.39,
+          "end": 15.47
+        },
+        {
+          "text": "lengths",
+          "start": 15.55,
+          "end": 15.87
+        },
+        {
+          "text": "at",
+          "start": 15.91,
+          "end": 15.95
+        },
+        {
+          "text": "a",
+          "start": 16.03,
+          "end": 16.11
+        },
+        {
+          "text": "steady,",
+          "start": 16.19,
+          "end": 16.59
+        },
+        {
+          "text": "controlled",
+          "start": 16.87,
+          "end": 17.15
+        },
+        {
+          "text": "effort,",
+          "start": 17.23,
+          "end": 17.63
+        },
+        {
+          "text": "taking",
+          "start": 17.75,
+          "end": 17.87
+        },
+        {
+          "text": "the",
+          "start": 17.95,
+          "end": 18.03
+        },
+        {
+          "text": "same",
+          "start": 18.15,
+          "end": 18.27
+        },
+        {
+          "text": "recovery.",
+          "start": 18.35,
+          "end": 19.31
+        },
+        {
+          "text": "Focus",
+          "start": 19.82,
+          "end": 19.98
+        },
+        {
+          "text": "on",
+          "start": 20.06,
+          "end": 20.14
+        },
+        {
+          "text": "relaxed",
+          "start": 20.26,
+          "end": 20.54
+        },
+        {
+          "text": "breathing",
+          "start": 20.62,
+          "end": 21.1
+        },
+        {
+          "text": "and",
+          "start": 21.14,
+          "end": 21.18
+        },
+        {
+          "text": "smooth",
+          "start": 21.34,
+          "end": 21.66
+        },
+        {
+          "text": "strokes.",
+          "start": 21.74,
+          "end": 22.62
+        },
+        {
+          "text": "Finish",
+          "start": 23.25,
+          "end": 23.49
+        },
+        {
+          "text": "with",
+          "start": 23.57,
+          "end": 23.81
+        },
+        {
+          "text": "four",
+          "start": 23.97,
+          "end": 24.13
+        },
+        {
+          "text": "easy",
+          "start": 24.21,
+          "end": 24.45
+        },
+        {
+          "text": "lengths,",
+          "start": 24.61,
+          "end": 24.93
+        },
+        {
+          "text": "resting",
+          "start": 25.05,
+          "end": 25.33
+        },
+        {
+          "text": "whenever",
+          "start": 25.37,
+          "end": 25.65
+        },
+        {
+          "text": "you",
+          "start": 25.73,
+          "end": 25.81
+        },
+        {
+          "text": "need",
+          "start": 25.89,
+          "end": 25.97
+        },
+        {
+          "text": "to.",
+          "start": 26.05,
+          "end": 26.61
+        },
+        {
+          "text": "That's",
+          "start": 27.19,
+          "end": 27.35
+        },
+        {
+          "text": "four",
+          "start": 27.43,
+          "end": 27.59
+        },
+        {
+          "text": "hundred",
+          "start": 27.63,
+          "end": 27.83
+        },
+        {
+          "text": "metres",
+          "start": 27.91,
+          "end": 28.31
+        },
+        {
+          "text": "of",
+          "start": 28.39,
+          "end": 28.47
+        },
+        {
+          "text": "structured",
+          "start": 28.71,
+          "end": 28.95
+        },
+        {
+          "text": "swimming.",
+          "start": 28.99,
+          "end": 29.67
+        },
+        {
+          "text": "Save",
+          "start": 31.25,
+          "end": 31.41
+        },
+        {
+          "text": "this",
+          "start": 31.49,
+          "end": 31.65
+        },
+        {
+          "text": "session",
+          "start": 31.85,
+          "end": 32.05
+        },
+        {
+          "text": "and",
+          "start": 32.57,
+          "end": 32.69
+        },
+        {
+          "text": "follow",
+          "start": 32.81,
+          "end": 32.93
+        },
+        {
+          "text": "for",
+          "start": 33.01,
+          "end": 33.17
+        },
+        {
+          "text": "episode",
+          "start": 33.37,
+          "end": 33.57
+        },
+        {
+          "text": "two.",
+          "start": 33.65,
+          "end": 34.21
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "kind": "music",
+      "file": "audio/SwimSeries01/music.mp3",
+      "startSeconds": 0,
+      "durationSeconds": 38,
+      "volume": 0.214
+    }
+  ]
+}

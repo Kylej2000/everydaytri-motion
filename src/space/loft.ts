@@ -20,14 +20,14 @@ export type Section = {
 };
 export type Loft = readonly Section[];
 
-const facing = (s: Section, deg: number): Vec3 => {
+export const facing = (s: Section, deg: number): Vec3 => {
   const c = Math.cos(deg * DEG);
   const d = Math.sin(deg * DEG);
   const p = c >= 0 ? s.f : s.b;
   const len = Math.hypot(p * c, s.w * d) || 1;
   return add3(s.c, add3(mul3(s.front, (p * p * c) / len), mul3(s.side, (s.w * s.w * d) / len)));
 };
-const normal = (s: Section, deg: number) => add3(mul3(s.front, Math.cos(deg * DEG)), mul3(s.side, Math.sin(deg * DEG)));
+export const normal = (s: Section, deg: number) => add3(mul3(s.front, Math.cos(deg * DEG)), mul3(s.side, Math.sin(deg * DEG)));
 
 /** The angle on this section that points straight at the camera */
 const towards = (view: View, s: Section) => {
@@ -37,7 +37,7 @@ const towards = (view: View, s: Section) => {
 
 const area = (pts: readonly Dot[]) => pts.reduce((sum, p, i) => sum + p.x * pts[(i + 1) % pts.length]!.y - pts[(i + 1) % pts.length]!.x * p.y, 0);
 /** Same winding for every piece, so overlapping pieces always merge */
-const wound = (pts: readonly Dot[]) => pathOf(area(pts) < 0 ? [...pts].reverse() : pts);
+export const wound = (pts: readonly Dot[]) => pathOf(area(pts) < 0 ? [...pts].reverse() : pts);
 
 /** The outline of the whole solid, including both ends. */
 export const outline = (view: View, loft: Loft): string => {

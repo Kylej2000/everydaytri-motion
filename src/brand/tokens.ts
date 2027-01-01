@@ -86,6 +86,22 @@ export const scenery = {
   rim: '#24313A',
   spokeWell: '#35444D',
   gear: '#3A4851',
+  // Pools: the brand teal at the depths light reaches
+  water: '#2B727B',
+  waterMid: '#1F4A54',
+  waterDeep: '#1B3740',
+  poolFloor: '#26525C',
+  poolFloorNear: '#3D444A',
+  poolWall: '#235560',
+  poolWallFoot: '#1F444E',
+  grout: '#1A3740',
+  laneMark: '#18303A',
+  sheen: '#8FD3D7',
+  hallWall: '#234F59',
+  hallFoot: '#22363F',
+  poolDeck: '#46555D',
+  poolDeckNear: '#35434B',
+  poolEdge: '#93A3AB',
 } as const;
 
 /** Effort from easy to all out: teal is easy, coral is hard, everywhere in the brand. */

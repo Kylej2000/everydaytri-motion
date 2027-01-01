@@ -101,5 +101,35 @@
     "lufs": -31.3,
     "peak": -7.1,
     "source": "ElevenLabs sound effects, reused from an earlier EverydayTri video"
+  },
+  {
+    "id": "underwater",
+    "use": "Under the water: soft, muffled movement",
+    "file": "audio/library/underwater.mp3",
+    "seconds": 40,
+    "lufs": -24,
+    "peak": -5.5,
+    "source": "ElevenLabs sound effects, made for SwimSeries01",
+    "prompt": "Soft underwater ambience inside a calm indoor swimming pool, muffled gentle water movement, smooth and continuous, close and warm, no voices, no music, no loud bubbles"
+  },
+  {
+    "id": "poolside",
+    "use": "Above the water at a quiet indoor pool",
+    "file": "audio/library/poolside.mp3",
+    "seconds": 40,
+    "lufs": -24,
+    "peak": -7.5,
+    "source": "ElevenLabs sound effects, made for SwimSeries01",
+    "prompt": "Quiet indoor swimming pool heard from the poolside, water gently lapping against tiles, light airy room tone, steady and continuous, calm, no voices, no splashing, no music"
+  },
+  {
+    "id": "splash",
+    "use": "One hand entering the water",
+    "file": "audio/library/splash.mp3",
+    "seconds": 1.48,
+    "lufs": -35.8,
+    "peak": -19.5,
+    "source": "ElevenLabs sound effects, made for SwimSeries01",
+    "prompt": "Single soft swimmer's hand entering calm water, one small smooth splash, gentle and restrained, short natural tail, no voices"
   }
 ]

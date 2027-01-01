@@ -9,5 +9,8 @@
   {"id": "whoosh-low", "use": "A slower camera move", "source": "ElevenLabs sound effects, reused from an earlier EverydayTri video"},
   {"id": "swish", "use": "A small element sliding in", "source": "ElevenLabs sound effects, reused from an earlier EverydayTri video"},
   {"id": "impact", "use": "A soft landing", "source": "ElevenLabs sound effects, reused from an earlier EverydayTri video"},
-  {"id": "click", "use": "A tiny tick", "source": "ElevenLabs sound effects, reused from an earlier EverydayTri video"}
+  {"id": "click", "use": "A tiny tick", "source": "ElevenLabs sound effects, reused from an earlier EverydayTri video"},
+  {"id": "underwater", "use": "Under the water: soft, muffled movement", "prompt": "Soft underwater ambience inside a calm indoor swimming pool, muffled gentle water movement, smooth and continuous, close and warm, no voices, no music, no loud bubbles", "source": "ElevenLabs sound effects, made for SwimSeries01", "steady": true},
+  {"id": "poolside", "use": "Above the water at a quiet indoor pool", "prompt": "Quiet indoor swimming pool heard from the poolside, water gently lapping against tiles, light airy room tone, steady and continuous, calm, no voices, no splashing, no music", "source": "ElevenLabs sound effects, made for SwimSeries01", "steady": true},
+  {"id": "splash", "use": "One hand entering the water", "prompt": "Single soft swimmer's hand entering calm water, one small smooth splash, gentle and restrained, short natural tail, no voices", "source": "ElevenLabs sound effects, made for SwimSeries01"}
 ]

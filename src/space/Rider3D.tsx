@@ -11,7 +11,7 @@ import {riderPose, type Arm3, type Leg3, type Pose3} from './riderPose';
 import {add3, dot3, lerp3, mul3, pathOf, sub3, unit3, v3, type Vec3, type View} from './space';
 
 /** Skin and kit, darker on the side of the body the camera cannot see. */
-const inks = (far: number) => {
+export const inks = (far: number) => {
   const mix = (near: string, distant: string) => interpolateColors(far, [0, 1], [near, distant]);
   return {
     skin: mix(color.skin, color.skinFar),
@@ -40,7 +40,7 @@ const bone = (a: Vec3, b: Vec3, shape: LimbShape, from: number, to: number, scal
   });
 };
 
-const Solid: React.FC<{readonly view: View; readonly loft: Loft; readonly base: string; readonly shade?: string; readonly cut?: number}> = ({view, loft, base, shade, cut}) => (
+export const Solid: React.FC<{readonly view: View; readonly loft: Loft; readonly base: string; readonly shade?: string; readonly cut?: number}> = ({view, loft, base, shade, cut}) => (
   <>
     <path d={outline(view, loft)} fill={base} />
     {shade ? <path d={shadow(view, loft, cut)} fill={shade} /> : null}
@@ -59,7 +59,7 @@ const muscles = {
 
 const resting = (load: number) => 0.14 + 0.22 * load;
 
-const Belly: React.FC<{readonly view: View; readonly loft: Loft; readonly at: Patch; readonly side: number; readonly effort: number; readonly load: number; readonly fibres?: number}> = ({view, loft, at, side, effort, load, fibres = 4}) => {
+export const Belly: React.FC<{readonly view: View; readonly loft: Loft; readonly at: Patch; readonly side: number; readonly effort: number; readonly load: number; readonly fibres?: number}> = ({view, loft, at, side, effort, load, fibres = 4}) => {
   const p = {...at, mid: at.mid * side};
   const d = patch(view, loft, p, 16);
   if (!d) return null;
@@ -144,7 +144,7 @@ const ShoeDrawing: React.FC<{readonly view: View; readonly leg: Leg3}> = ({view,
 };
 
 /** [along the spine, back, front, half-width] */
-const TORSO: readonly (readonly [number, number, number, number])[] = [
+export const TORSO: readonly (readonly [number, number, number, number])[] = [
   [-112, 22, 22, 92], [-84, 78, 66, 138], [-30, 104, 92, 164], [30, 120, 98, 160], [90, 130, 92, 148], [170, 142, 91, 146], [250, 146, 92, 154], [330, 140, 96, 168], [400, 128, 97, 180], [460, 112, 84, 190], [505, 92, 60, 172], [540, 64, 36, 112],
 ];
 
@@ -258,7 +258,7 @@ const HandDrawing: React.FC<{readonly view: View; readonly arm: Arm3}> = ({view,
 };
 
 /** [height, face, back of head, half-width], from the ear. Height is negative upwards. */
-const SKULL: readonly (readonly [number, number, number, number])[] = [
+export const SKULL: readonly (readonly [number, number, number, number])[] = [
   [-112, 30, 30, 26], [-90, 66, 70, 58], [-52, 90, 92, 74], [-20, 90, 97, 77], [4, 97, 95, 74], [20, 111, 90, 70], [32, 101, 84, 66], [46, 102, 68, 62], [60, 101, 42, 58], [78, 97, 10, 50], [92, 86, -14, 40], [102, 66, -36, 22],
 ];
 /** Helmet shell, in the same form */
