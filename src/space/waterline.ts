@@ -8,7 +8,7 @@ import {dot3, lerp3, pathOf, type Vec3, type View} from './space';
  */
 export type Side = 'wet' | 'dry';
 
-const ROUND = 30;
+const ROUND = 48;
 const rings = (loft: Loft) => loft.map((s) => Array.from({length: ROUND}, (_, i) => facing(s, (i * 360) / ROUND)));
 
 /** Highest and lowest point, to skip work for solids that never reach the surface */

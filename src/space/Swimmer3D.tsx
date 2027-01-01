@@ -220,15 +220,16 @@ const CapWord: React.FC<{readonly view: View; readonly loft: Loft; readonly side
 const headPiece = (view: View, pose: SwimmerPose, level: number): Piece => {
   const {ear, face: fwd, crown, right} = pose.head;
   const rows = (table: readonly (readonly [number, number, number, number])[], grow = 1): Loft =>
-    smoothRows(table).map(([y = 0, f = 0, b = 0, w = 0]) => ({c: away(away(ear, crown, -y), fwd, ((f - b) / 2) * grow), front: fwd, side: right, f: ((f + b) / 2) * grow, b: ((f + b) / 2) * grow, w: w * grow}));
+    // Finely sliced: the breathing close-up shows every edge of the cap
+    smoothRows(table, 10).map(([y = 0, f = 0, b = 0, w = 0]) => ({c: away(away(ear, crown, -y), fwd, ((f - b) / 2) * grow), front: fwd, side: right, f: ((f + b) / 2) * grow, b: ((f + b) / 2) * grow, w: w * grow}));
   const skull = rows(SKULL);
   const cap = rows(CAP);
   const strap = rows(SKULL, 1.085);
   const base = away(pose.chest, pose.axis, 34);
   const top = away(away(ear, crown, -44), fwd, -24);
   // Rounded at the foot, where the suit is cut low
-  const neck = tube(away(base, unit3(sub3(base, top)), 78), top, [1, 1], [1, 1], 14).map((s, i): Section => {
-    const t = i / 14;
+  const neck = tube(away(base, unit3(sub3(base, top)), 78), top, [1, 1], [1, 1], 36).map((s, i): Section => {
+    const t = i / 36;
     const size = curve([[0, 8], [0.08, 34], [0.2, 60], [0.4, 69], [0.65, 59], [1, 54]], t);
     return {...s, f: size, b: size, w: size * lerp(1.1, 1, t)};
   });
