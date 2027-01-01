@@ -37,7 +37,7 @@ Output is 1080 × 1920, 30 fps, H.264 with AAC audio, for Instagram Reels, TikTo
 | Name | What it is |
 | --- | --- |
 | `SwimSeries01` | 38 seconds: Swim Series episode 01, a 400 m first pool session with Ryan's narration |
-| `FirstBikeWorkoutV2` | 33 seconds: the refined film, with Ryan's narration, music, real camera moves and places |
+| `FirstBikeWorkoutV2` | 33 seconds: Bike Series episode 01, a 30-minute first ride with Ryan's narration |
 | `FirstBikeWorkout` | 35 seconds: the first version of the same session, kept for comparison |
 | `CadenceDemo` | The original 15-second demo, kept as it was with its old look |
 

@@ -7,7 +7,7 @@ on:
       video:
         description: Which video
         type: choice
-        default: SwimSeries01
+        default: FirstBikeWorkoutV2
         options:
           - SwimSeries01
           - FirstBikeWorkoutV2

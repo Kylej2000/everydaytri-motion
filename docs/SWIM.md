@@ -11,7 +11,7 @@
 **What Claude does:**
 
 1. `npm run new:swim -- SwimSeries02` copies the words, registers the video and adds it to both GitHub workflows. Free.
-2. Edit `content/SwimSeries02.json`: `series.episode`, `workout`, headlines and `cues`.
+2. Edit `content/SwimSeries02.json`: `workout`, headlines and `cues`.
 3. Edit the narration in `content/SwimSeries02.audio.json`. Leave `voice` and `music` as they are.
 4. `npm run stills -- SwimSeries02Sheet` shows the whole video with estimated timing, before any audio exists.
 5. `npm run audio:plan -- SwimSeries02` lists what is new and what is reused. It buys nothing.
@@ -22,7 +22,7 @@
 
 | In `content/<Video>.json` | What it does |
 | --- | --- |
-| `series` | The name and number in the corner and on the card |
+| `series` | The name and number in the corner and on the card. `npm run new:swim` moves it on to the next episode |
 | `workout` | Sets, distances, rest and effort. Blocks, counters, totals and the card are built from it |
 | Headlines, `cardNote`, `endLine` | Words on screen. Long lines shrink to fit. Words after `*` are coral |
 | `cues` | The spoken words that start each moment. Each phrase must be in the narration, in this order |
@@ -50,8 +50,9 @@ None of these costs credits.
 | `<Bubbles>`, `<Wake>`, `<Splash>` | `src/environments/Water.tsx` | Moving water, timed from the stroke |
 | `<HandPath>`, `<BreathArc>` | `src/diagrams/SwimTechnique.tsx` | Technique lines that stay on the body as the camera moves |
 | `<SwimBlocks>` | `src/charts/SwimBlocks.tsx` | One block for every length |
-| `<LengthCounter>`, `<PoolLength>`, `<SeriesTag>` | `src/components/Swim.tsx` | Counter, one length from wall to wall, and the episode tag |
-| `<SeriesCard>` | `src/components/SeriesCard.tsx` | The numbered card to screenshot |
+| `<LengthCounter>`, `<PoolLength>` | `src/components/Swim.tsx` | Counter, and one length from wall to wall |
+| `<SeriesSignature>` | `src/components/Series.tsx` | Wordmark and episode tag, shared by every series |
+| `<SwimCard>` | `src/components/SeriesCard.tsx` | The numbered card to screenshot, shared by every series |
 | `<SurfaceWipe>` | `src/components/SurfaceWipe.tsx` | The dive and surface transition |
 
 Open `SwimViews` in the Library to see every camera, and `SwimTurntable` for the swimmer alone.

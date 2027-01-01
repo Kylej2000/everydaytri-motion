@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {followProblem, seriesSchema} from '../../data/series';
 import {mainSetMinutes, totalMinutes, workoutSchema} from '../../data/workout';
 
 /** One headline line. Words after a * are coral. Long lines shrink to fit. */
@@ -25,6 +26,7 @@ const rideWorkout = workoutSchema
  * here on purpose: they follow the narration.
  */
 export const rideSchema = z.object({
+  series: seriesSchema,
   workout: rideWorkout,
   hookLines: z.array(line(14)).min(1).max(3),
   promise: z.string().max(18),
@@ -34,8 +36,10 @@ export const rideSchema = z.object({
   coolDownTitle: z.array(line(18)).length(1),
   simpleTitle: z.tuple([z.array(line(16)).min(1).max(2), z.array(line(16)).min(1).max(2)]),
   indoorNote: z.string().max(30),
-  summaryTitle: z.array(line(21)).length(2),
-  cardLabel: z.string().max(34),
+  cardTitle: z.array(line(18)).length(2),
+  cardLevel: z.string().min(1).max(12),
+  cardPlace: z.string().min(1).max(14),
+  cardNote: z.string().max(44),
   endAction: z.array(line(18)).min(1).max(2),
   endLine: z.array(z.string().max(26)).max(2),
   url: z.string().max(18),
@@ -64,5 +68,7 @@ export const rideSchema = z.object({
   if (total !== null && total !== totalMinutes(p.workout)) ctx.addIssue({code: 'custom', path: ['promise'], message: `says ${total}, but the workout is ${totalMinutes(p.workout)} minutes`});
   const rounds = numberIn(p.mainTitle[0]!.replace(/^\d+\. */, ''));
   if (rounds !== null && rounds !== p.workout.rounds) ctx.addIssue({code: 'custom', path: ['mainTitle'], message: `says ${rounds}, but the workout has ${p.workout.rounds} rounds`});
+  const follow = followProblem(p.series, p.endLine);
+  if (follow) ctx.addIssue({code: 'custom', path: ['endLine'], message: follow});
 });
 export type RideProps = z.infer<typeof rideSchema>;

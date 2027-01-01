@@ -1,6 +1,6 @@
 # The EverydayTri educational video template
 
-The approved look, movement and sound of `FirstBikeWorkoutV2`, ready to reuse. A new bike workout needs new words and one new narration. Everything else is already made.
+The approved look, movement and sound of `FirstBikeWorkoutV2`, which is Bike Series episode 01, ready to reuse. A new bike workout needs new words and one new narration. Everything else is already made.
 
 **Typical cost of a new video: the narration only, about one credit per character (510 for the first one).** Music and sound effects are reused for free.
 
@@ -23,6 +23,8 @@ The approved look, movement and sound of `FirstBikeWorkoutV2`, ready to reuse. A
 | In `content/<Video>.json` | What it does |
 | --- | --- |
 | `workout` | Minutes, rounds and effort. The road, graphs, summary and totals are built from it |
+| `series` | The name and number in the corner and on the card. `npm run new:ride` moves it on to the next episode |
+| `cardTitle`, `cardLevel`, `cardPlace`, `cardNote` | The words on the workout card. Its minutes, effort and total come from `workout` |
 | Headlines, `promise`, `indoorNote`, `endLine` | Words on screen. Long lines shrink to fit. Words after `*` are coral |
 | `cues` | The spoken words that start each moment. Each phrase must be in the narration, in this order |
 
@@ -30,6 +32,7 @@ The approved look, movement and sound of `FirstBikeWorkoutV2`, ready to reuse. A
 
 - Bike sessions with 2 to 5 rounds, a warm-up of 5 minutes or more, and a main set of 30 minutes or less. Checked with 2 × (5 + 3), 3 × (3 + 2), 4 × (4 + 2) and 5 × (2 + 1).
 - Narration of up to about 33 seconds, because the shared music lasts 38 seconds.
+- The render stops with a plain message if the closing line promises the wrong episode.
 - The render stops with a plain message if the headline says a different number of minutes or rounds from the workout.
 - For swimming, use [the Swim Series template](SWIM.md). There is no 3D runner yet: for running use `src/videos/workout`, the flat template.
 
@@ -76,7 +79,8 @@ Azimuth 0 is side-on, 90 is head-on and −90 is from behind. Pedalling comes fr
 | `<DividerWipe progress>` | The branded transition, made from the three divider bars |
 | `<SurfaceWipe progress way>` | Crossing the waterline, up or down |
 | `<Moment>`, `<Appear>` | Words on screen between two spoken moments |
-| `<PlanCard workout label>` | The summary worth saving |
+| `<SeriesSignature until series>` | Wordmark and `BIKE SERIES / 01`, in the same place in every series |
+| `<MinutesCard workout series>`, `<SwimCard workout series>` | The numbered card worth saving: one design, filled from minutes or from metres |
 | `<WorkoutGraph workout>` | Any session as bars, with an optional playhead |
 | `<EffortBar>`, `<Headline>`, `<Statement>` | Effort out of 10, and the two headline styles |
 | `<EndCard>` | The branded ending |

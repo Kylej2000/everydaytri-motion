@@ -2,13 +2,6 @@ import {text} from '../brand/fonts';
 import {color, type} from '../brand/tokens';
 import {clamp, mod} from '../motion/vec';
 
-/** "SWIM SERIES / 01", level with the wordmark, in the same place in every episode. */
-export const SeriesTag: React.FC<{readonly name: string; readonly episode: number; readonly size?: number}> = ({name, episode, size = 28}) => (
-  <span style={{...text.label, letterSpacing: '0.1em', fontSize: size, lineHeight: 1, color: color.chalk, whiteSpace: 'nowrap'}}>
-    {name} <span style={{color: color.teal}}>/</span> <span style={{color: color.coral}}>{String(episode).padStart(2, '0')}</span>
-  </span>
-);
-
 /** Which length this is and how far that makes it: "Length 3 of 8" and "75 m". */
 export const LengthCounter: React.FC<{readonly done: number; readonly of: number; readonly pool: number; readonly width: number; readonly ink?: string}> = ({done, of, pool, width, ink = color.coral}) => {
   const now = clamp(Math.ceil(done - 1e-6), 1, of);

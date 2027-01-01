@@ -4,30 +4,35 @@ import {Wordmark} from '../brand/Logo';
 import {Card} from '../brand/Pills';
 import {color, grid, scenery} from '../brand/tokens';
 import {SwimBlocks, partColor} from '../charts/SwimBlocks';
+import {WorkoutGraph} from '../charts/WorkoutGraph';
+import type {Series} from '../data/series';
 import {SWIM_PARTS, formatRest, formatSet, swimLengths, swimMetres, type SwimWorkout} from '../data/swim';
+import {formatRpe, totalMinutes, type Workout} from '../data/workout';
 import {progress} from '../motion/ease';
-import {SeriesTag} from './Swim';
+import {SeriesTag} from './Series';
 import {Headline} from './Type';
 
 const PAD = 48;
 const INNER = grid.width - PAD * 2;
 export const SERIES_CARD_HEIGHT = 1206;
 
-/**
- * The numbered card every episode ends on: the whole swim, made to be
- * screenshotted. Carries its own wordmark, so it still says whose it is when shared alone.
- */
-export const SeriesCard: React.FC<{
-  readonly series: {readonly name: string; readonly episode: number};
+type Row = {readonly name: string; readonly ink: string; /** Side bar, if it is not simply `ink` */ readonly bar?: string; readonly set: React.ReactNode; readonly detail: string};
+type Shared = {
+  readonly series: Series;
   readonly title: readonly string[];
-  readonly workout: SwimWorkout;
   readonly note: string;
   /** 0-1: coral edge, for the moment the viewer is asked to save it */
   readonly highlight?: number;
-}> = ({series, title, workout, note, highlight = 0}) => {
+};
+
+/**
+ * The numbered card every episode of every series ends on: the whole workout,
+ * made to be screenshotted. Carries its own wordmark, so it still says whose
+ * it is when shared alone. Use <SwimCard> or <MinutesCard> to fill it.
+ */
+export const SeriesCard: React.FC<Shared & {readonly facts: readonly string[]; readonly graph: React.ReactNode; readonly rows: readonly Row[]; readonly total: string}> = ({series, title, facts, graph, rows, total, note, highlight = 0}) => {
   const frame = useCurrentFrame();
   const p = progress(frame, 0, 20);
-  const facts = [`${swimMetres(workout)}m`, workout.level, `${workout.pool}m pool`];
   const set = {...text.statement, fontSize: 46, lineHeight: 1.1, color: color.chalk, whiteSpace: 'nowrap'} as const;
   const small = {...text.body, fontSize: 33, lineHeight: 1.2, color: color.mist, whiteSpace: 'nowrap'} as const;
   return (
@@ -49,22 +54,19 @@ export const SeriesCard: React.FC<{
           ))}
         </div>
         <div style={{height: 44}} />
-        <SwimBlocks workout={workout} width={INNER} height={150} done={swimLengths(workout) * progress(frame, 10, 26)} grow={(i) => progress(frame, 4 + i, 14)} />
+        {graph}
         <div style={{height: 44}} />
         <div style={{display: 'grid', gap: 24}}>
-          {SWIM_PARTS.map((part, i) => {
+          {rows.map((row, i) => {
             const r = progress(frame, 10 + i * 4, 16);
-            const s = workout[part];
             return (
-              <div key={part} style={{opacity: r, translate: `${(1 - r) * -18}px 0`, display: 'flex', gap: 26}}>
-                <span style={{width: 14, borderRadius: 7, backgroundColor: partColor[part], flexShrink: 0}} />
+              <div key={row.name} style={{opacity: r, translate: `${(1 - r) * -18}px 0`, display: 'flex', gap: 26}}>
+                <span style={{width: 14, borderRadius: 7, background: row.bar ?? row.ink, flexShrink: 0}} />
                 <div style={{width: '100%'}}>
-                  <div style={{...text.label, letterSpacing: '0.06em', fontSize: 30, lineHeight: 1.2, color: partColor[part]}}>{s.name}</div>
+                  <div style={{...text.label, letterSpacing: '0.06em', fontSize: 30, lineHeight: 1.2, color: row.ink}}>{row.name}</div>
                   <div style={{display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 4}}>
-                    <div style={set}>
-                      {formatSet(s)} {s.cardEffort ?? s.effort}
-                    </div>
-                    <div style={small}>{formatRest(s)}</div>
+                    <div style={set}>{row.set}</div>
+                    <div style={small}>{row.detail}</div>
                   </div>
                 </div>
               </div>
@@ -74,12 +76,62 @@ export const SeriesCard: React.FC<{
         <div style={{height: 3, backgroundColor: color.line, margin: '34px 0 32px'}} />
         <div style={{opacity: progress(frame, 22, 14)}}>
           <div style={{...set, fontSize: 60}}>
-            Total: <span style={{color: color.coral}}>{swimMetres(workout)}m</span>
+            Total: <span style={{color: color.coral}}>{total}</span>
           </div>
           <div style={{...text.body, fontSize: 37, lineHeight: 1.2, color: color.chalk, marginTop: 14}}>{note}</div>
         </div>
       </Card>
       <div style={{position: 'absolute', inset: 0, borderRadius: 44, border: `6px solid ${color.coral}`, opacity: highlight}} />
     </div>
+  );
+};
+
+/** The card for a swim: one block for every length, and metres. */
+export const SwimCard: React.FC<Shared & {readonly workout: SwimWorkout}> = ({workout, ...shared}) => {
+  const frame = useCurrentFrame();
+  return (
+    <SeriesCard
+      {...shared}
+      facts={[`${swimMetres(workout)}m`, workout.level, `${workout.pool}m pool`]}
+      graph={<SwimBlocks workout={workout} width={INNER} height={150} done={swimLengths(workout) * progress(frame, 10, 26)} grow={(i) => progress(frame, 4 + i, 14)} />}
+      rows={SWIM_PARTS.map((part) => {
+        const s = workout[part];
+        return {name: s.name, ink: partColor[part], set: <>{formatSet(s)} {s.cardEffort ?? s.effort}</>, detail: formatRest(s)};
+      })}
+      total={`${swimMetres(workout)}m`}
+    />
+  );
+};
+
+/** The card for a session measured in minutes: bike, and run when that series starts. */
+export const MinutesCard: React.FC<Shared & {readonly workout: Workout; readonly level: string; /** Where it can be done */ readonly place: string}> = ({workout, level, place, ...shared}) => {
+  const frame = useCurrentFrame();
+  const {warmUp, work, recover, coolDown, rounds} = workout;
+  const total = totalMinutes(workout);
+  const effort = (rpe: readonly [number, number]) => `RPE ${formatRpe(rpe)}/10`;
+  return (
+    <SeriesCard
+      {...shared}
+      facts={[`${total} min`, level, place]}
+      graph={<WorkoutGraph workout={workout} width={INNER} height={126} minute={total * progress(frame, 10, 26)} grow={(_, i) => progress(frame, 4 + i * 1.5, 16)} names={0} details={0} />}
+      rows={[
+        {name: 'Warm-up', ink: color.teal, set: `${warmUp.minutes} min ${warmUp.effort}`, detail: effort(warmUp.rpe)},
+        {
+          name: 'Main set',
+          ink: color.coral,
+          // Work above, recovery below, in the same colours as the graph
+          bar: `linear-gradient(${color.coral} 64%, transparent 64%, transparent 69%, ${color.teal} 69%)`,
+          set: (
+            <>
+              {rounds} × ({work.minutes} min {work.effort}
+              <br />+ {recover.minutes} min {recover.effort})
+            </>
+          ),
+          detail: effort(work.rpe),
+        },
+        {name: 'Cool-down', ink: color.teal, set: `${coolDown.minutes} min ${coolDown.effort}`, detail: effort(coolDown.rpe)},
+      ]}
+      total={`${total} minutes`}
+    />
   );
 };

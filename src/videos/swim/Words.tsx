@@ -3,7 +3,7 @@ import {text} from '../../brand/fonts';
 import {color, grid, type} from '../../brand/tokens';
 import {SwimBlocks, partColor} from '../../charts/SwimBlocks';
 import {Appear, Moment} from '../../components/Moment';
-import {SeriesCard} from '../../components/SeriesCard';
+import {SwimCard} from '../../components/SeriesCard';
 import {LengthCounter, PoolLength} from '../../components/Swim';
 import {Headline, Statement} from '../../components/Type';
 import {POOL} from '../../environments/Pool';
@@ -62,7 +62,7 @@ const SetPanel: React.FC<Shared & {readonly part: SwimPart; readonly offset: num
 };
 
 const Highlighted: React.FC<{readonly props: SwimProps; readonly at: number}> = ({props, at}) => (
-  <SeriesCard series={props.series} title={props.cardTitle} workout={props.workout} note={props.cardNote} highlight={progress(useCurrentFrame(), at, 12)} />
+  <SwimCard series={props.series} title={props.cardTitle} workout={props.workout} note={props.cardNote} highlight={progress(useCurrentFrame(), at, 12)} />
 );
 
 /** Every headline and figure, each arriving as the narrator says it. */

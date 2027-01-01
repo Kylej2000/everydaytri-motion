@@ -6,6 +6,7 @@
  */
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
+import {followLines, seriesSchema} from '../src/data/series';
 import {flag, root} from './lib';
 
 const TEMPLATES = {
@@ -33,8 +34,12 @@ const edit = (file: string, changes: readonly (readonly [RegExp, string])[]) => 
   return [file, text] as const;
 };
 const option = [/(video:[\s\S]*?options:\n)/, `$1          - ${id}\n`] as const;
+/** The next number in the series, on the card, in the corner and in the closing line. */
+const series = seriesSchema.parse((JSON.parse(readFileSync(at(`content/${from}.json`), 'utf8')) as {series: unknown}).series);
+const next = {...series, episode: series.episode + 1};
 const files = [
-  ...['json', 'audio.json'].map((ext) => [`content/${id}.${ext}`, readFileSync(at(`content/${from}.${ext}`), 'utf8')] as const),
+  [`content/${id}.json`, edit(`content/${from}.json`, [[/("series": )\{[^}]*\}/, `$1{"name": "${next.name}", "episode": ${next.episode}}`], [/("endLine": )\[[^\]]*\]/, `$1${JSON.stringify(followLines(next)).replace('","', '", "')}`]])[1]] as const,
+  [`content/${id}.audio.json`, readFileSync(at(`content/${from}.audio.json`), 'utf8')] as const,
   edit(template.list, [
     [/^/, `import ${id} from '../../../content/${id}.json';\n`],
     [/\n};\n$/, `\n  ${id}: ${template.schema}.parse(${id}),\n};\n`],

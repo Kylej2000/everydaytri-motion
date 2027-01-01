@@ -1,13 +1,10 @@
-import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, type CalculateMetadataFunction} from 'remotion';
+import {AbsoluteFill, Sequence, useVideoConfig, type CalculateMetadataFunction} from 'remotion';
 import {AudioBed} from '../../audio/AudioBed';
 import {loadAudio, spokenWords, type AudioManifest} from '../../audio/manifest';
 import {SoundEffects} from '../../audio/SoundEffects';
-import {BrandBug} from '../../brand/Logo';
-import {grid, video} from '../../brand/tokens';
 import {ContactSheet} from '../../components/ContactSheet';
 import {EndCard} from '../../components/EndCard';
-import {SeriesTag} from '../../components/Swim';
-import {progress} from '../../motion/ease';
+import {SeriesSignature} from '../../components/Series';
 import {Stage} from './Stage';
 import {Words} from './Words';
 import {swimSchema, type SwimProps} from './schema';
@@ -15,19 +12,6 @@ import {swimSounds} from './sound';
 import {framesOf, swimTimeline} from './timeline';
 
 type Props = SwimProps & {readonly manifest?: AudioManifest | null};
-
-/** Wordmark and episode number hold their places until the card, which carries its own. */
-const Signature: React.FC<{readonly until: number; readonly series: SwimProps['series']}> = ({until, series}) => {
-  const opacity = 1 - progress(useCurrentFrame(), until - 2, 8);
-  return (
-    <>
-      <BrandBug opacity={opacity} />
-      <div style={{position: 'absolute', top: grid.logoTop + 5, right: video.width - grid.left - grid.width, opacity}}>
-        <SeriesTag {...series} />
-      </div>
-    </>
-  );
-};
 
 /** A narrated swim workout. Its length and every cut come from the recorded voice. */
 export const SwimVideo: React.FC<Props> = ({manifest = null, ...props}) => {
@@ -37,7 +21,7 @@ export const SwimVideo: React.FC<Props> = ({manifest = null, ...props}) => {
     <AbsoluteFill>
       <Stage line={line} />
       <Words props={props} line={line} />
-      <Signature until={Math.round(line.shot.card * fps)} series={props.series} />
+      <SeriesSignature until={Math.round(line.shot.card * fps)} series={props.series} />
       <Sequence name="End card" from={Math.round(line.shot.end * fps)}>
         <EndCard action={props.endAction} line={props.endLine} url={props.url} />
       </Sequence>

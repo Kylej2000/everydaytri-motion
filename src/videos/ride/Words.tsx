@@ -3,7 +3,7 @@ import {text} from '../../brand/fonts';
 import {color, grid, type} from '../../brand/tokens';
 import {WorkoutGraph} from '../../charts/WorkoutGraph';
 import {EffortBar} from '../../components/Effort';
-import {PlanCard} from '../../components/PlanCard';
+import {MinutesCard} from '../../components/SeriesCard';
 import {Headline, Statement} from '../../components/Type';
 import {progress} from '../../motion/ease';
 import {lerp} from '../../motion/vec';
@@ -53,7 +53,9 @@ const SessionStrip: React.FC<{readonly workout: RideProps['workout']; readonly l
   return <WorkoutGraph workout={workout} width={grid.width} height={84} minute={coolDownMinute(workout, line, frame / fps + offset)} grow={(_, i) => progress(frame, 5 + i, 16)} names={0} details={0} playhead={progress(frame, 12, 10)} />;
 };
 
-const Highlighted: React.FC<{readonly props: RideProps; readonly at: number}> = ({props, at}) => <PlanCard workout={props.workout} label={props.cardLabel} highlight={progress(useCurrentFrame(), at, 12)} delay={2} />;
+const Highlighted: React.FC<{readonly props: RideProps; readonly at: number}> = ({props, at}) => (
+  <MinutesCard series={props.series} title={props.cardTitle} workout={props.workout} level={props.cardLevel} place={props.cardPlace} note={props.cardNote} highlight={progress(useCurrentFrame(), at, 12)} />
+);
 
 /** Every headline and figure, each arriving as the narrator says it. */
 export const Words: React.FC<{readonly props: RideProps; readonly line: RideTimeline}> = ({props, line}) => {
@@ -102,10 +104,7 @@ export const Words: React.FC<{readonly props: RideProps; readonly line: RideTime
           <div style={{...text.body, fontSize: type.body, lineHeight: 1.2, color: color.chalk}}>{props.indoorNote}</div>
         </Appear>
       </Moment>
-      <Moment name="Summary title" from={cue.summary} to={shot.end + 0.1}>
-        <Headline lines={props.summaryTitle} size={76} />
-      </Moment>
-      <Moment name="Summary card" from={cue.summary - 0.1} to={shot.end + 0.1} top={546}>
+      <Moment name="Workout card" from={cue.summary - 0.1} to={shot.end + 0.1} top={246}>
         <Highlighted props={props} at={since(cue.summary - 0.1, cue.save)} />
       </Moment>
     </AbsoluteFill>

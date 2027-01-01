@@ -1,11 +1,10 @@
-import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, type CalculateMetadataFunction} from 'remotion';
+import {AbsoluteFill, Sequence, useVideoConfig, type CalculateMetadataFunction} from 'remotion';
 import {AudioBed} from '../../audio/AudioBed';
 import {loadAudio, spokenWords, type AudioManifest} from '../../audio/manifest';
 import {SoundEffects} from '../../audio/SoundEffects';
-import {BrandBug} from '../../brand/Logo';
 import {ContactSheet} from '../../components/ContactSheet';
 import {EndCard} from '../../components/EndCard';
-import {progress} from '../../motion/ease';
+import {SeriesSignature} from '../../components/Series';
 import {Stage} from './Stage';
 import {Words} from './Words';
 import {rideSchema, type RideProps} from './schema';
@@ -13,9 +12,6 @@ import {rideSounds} from './sound';
 import {framesOf, rideTimeline} from './timeline';
 
 type Props = RideProps & {readonly manifest?: AudioManifest | null};
-
-/** The wordmark holds its place, then hands over to the large one on the end card. */
-const Signature: React.FC<{readonly until: number}> = ({until}) => <BrandBug opacity={1 - progress(useCurrentFrame(), until - 7, 7)} />;
 
 /** A narrated bike workout. Its length and every cut come from the recorded voice. */
 export const RideVideo: React.FC<Props> = ({manifest = null, ...props}) => {
@@ -26,7 +22,7 @@ export const RideVideo: React.FC<Props> = ({manifest = null, ...props}) => {
     <AbsoluteFill>
       <Stage workout={props.workout} line={line} />
       <Words props={props} line={line} />
-      <Signature until={end} />
+      <SeriesSignature until={Math.round(line.shot.plan * fps)} series={props.series} />
       <Sequence name="End card" from={end}>
         <EndCard action={props.endAction} line={props.endLine} url={props.url} />
       </Sequence>

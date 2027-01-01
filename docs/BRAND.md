@@ -73,7 +73,11 @@ Three rounded bars, teal, coral, white, drawn on from the left. Use `<Divider>`.
 
 ## Series
 
-A series carries its name and number top right, level with the wordmark: `SWIM SERIES / 01`. It stays there until the workout card, which carries the same tag. Use `<SeriesTag>` and `<SeriesCard>`.
+There are three: Swim series, Bike series and Run series. Their names live in `src/data/series.ts`. Every episode, in every sport, has the same three things:
+
+- **Tag:** name and number top right, level with the wordmark: `SWIM SERIES / 01`. It stays there until the workout card. Use `<SeriesSignature>`.
+- **Card:** wordmark, tag, title, facts, graph, three parts, total and one note. Use `<SwimCard>` for metres and `<MinutesCard>` for minutes, bike or run.
+- **Ending:** "Save. Train. Repeat.", then "Follow for Bike Series episode 02." Use `<EndCard>`.
 
 ## Athletes
 
