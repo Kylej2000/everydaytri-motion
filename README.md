@@ -5,6 +5,7 @@ A video studio for EverydayTri that runs entirely in the cloud. Videos are writt
 - **Render and download from your iPhone:** [docs/IPHONE.md](docs/IPHONE.md)
 - **Make another video from the approved template:** [docs/TEMPLATE.md](docs/TEMPLATE.md)
 - **Make the next swim or run episode:** [docs/SWIM.md](docs/SWIM.md), [docs/RUN.md](docs/RUN.md)
+- **Make the next Lab film:** [docs/LAB.md](docs/LAB.md)
 - **Brand rules:** [docs/BRAND.md](docs/BRAND.md)
 - **Narration and music:** [docs/AUDIO.md](docs/AUDIO.md)
 - **Notes for Claude when making a new video:** [CLAUDE.md](CLAUDE.md)
@@ -38,6 +39,7 @@ Output is 1080 × 1920, 30 fps, H.264 with AAC audio, for Instagram Reels, TikTo
 
 | Name | What it is |
 | --- | --- |
+| `LabEpisode01` | 50 seconds: EverydayTri Lab 01, why running slower can help you run faster, with Ryan's narration |
 | `RunSeries01` | 37 seconds: Run Series episode 01, a 25-minute first run-walk with Ryan's narration |
 | `SwimSeries01` | 38 seconds: Swim Series episode 01, a 400 m first pool session with Ryan's narration |
 | `FirstBikeWorkoutV2` | 33 seconds: Bike Series episode 01, a 30-minute first ride with Ryan's narration |

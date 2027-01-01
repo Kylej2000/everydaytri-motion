@@ -1,0 +1,40 @@
+{
+  "voice": {
+    "voiceId": "EvfUC5EzfWjmoPWebkXG",
+    "modelId": "eleven_v4",
+    "stability": 0.35,
+    "similarityBoost": 0.75,
+    "speed": 1
+  },
+  "narration": [
+    {
+      "id": "narration",
+      "startSeconds": 0.3,
+      "text": "[curious] [conversational] Want to run faster? You might need to slow down.\n\n[warmly] When you're starting out, it's easy to think every run needs to be hard.\n\nBut easy running helps build your aerobic fitness.\n\n[curious] Over time, your body becomes better at delivering and using oxygen to produce energy.\n\n[warmly] That means you can sustain exercise for longer, and it can help you become a stronger, faster runner.\n\nHarder sessions have their place, but not every run needs to leave you exhausted.\n\n[curious] So how slow should you go?\n\n[warmly] Aim for a pace where you can still hold a conversation. Walking breaks are absolutely fine too.\n\nTrain smarter, not just harder.\n\nEveryday Try Lab. The science, made simple.",
+      "pauses": [
+        {"after": "faster?", "seconds": 0.2},
+        {"after": "down.", "seconds": 0.7},
+        {"after": "hard.", "seconds": 0.7},
+        {"after": "fitness.", "seconds": 1.1},
+        {"after": "time,", "seconds": 0.2},
+        {"after": "delivering", "seconds": 0.35},
+        {"after": "energy.", "seconds": 1.7},
+        {"after": "longer,", "seconds": 0.3},
+        {"after": "runner.", "seconds": 1.1},
+        {"after": "place,", "seconds": 0.25},
+        {"after": "exhausted.", "seconds": 0.9},
+        {"after": "go?", "seconds": 0.7},
+        {"after": "conversation.", "seconds": 0.7},
+        {"after": "too.", "seconds": 0.8},
+        {"after": "harder.", "seconds": 1.0},
+        {"after": "Lab.", "seconds": 0.3}
+      ]
+    }
+  ],
+  "music": {
+    "prompt": "Premium minimalist scientific documentary soundtrack. Atmospheric ambient textures, warm cinematic synth layers, subtle organic percussion, restrained rhythmic movement and a gentle sense of curiosity and discovery. Sophisticated, immersive and quietly uplifting. No vocals, no aggressive electronic music, no epic cinematic drums, no dramatic drops and no corporate advertising sound. Suitable underneath warm documentary narration.",
+    "durationSeconds": 64,
+    "volume": 0.3
+  },
+  "effects": []
+}

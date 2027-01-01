@@ -14,7 +14,7 @@ export const audioScript = z.object({
     z.object({
       id: z.string().regex(/^[a-z0-9-]+$/),
       /** Words to speak. Directions in [brackets] are acted, not spoken (Eleven v4). */
-      text: z.string().min(1).max(600),
+      text: z.string().min(1).max(1200),
       startSeconds: z.number().min(0),
       /** Extra breath after a word, added to the finished recording for free. Words are matched in order. */
       pauses: z.array(z.object({after: z.string(), seconds: z.number().min(0).max(3)})).optional(),

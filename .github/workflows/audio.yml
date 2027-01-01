@@ -7,8 +7,9 @@ on:
       video:
         description: Which video
         type: choice
-        default: RunSeries01
+        default: LabEpisode01
         options:
+          - LabEpisode01
           - RunSeries01
           - SwimSeries01
           - FirstBikeWorkoutV2

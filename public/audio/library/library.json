@@ -161,5 +161,65 @@
     "peak": -21.7,
     "source": "ElevenLabs sound effects, made for RunSeries01",
     "prompt": "One single relaxed walking footstep, soft trainer rolling from heel to toe on a smooth country path, close, quiet and short, one step only, no voices"
+  },
+  {
+    "id": "heartbeat",
+    "use": "One soft heartbeat, heard from inside the chest",
+    "file": "audio/library/heartbeat.mp3",
+    "seconds": 1.2,
+    "lufs": -27.1,
+    "peak": -9.6,
+    "source": "ElevenLabs sound effects, made for LabEpisode01",
+    "prompt": "One single soft human heartbeat, a warm muffled lub-dub heard from inside the chest, gentle and close, rounded with no click, short natural decay, one beat only, no music, no hiss"
+  },
+  {
+    "id": "grains",
+    "use": "Thousands of fine grains moving: particle figures and transformations",
+    "file": "audio/library/grains.mp3",
+    "seconds": 40,
+    "lufs": -24,
+    "peak": -9.7,
+    "source": "ElevenLabs sound effects, made for LabEpisode01",
+    "prompt": "Thousands of very fine dry sand grains drifting and settling softly through the air, delicate smooth granular movement, natural and organic, continuous, quiet, no wind, no beeps, no electronic sounds, no music"
+  },
+  {
+    "id": "microscopic",
+    "use": "Inside the body, at the scale of cells",
+    "file": "audio/library/microscopic.mp3",
+    "seconds": 40,
+    "lufs": -24,
+    "peak": -13.2,
+    "source": "ElevenLabs sound effects, made for LabEpisode01",
+    "prompt": "Warm soft microscopic ambience, gentle fluid movement inside a living body, muted and close, slow smooth organic texture, steady and continuous, calm, no bubbles, no heartbeat, no voices, no music, no electronic sounds"
+  },
+  {
+    "id": "settle",
+    "use": "One piece of data landing",
+    "file": "audio/library/settle.mp3",
+    "seconds": 0.6,
+    "lufs": -38.1,
+    "peak": -9.6,
+    "source": "ElevenLabs sound effects, made for LabEpisode01",
+    "prompt": "One tiny soft felt and wood tap, like a small pebble placed gently on a wooden table, warm, quiet, very short, one tap only, no reverb, no beep"
+  },
+  {
+    "id": "dive",
+    "use": "The camera going from one scale to a smaller one",
+    "file": "audio/library/dive.mp3",
+    "seconds": 2.48,
+    "lufs": -25.1,
+    "peak": -12.3,
+    "source": "ElevenLabs sound effects, made for LabEpisode01",
+    "prompt": "Soft slow airy swell moving from open air into warm muffled depth, like gently sinking under a blanket, smooth and low, gradual rise and gentle fall, no impact, no whoosh, no science fiction sound"
+  },
+  {
+    "id": "lab-signature",
+    "use": "The EverydayTri Lab ending. Keep it for the Lab",
+    "file": "audio/library/lab-signature.mp3",
+    "seconds": 3.48,
+    "lufs": -24,
+    "peak": -4.7,
+    "source": "ElevenLabs sound effects, made for LabEpisode01",
+    "prompt": "Understated closing audio signature: one soft low heartbeat, then two warm felt piano notes rising gently a fifth, with a faint airy glass shimmer, calm, curious and resolved, intimate and premium, no drums, no voice"
   }
 ]

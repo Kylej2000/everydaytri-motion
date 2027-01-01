@@ -1,3 +1,7 @@
+import labEpisode01 from '../content/LabEpisode01.json';
+import {LAB_SHEET_FRAMES, LabEpisode01, LabSheet, labEpisode01Metadata} from './videos/lab/LabEpisode01';
+import {labEpisode01Schema} from './videos/lab/schema';
+import {LabViews} from './lab/LabViews';
 import {Fragment} from 'react';
 import {Composition, Folder} from 'remotion';
 import './brand/fonts';
@@ -159,6 +163,27 @@ export const Root: React.FC = () => (
           />
         </Fragment>
       ))}
+      <Composition
+        id="LabEpisode01"
+        component={LabEpisode01}
+        durationInFrames={1480}
+        fps={30}
+        width={1080}
+        height={1920}
+        schema={labEpisode01Schema}
+        defaultProps={labEpisode01Schema.parse(labEpisode01)}
+        calculateMetadata={labEpisode01Metadata}
+      />
+      <Composition
+        id="LabEpisode01Sheet"
+        component={LabSheet}
+        durationInFrames={1480}
+        fps={30}
+        {...sheetSize(LAB_SHEET_FRAMES)}
+        schema={labEpisode01Schema}
+        defaultProps={labEpisode01Schema.parse(labEpisode01)}
+        calculateMetadata={labEpisode01Metadata}
+      />
     </Folder>
     <Folder name="Library">
       <Composition id="Loops" component={Loops} width={1080} height={1920} fps={30} durationInFrames={300} />
@@ -169,6 +194,7 @@ export const Root: React.FC = () => (
       <Composition id="RunViews" component={RunViews} width={1080} height={1920} fps={30} durationInFrames={RUN_VIEWS_FRAMES} />
       <Composition id="Data" component={DataSheet} width={1080} height={1920} fps={30} durationInFrames={240} />
       <Composition id="Diagram" component={DiagramSheet} width={1080} height={1920} fps={30} durationInFrames={180} />
+      <Composition id="LabViews" component={LabViews} width={1080} height={1920} fps={30} durationInFrames={180} />
       <Composition id="Course3D" component={CourseSheet} width={1080} height={1920} fps={30} durationInFrames={150} />
     </Folder>
   </>

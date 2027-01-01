@@ -21,5 +21,5 @@ export const flag = (name: string): string | undefined => {
 };
 
 /** Videos that contain Three.js. Cloud machines have no graphics card, and drawing 3D in software makes every frame about 4x slower, so only these pay for it. */
-const USES_3D = ['Course3D'];
+const USES_3D = ['Course3D', 'LabEpisode01', 'LabEpisode01Sheet'];
 export const chromiumOptionsFor = (id: string) => ({gl: USES_3D.includes(id) ? ('swangle' as const) : null});
