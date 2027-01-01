@@ -3,6 +3,7 @@
 A video studio for EverydayTri that runs entirely in the cloud. Videos are written in code (Remotion, React, TypeScript), rendered by GitHub Actions, and downloaded as finished MP4s from an iPhone.
 
 - **Render and download from your iPhone:** [docs/IPHONE.md](docs/IPHONE.md)
+- **Make another video from the approved template:** [docs/TEMPLATE.md](docs/TEMPLATE.md)
 - **Brand rules:** [docs/BRAND.md](docs/BRAND.md)
 - **Narration and music:** [docs/AUDIO.md](docs/AUDIO.md)
 - **Notes for Claude when making a new video:** [CLAUDE.md](CLAUDE.md)

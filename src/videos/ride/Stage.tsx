@@ -21,7 +21,7 @@ const Scene: React.FC<{readonly place: Place; readonly workout: Workout; readonl
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
-  const view = viewFrom(cameraFor(line, place, t));
+  const view = viewFrom(cameraFor(line, place, t, workout));
   const crank = crankDegrees(82, t, 30);
   const metres = metresAt(workout, line, t);
   const wheel = wheelTurn(metres);

@@ -154,7 +154,7 @@ describe('camera', () => {
   const placeAt = (t: number): Place => (t < line.shot.effort ? 'road' : t < line.shot.feel ? 'effort' : t < line.shot.room ? 'feel' : t < line.shot.plan ? 'room' : 'plan');
 
   it('moves without jumps, and keeps some of the rider in every frame', () => {
-    const path = frames.map((t) => ({t, place: placeAt(t), at: viewFrom(cameraFor(line, placeAt(t), t)).project(v3(100, -450, 0))}));
+    const path = frames.map((t) => ({t, place: placeAt(t), at: viewFrom(cameraFor(line, placeAt(t), t, w)).project(v3(100, -450, 0))}));
     path.forEach(({t, place, at}, i) => {
       expect(at.x, `at ${t.toFixed(2)}s`).toBeGreaterThan(0);
       expect(at.x, `at ${t.toFixed(2)}s`).toBeLessThan(video.width);
@@ -165,7 +165,7 @@ describe('camera', () => {
 
   it('hides two cuts by matching the camera on both sides', () => {
     for (const [at, before, after] of [[line.shot.effort, 'road', 'effort'], [line.shot.feel, 'effort', 'feel']] as const) {
-      const [a, b] = [viewFrom(cameraFor(line, before, at)), viewFrom(cameraFor(line, after, at))].map((v) => v.project(v3(0, 0, 100)));
+      const [a, b] = [viewFrom(cameraFor(line, before, at, w)), viewFrom(cameraFor(line, after, at, w))].map((v) => v.project(v3(0, 0, 100)));
       expect(a!.x).toBeCloseTo(b!.x, 3);
       expect(a!.k).toBeCloseTo(b!.k, 5);
     }
@@ -214,7 +214,7 @@ describe('sound', () => {
   });
 
   it('keeps every effect well below the voice and inside the video', () => {
-    for (const cue of rideSounds(line)) {
+    for (const cue of rideSounds(line, w.rounds)) {
       const entry = library.find((s) => s.id === cue.sound);
       expect(entry, cue.sound).toBeDefined();
       expect(cue.level).toBeLessThanOrEqual(MIX.voice - (cue.sound === 'sting' ? 5 : 12));

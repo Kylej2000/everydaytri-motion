@@ -1,0 +1,385 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`approved template > keeps its camera angles, pace and sound cues 1`] = `
+{
+  "STEP": 0.17,
+  "WIPE": 0.7,
+  "cameras": [
+    {
+      "azimuth": 56,
+      "centre": {
+        "x": 560,
+        "y": 1277.73,
+      },
+      "distance": 3700,
+      "elevation": 3.15,
+      "focal": 2900,
+      "place": "road",
+      "target": {
+        "x": 220,
+        "y": -640,
+        "z": 0,
+      },
+    },
+    {
+      "azimuth": 3.9,
+      "centre": {
+        "x": 541.08,
+        "y": 1289.69,
+      },
+      "distance": 5250,
+      "elevation": 3.92,
+      "focal": 3000,
+      "place": "road",
+      "target": {
+        "x": 90,
+        "y": -450,
+        "z": 0,
+      },
+    },
+    {
+      "azimuth": 14.68,
+      "centre": {
+        "x": 537.44,
+        "y": 1082.74,
+      },
+      "distance": 1750,
+      "elevation": 4.17,
+      "focal": 2900,
+      "place": "road",
+      "target": {
+        "x": 20,
+        "y": -40,
+        "z": 60,
+      },
+    },
+    {
+      "azimuth": -3.9,
+      "centre": {
+        "x": 497.55,
+        "y": 1098.29,
+      },
+      "distance": 7600,
+      "elevation": 6.87,
+      "focal": 3000,
+      "place": "effort",
+      "target": {
+        "x": 150,
+        "y": -330,
+        "z": 0,
+      },
+    },
+    {
+      "azimuth": -51.55,
+      "centre": {
+        "x": 586.99,
+        "y": 1179.98,
+      },
+      "distance": 22429,
+      "elevation": 17.06,
+      "focal": 1500,
+      "place": "effort",
+      "target": {
+        "x": 8108.71,
+        "y": -100,
+        "z": 0,
+      },
+    },
+    {
+      "azimuth": -9.87,
+      "centre": {
+        "x": 522.57,
+        "y": 1072.61,
+      },
+      "distance": 8592.17,
+      "elevation": 7.02,
+      "focal": 2900,
+      "place": "effort",
+      "target": {
+        "x": 301.3,
+        "y": -418.96,
+        "z": 0,
+      },
+    },
+    {
+      "azimuth": 23.98,
+      "centre": {
+        "x": 538.02,
+        "y": 1177,
+      },
+      "distance": 1750,
+      "elevation": 1.96,
+      "focal": 2900,
+      "place": "feel",
+      "target": {
+        "x": 70,
+        "y": -400,
+        "z": 60,
+      },
+    },
+    {
+      "azimuth": 50.25,
+      "centre": {
+        "x": 558.6,
+        "y": 1292.93,
+      },
+      "distance": 2850,
+      "elevation": 1,
+      "focal": 3000,
+      "place": "feel",
+      "target": {
+        "x": 300,
+        "y": -830,
+        "z": 0,
+      },
+    },
+    {
+      "azimuth": -67.61,
+      "centre": {
+        "x": 542.11,
+        "y": 1258.4,
+      },
+      "distance": 6829.68,
+      "elevation": 10.66,
+      "focal": 3000,
+      "place": "feel",
+      "target": {
+        "x": 90,
+        "y": -420,
+        "z": 0,
+      },
+    },
+    {
+      "azimuth": 32.85,
+      "centre": {
+        "x": 562.11,
+        "y": 1268.21,
+      },
+      "distance": 6300,
+      "elevation": 7.17,
+      "focal": 3000,
+      "place": "room",
+      "target": {
+        "x": 150,
+        "y": -470,
+        "z": 0,
+      },
+    },
+    {
+      "azimuth": -23.69,
+      "centre": {
+        "x": 537.14,
+        "y": 1691.93,
+      },
+      "distance": 14200,
+      "elevation": 1.86,
+      "focal": 3000,
+      "place": "plan",
+      "target": {
+        "x": 90,
+        "y": -440,
+        "z": 0,
+      },
+    },
+    {
+      "azimuth": 13.65,
+      "centre": {
+        "x": 537.8,
+        "y": 1674.41,
+      },
+      "distance": 10400,
+      "elevation": 1.89,
+      "focal": 3000,
+      "place": "plan",
+      "target": {
+        "x": 90,
+        "y": -440,
+        "z": 0,
+      },
+    },
+  ],
+  "shots": {
+    "away": 17.65,
+    "effort": 5.7,
+    "end": 29.2,
+    "feel": 13.9,
+    "plan": 23.25,
+    "road": 0,
+    "room": 20.45,
+  },
+}
+`;
+
+exports[`approved template > keeps its camera angles, pace and sound cues 2`] = `
+[
+  {
+    "at": 0,
+    "fadeIn": 0.5,
+    "fadeOut": 0.9,
+    "level": -37,
+    "name": "Road",
+    "seconds": 20.95,
+    "sound": "road",
+  },
+  {
+    "at": 23.25,
+    "fadeIn": 1,
+    "fadeOut": 2.5,
+    "level": -41,
+    "name": "Road again",
+    "seconds": 10.05,
+    "skip": 4,
+    "sound": "road",
+  },
+  {
+    "at": 5.1,
+    "fadeIn": 0.5,
+    "fadeOut": 1.1,
+    "level": -34,
+    "name": "Pedals close",
+    "seconds": 2.3,
+    "sound": "drivetrain",
+  },
+  {
+    "at": 13.4,
+    "fadeIn": 0.45,
+    "fadeOut": 0.9,
+    "level": -33,
+    "name": "Pedals working",
+    "seconds": 3,
+    "skip": 6,
+    "sound": "drivetrain",
+  },
+  {
+    "at": 20.45,
+    "fadeIn": 0.5,
+    "fadeOut": 0.6,
+    "level": -35,
+    "name": "Turbo trainer",
+    "seconds": 3.3,
+    "skip": 14,
+    "sound": "drivetrain",
+  },
+  {
+    "at": 2.35,
+    "level": -36,
+    "name": "Swing alongside",
+    "sound": "whoosh-low",
+  },
+  {
+    "at": 5.25,
+    "level": -33,
+    "name": "Into the pedals",
+    "sound": "whoosh",
+  },
+  {
+    "at": 9.05,
+    "level": -35,
+    "name": "Back to see it all",
+    "sound": "whoosh-low",
+  },
+  {
+    "at": 13.45,
+    "level": -33,
+    "name": "Into the effort",
+    "sound": "whoosh",
+  },
+  {
+    "at": 17.55,
+    "level": -34,
+    "name": "Round behind",
+    "sound": "whoosh-low",
+  },
+  {
+    "at": 20.52,
+    "level": -33,
+    "name": "To the turbo",
+    "sound": "swish",
+  },
+  {
+    "at": 23.32,
+    "level": -33,
+    "name": "To the plan",
+    "sound": "swish",
+  },
+  {
+    "at": 9.6,
+    "level": -28,
+    "name": "Round 1",
+    "sound": "chime",
+  },
+  {
+    "at": 9.77,
+    "level": -28,
+    "name": "Round 2",
+    "sound": "chime-2",
+  },
+  {
+    "at": 9.94,
+    "level": -28,
+    "name": "Round 3",
+    "sound": "chime-3",
+  },
+  {
+    "at": 26.7,
+    "level": -30,
+    "name": "Save it",
+    "sound": "chime",
+  },
+  {
+    "at": 29.2,
+    "fadeOut": 0.4,
+    "level": -21,
+    "name": "Brand ending",
+    "sound": "sting",
+  },
+]
+`;
+
+exports[`approved template > keeps its palette 1`] = `
+{
+  "base": "#1E2830",
+  "carbon": "#10171C",
+  "carbonLight": "#5E6E77",
+  "chalk": "#F2F5F8",
+  "coral": "#F0663B",
+  "coralDeep": "#8A4835",
+  "coralInk": "#473230",
+  "coralLight": "#FFA383",
+  "frame": "#4A5C66",
+  "frameLight": "#93A3AB",
+  "ink": "#161E25",
+  "line": "#4F5960",
+  "mist": "#BAC3C9",
+  "panel": "#2D373E",
+  "shoe": "#F2F5F8",
+  "shoeFar": "#87949B",
+  "shoeFarShade": "#6A7880",
+  "shoeShade": "#C3CBD0",
+  "skin": "#DDE4E6",
+  "skinFar": "#75858D",
+  "skinFarShade": "#5F6F77",
+  "skinShade": "#A2AFB5",
+  "slate": "#7E8A92",
+  "suit": "#2B7680",
+  "suitFar": "#1D4750",
+  "suitFarShade": "#183B44",
+  "suitShade": "#1F5A64",
+  "teal": "#4CB5BA",
+  "tealDeep": "#256D76",
+  "tealInk": "#1E3840",
+  "tealLight": "#9ADDE0",
+}
+`;
+
+exports[`approved template > keeps its sound balance 1`] = `
+{
+  "fadeOutSeconds": 0.9,
+  "holdSeconds": 0.75,
+  "musicBelowVoice": 20,
+  "musicLift": 7,
+  "rampSeconds": 0.45,
+  "voice": -15.5,
+  "voicePeak": -2.5,
+}
+`;

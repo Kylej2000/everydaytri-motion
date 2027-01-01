@@ -13,7 +13,7 @@ Vertical videos (1080 × 1920, 30 fps) for a beginner triathlon brand. The owner
 
 ## Making a new video
 
-For another bike workout with narration, reuse `src/videos/ride` (the current standard): add `content/<Video>.json` and `<Video>.audio.json`, register `RideVideo` and `RideSheet`, and skip to step 4. Scene lengths come from the voice through `cues`, so never set them by hand. For a run or swim session without narration, reuse `src/videos/workout` the same way with `WorkoutVideo`.
+For another bike workout with narration, follow `docs/TEMPLATE.md`. `npm run new:ride -- <Name>` copies and registers everything; then edit the two content files. Keep the `music` setting as it is, so the existing recording is reused and only the narration is bought. Scene lengths come from the voice through `cues`, so never set them by hand. For a run or swim session without narration, reuse `src/videos/workout` the same way with `WorkoutVideo`.
 
 1. For anything else, copy the pattern in `src/videos/workout`: `schema.ts` (what the owner can edit), `timeline.ts` (scene frames), scenes. Build with the parts in `src/brand`, `src/components` and `src/charts`.
 2. Put words and numbers in `content/<Video>.json`. IDs are PascalCase, and the file name matches the composition ID.
@@ -31,5 +31,6 @@ For another bike workout with narration, reuse `src/videos/ride` (the current st
 - Prefer SVG, then Canvas. Use Three.js only when depth explains something, and add that video to `USES_3D` in `scripts/lib.ts`.
 - Compute sports numbers in `src/data/physics.ts` and test them. Do not invent athlete data.
 - Sound: levels live in `src/audio/mix.ts`, shared effects in `public/audio/library`. Reuse those before buying new ones, and never delete `audio/originals`. Ryan is voice `EvfUC5EzfWjmoPWebkXG`.
+- `src/videos/ride` is the owner's approved, permanent template. `tests/template.test.ts` records its look and sound: never update that snapshot unless the owner asks for a new look.
 - `FirstBikeWorkout` is the first version of `FirstBikeWorkoutV2`, kept for comparison. Leave it as it is.
 - ElevenLabs costs money. Never run `--spend` or the audio workflow with `SPEND` unless the owner asks for it in that conversation. The key lives only in GitHub Secrets.

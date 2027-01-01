@@ -29,7 +29,12 @@ No pull request yet? Ask Claude to open one.
 3. If Safari asks, tap **Download**. The file goes to the **Files** app, in **Downloads**.
 4. Open it in Files, tap **Share**, then **Save Video**. It is now in Photos, ready to post.
 
-Post the downloaded file itself. A screen recording, or a video saved from a chat preview, can be much smaller than the real one. To check a video in Photos, swipe up on it: it should say 1080 × 1920.
+### If the size is wrong
+
+Renders are checked at 1080 × 1920 before they are offered, so a smaller video is a copy made by an app on the way to you. Chat previews, messaging apps and screen recordings do this.
+
+- To check: open the video in Photos and swipe up. It should say 1080 × 1920. A 33-second final is about 28 MB.
+- To fix: download the file from **Actions**, as above. When sending it between apps, send it as a **file** or a zip, not as a video.
 
 `EverydayTri-FirstBikeWorkoutV2-overview.jpg` is one image showing the whole video, handy for a quick look.
 

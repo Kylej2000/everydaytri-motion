@@ -1,4 +1,5 @@
 import {breathe, cameraAt, v3, type Camera, type Keyframe} from '../../space/space';
+import {mainSetMinutes, type Workout} from '../../data/workout';
 import type {RideTimeline} from './timeline';
 
 const shot = (target: readonly [number, number, number], azimuth: number, elevation: number, distance: number, focal: number, y: number, x = 540): Camera => ({
@@ -22,7 +23,7 @@ const KNEE = shot([70, -400, 60], 24, 2, 1750, 2900, 1180);
 export type Place = 'road' | 'effort' | 'feel' | 'room' | 'plan';
 
 /** The whole film as camera positions. Each place has one unbroken move. */
-const keyframes = ({cue, shot: at, seconds}: RideTimeline): Record<Place, readonly Keyframe[]> => ({
+const keyframes = ({cue, shot: at, seconds}: RideTimeline, wide: number): Record<Place, readonly Keyframe[]> => ({
   // Hook: the rider comes at you, then the camera swings round to travel alongside
   road: [
     {at: 0, camera: shot([220, -640, 0], 56, 3, 3700, 2900, 1275, 560)},
@@ -36,8 +37,8 @@ const keyframes = ({cue, shot: at, seconds}: RideTimeline): Record<Place, readon
     {at: at.effort, camera: PEDALS},
     {at: at.effort + 1.6, camera: shot([150, -330, 0], -4, 7, 7600, 3000, 1100, 500), ease: release},
     {at: cue.main - 0.1, camera: shot([300, -330, 0], -14, 8, 8200, 2900, 1090, 480), ease: steady},
-    {at: cue.rounds - 0.1, camera: shot([8200, -100, 0], -52, 17, 22500, 1500, 1180, 585)},
-    {at: cue.work, camera: shot([7300, -100, 0], -50, 16.5, 21800, 1500, 1180, 585), ease: steady},
+    {at: cue.rounds - 0.1, camera: shot([8200 * wide, -100, 0], -52, 17, 22500 * wide, 1500, 1180, 585)},
+    {at: cue.work, camera: shot([7300 * wide, -100, 0], -50, 16.5, 21800 * wide, 1500, 1180, 585), ease: steady},
     {at: cue.work + 0.95, camera: shot([300, -420, 0], -10, 7, 8600, 2900, 1070, 520)},
     {at: at.feel - 0.5, camera: shot([350, -380, 0], 6, 7, 8300, 2900, 1070, 520), ease: steady},
     {at: at.feel, camera: KNEE, ease: push},
@@ -63,4 +64,8 @@ const keyframes = ({cue, shot: at, seconds}: RideTimeline): Record<Place, readon
   ],
 });
 
-export const cameraFor = (line: RideTimeline, place: Place, seconds: number) => breathe(cameraAt(keyframes(line)[place], seconds), seconds);
+/** The wide shot was composed for a 15-minute main set. Longer sets are seen from further back, so every round fits. */
+const WIDE_SHOT_MINUTES = 15;
+
+export const cameraFor = (line: RideTimeline, place: Place, seconds: number, workout: Workout) =>
+  breathe(cameraAt(keyframes(line, mainSetMinutes(workout) / WIDE_SHOT_MINUTES)[place], seconds), seconds);

@@ -11,6 +11,7 @@
     "studio": "remotion studio",
     "render": "tsx scripts/render.ts",
     "stills": "tsx scripts/stills.ts",
+    "new:ride": "tsx scripts/new-ride.ts",
     "audio:plan": "tsx scripts/audio/generate.ts",
     "audio:master": "tsx scripts/audio/generate.ts --master",
     "audio:library": "tsx scripts/audio/library.ts",

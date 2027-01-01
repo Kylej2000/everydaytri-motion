@@ -100,12 +100,14 @@ export const wordsFromAlignment = (a: Alignment): Word[] => {
   return words;
 };
 
-export type Plan = {jobs: (Job & {stem: string; cached: boolean})[]; characters: number; musicSeconds: number; effectSeconds: number};
+export type Plan = {jobs: (Job & {stem: string; cached: boolean; /** Folder the recording is in, or will be saved to */ dir: string})[]; characters: number; musicSeconds: number; effectSeconds: number};
 
-export const plan = (script: AudioScript, dir: string): Plan => {
+/** `elsewhere`: recordings made for other videos. The same request is reused from there, so shared music is bought once. */
+export const plan = (script: AudioScript, dir: string, elsewhere: readonly string[] = []): Plan => {
   const jobs = buildJobs(script).map((job) => {
     const stem = fileStem(job);
-    return {...job, stem, cached: existsSync(path.join(dir, `${stem}.mp3`)) && (job.kind !== 'voice' || existsSync(path.join(dir, `${stem}.json`)))};
+    const found = [dir, ...elsewhere].find((d) => existsSync(path.join(d, `${stem}.mp3`)) && (job.kind !== 'voice' || existsSync(path.join(d, `${stem}.json`))));
+    return {...job, stem, cached: found !== undefined, dir: found ?? dir};
   });
   const fresh = jobs.filter((j) => !j.cached);
   const seconds = (kind: Job['kind']) => fresh.filter((j) => j.kind === kind).reduce((n, j) => n + j.durationSeconds, 0);
@@ -120,8 +122,8 @@ export const generate = async (p: Plan, dir: string, publicDir: string, apiKey: 
   mkdirSync(dir, {recursive: true});
   const tracks: AudioTrack[] = [];
   for (const job of p.jobs) {
-    const audioFile = path.join(dir, `${job.stem}.mp3`);
-    const wordFile = path.join(dir, `${job.stem}.json`);
+    const audioFile = path.join(job.dir, `${job.stem}.mp3`);
+    const wordFile = path.join(job.dir, `${job.stem}.json`);
     if (!job.cached) {
       // One attempt only: a retry after an unclear failure could be charged twice
       const res = await fetcher(`${API}${job.url}?output_format=${FORMAT}`, {

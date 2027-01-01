@@ -1,11 +1,13 @@
 import type {SoundCue} from '../../audio/SoundEffects';
 import {STEP, WIPE, type RideTimeline} from './timeline';
 
+const NOTES = ['chime', 'chime-2', 'chime-3'] as const;
+
 /**
  * Sounds placed from the same moments as the picture. Levels are in LUFS and
  * deliberately low: the voice is -15.5, so most of this is felt, not noticed.
  */
-export const rideSounds = ({cue, shot, seconds}: RideTimeline): SoundCue[] => [
+export const rideSounds = ({cue, shot, seconds}: RideTimeline, rounds: number): SoundCue[] => [
   // Places
   {name: 'Road', sound: 'road', at: 0, seconds: shot.room + 0.5, level: -37, fadeIn: 0.5, fadeOut: 0.9},
   {name: 'Road again', sound: 'road', at: shot.plan, seconds: seconds - shot.plan, skip: 4, level: -41, fadeIn: 1, fadeOut: 2.5},
@@ -21,10 +23,8 @@ export const rideSounds = ({cue, shot, seconds}: RideTimeline): SoundCue[] => [
   {name: 'Round behind', sound: 'whoosh-low', at: shot.away - 0.1, level: -34},
   {name: 'To the turbo', sound: 'swish', at: shot.room + WIPE * 0.1, level: -33},
   {name: 'To the plan', sound: 'swish', at: shot.plan + WIPE * 0.1, level: -33},
-  // One soft note as each round is counted, each a step higher
-  {name: 'Round 1', sound: 'chime', at: cue.rounds, level: -28},
-  {name: 'Round 2', sound: 'chime-2', at: cue.rounds + STEP, level: -28},
-  {name: 'Round 3', sound: 'chime-3', at: cue.rounds + STEP * 2, level: -28},
+  // One soft note as each round is counted, each a step higher up to the third
+  ...Array.from({length: rounds}, (_, i): SoundCue => ({name: `Round ${i + 1}`, sound: NOTES[Math.min(i, 2)]!, at: cue.rounds + STEP * i, level: -28})),
   {name: 'Save it', sound: 'chime', at: cue.save, level: -30},
   {name: 'Brand ending', sound: 'sting', at: shot.end, level: -21, fadeOut: 0.4},
 ];

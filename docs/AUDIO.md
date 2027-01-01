@@ -47,7 +47,7 @@ To let GitHub do it instead, with your own key:
 ## What protects your credits and key
 
 - Nothing is bought without the word `SPEND`.
-- Recordings are stored by a fingerprint of the request, so the same line is never bought twice.
+- Recordings are stored by a fingerprint of the request, so the same line is never bought twice. This works across videos: a new one that keeps the template's `music` setting reuses that recording for free.
 - One run cannot exceed 3,000 characters, 120 seconds of music and 60 seconds of effects.
 - Failed requests are not retried, and recordings are saved as soon as they arrive.
 - Only the generating step can read the key. The render workflow never sees it.

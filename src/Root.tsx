@@ -1,9 +1,9 @@
+import {Fragment} from 'react';
 import {Composition, Folder} from 'remotion';
 import './brand/fonts';
 import {ContactSheet, sheetSize} from './components/ContactSheet';
 import cadenceDemo from '../content/CadenceDemo.json';
 import firstBikeWorkout from '../content/FirstBikeWorkout.json';
-import firstBikeWorkoutV2 from '../content/FirstBikeWorkoutV2.json';
 import {CadenceDemo} from './videos/cadence-demo/CadenceDemo';
 import {cadenceDemoSchema, type CadenceDemoProps} from './videos/cadence-demo/schema';
 import {DURATION} from './videos/cadence-demo/timeline';
@@ -12,6 +12,7 @@ import {CourseSheet, DataSheet, DiagramSheet} from './videos/library/Sheets';
 import {Turntable} from './videos/library/Turntable';
 import {withAudio} from './videos/register';
 import {RideSheet, RideVideo, SHEET_FRAMES, rideMetadata} from './videos/ride/RideVideo';
+import {RIDES} from './videos/ride/rides';
 import {rideSchema} from './videos/ride/schema';
 import {WorkoutVideo} from './videos/workout/WorkoutVideo';
 import {workoutVideoSchema, type WorkoutVideoProps} from './videos/workout/schema';
@@ -73,27 +74,31 @@ export const Root: React.FC = () => (
         defaultProps={workoutVideoSchema.parse(firstBikeWorkout)}
       />
       {/* Length is set from the narration, so the numbers here are only a starting point */}
-      <Composition
-        id="FirstBikeWorkoutV2"
-        component={RideVideo}
-        durationInFrames={990}
-        fps={30}
-        width={1080}
-        height={1920}
-        schema={rideSchema}
-        defaultProps={rideSchema.parse(firstBikeWorkoutV2)}
-        calculateMetadata={rideMetadata('FirstBikeWorkoutV2')}
-      />
-      <Composition
-        id="FirstBikeWorkoutV2Sheet"
-        component={RideSheet}
-        durationInFrames={990}
-        fps={30}
-        {...sheetSize(SHEET_FRAMES)}
-        schema={rideSchema}
-        defaultProps={rideSchema.parse(firstBikeWorkoutV2)}
-        calculateMetadata={rideMetadata('FirstBikeWorkoutV2')}
-      />
+      {Object.entries(RIDES).map(([id, content]) => (
+        <Fragment key={id}>
+          <Composition
+            id={id}
+            component={RideVideo}
+            durationInFrames={990}
+            fps={30}
+            width={1080}
+            height={1920}
+            schema={rideSchema}
+            defaultProps={content}
+            calculateMetadata={rideMetadata(id)}
+          />
+          <Composition
+            id={`${id}Sheet`}
+            component={RideSheet}
+            durationInFrames={990}
+            fps={30}
+            {...sheetSize(SHEET_FRAMES)}
+            schema={rideSchema}
+            defaultProps={content}
+            calculateMetadata={rideMetadata(id)}
+          />
+        </Fragment>
+      ))}
     </Folder>
     <Folder name="Library">
       <Composition id="Loops" component={Loops} width={1080} height={1920} fps={30} durationInFrames={300} />

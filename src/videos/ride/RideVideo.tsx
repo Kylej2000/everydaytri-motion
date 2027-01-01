@@ -33,7 +33,7 @@ export const RideVideo: React.FC<Props> = ({manifest = null, ...props}) => {
       {props.audio ? (
         <>
           <AudioBed manifest={manifest} />
-          <SoundEffects cues={rideSounds(line)} />
+          <SoundEffects cues={rideSounds(line, props.workout.rounds)} />
         </>
       ) : null}
     </AbsoluteFill>

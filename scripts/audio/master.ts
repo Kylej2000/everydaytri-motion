@@ -1,4 +1,4 @@
-import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {copyFileSync, mkdirSync, readdirSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
 import {MIX} from '../../src/audio/mix';
 import type {AudioManifest, AudioTrack, Word} from '../../src/audio/manifest';
@@ -8,6 +8,12 @@ import type {AudioScript} from './script';
 
 /** Paid recordings, exactly as ElevenLabs returned them. Never edited, never deleted. */
 export const originalsDir = (id: string) => path.join(root, 'audio/originals', id);
+
+/** Recordings made for every other video, where an identical request is found and reused. */
+export const otherOriginals = (id: string) => {
+  const all = path.join(root, 'audio/originals');
+  return readdirSync(all).filter((d) => d !== id && d !== 'library').map((d) => path.join(all, d));
+};
 
 type Pause = {readonly after: string; readonly seconds: number};
 
@@ -64,12 +70,11 @@ export const polishVoice = (raw: Sound): Sound => {
 
 /** Writes public/audio/<id>/ from the originals. Free: it only processes files that are already here. */
 export const masterVideo = (id: string, script: AudioScript, tracks: readonly AudioTrack[]): AudioManifest => {
-  const from = originalsDir(id);
   const dir = path.join(root, 'public/audio', id);
   mkdirSync(dir, {recursive: true});
   const done = tracks.map((t): AudioTrack => {
     const file = `audio/${id}/${t.id}.mp3`;
-    const source = path.join(from, path.basename(t.file));
+    const source = path.join(root, 'public', t.file);
     if (t.kind === 'voice') {
       const pauses = script.narration.find((l) => l.id === t.id)?.pauses ?? [];
       const spoken = addPauses(load(source, 1), t.words ?? [], pauses);
@@ -90,6 +95,3 @@ export const masterVideo = (id: string, script: AudioScript, tracks: readonly Au
   writeFileSync(path.join(dir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
   return manifest;
 };
-
-export const hasOriginals = (id: string) => existsSync(originalsDir(id));
-export const readWords = (file: string) => JSON.parse(readFileSync(file, 'utf8')) as Word[];

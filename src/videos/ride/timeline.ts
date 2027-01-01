@@ -60,7 +60,8 @@ export const minuteAt = (w: Workout, {cue, shot}: RideTimeline, seconds: number)
   const first = w.warmUp.minutes;
   return through(
     [
-      [shot.effort, first - 5.4],
+      // A short warm-up is joined later, never before it has begun
+      [shot.effort, Math.max(0.5, first - 5.4)],
       [cue.main, first - 1.75],
       [cue.work + 0.1, first + 0.15],
       [cue.recover - 0.1, first + w.work.minutes - 0.1],

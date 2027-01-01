@@ -8,7 +8,7 @@ import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {root} from '../lib';
 import {LIMITS, generate, overLimit, overlaps, plan} from './elevenlabs';
-import {masterVideo, originalsDir} from './master';
+import {masterVideo, originalsDir, otherOriginals} from './master';
 import {audioScript} from './script';
 
 const id = process.argv.slice(2).find((a) => !a.startsWith('--'));
@@ -19,11 +19,11 @@ const publicDir = path.join(root, 'public');
 // Paid recordings are kept untouched here. The mastered copies the video plays are made from them.
 const dir = originalsDir(id);
 const script = audioScript.parse(JSON.parse(readFileSync(path.join(root, 'content', `${id}.audio.json`), 'utf8')));
-const p = plan(script, dir);
+const p = plan(script, dir, otherOriginals(id));
 
 for (const job of p.jobs) {
   const size = job.kind === 'voice' ? `${job.characters} characters` : `${job.durationSeconds} seconds`;
-  console.log(`${job.cached ? 'have' : 'NEW '}  ${job.kind.padEnd(5)}  ${job.id}  ${size}`);
+  console.log(`${!job.cached ? 'NEW ' : job.dir === dir ? 'have' : 'free'}  ${job.kind.padEnd(5)}  ${job.id}  ${size}${job.cached && job.dir !== dir ? `, reused from ${path.basename(job.dir)}` : ''}`);
 }
 console.log(`\nTo buy: ${p.characters} characters of speech, ${p.musicSeconds}s of music, ${p.effectSeconds}s of effects.`);
 if (overLimit(p)) {
