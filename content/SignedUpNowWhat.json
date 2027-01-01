@@ -1,0 +1,99 @@
+{
+  "title": "Signed up for a triathlon. Now what?",
+  "reveal": "That's where",
+  "tail": 2,
+  "audio": true,
+  "scenes": [
+    {
+      "kind": "desk",
+      "from": "Signed up",
+      "entry": {
+        "title": "You’re in!",
+        "race": "Your first sprint triathlon",
+        "legs": [["Swim", "750 m"], ["Bike", "20 km"], ["Run", "5 km"]],
+        "day": "Race day: Sunday 13 June"
+      },
+      "calendar": {"month": "June", "firstWeekday": 1, "days": 30, "race": 13},
+      "terms": ["FTP?", "CSS?", "Brick?", "Zone 2?"],
+      "wonder": "But what now",
+      "advice": ["what to train", "when to train", "how much"],
+      "titles": [
+        {"on": "Signed up", "lines": ["Signed up for", "a triathlon?"]},
+        {"on": "But what now", "lines": ["*Now what?"], "size": 190},
+        {"on": ["what to train", "when to train", "how much"], "lines": ["What to train.", "When to train.", "*How much to train."]}
+      ]
+    },
+    {
+      "kind": "phone",
+      "from": "That's where",
+      "early": 0.02,
+      "screens": [
+        {"on": "That's where", "picture": "home-phone", "top": 0, "to": 210, "wait": 1.4, "over": 1.6, "width": 0.62, "edge": 640, "turn": -14},
+        {"on": "Choose", "late": -0.1, "picture": "plans-phone", "top": 0, "to": 2560, "wait": 0.72, "over": 0.8, "tap": [0.165, 0.513, 0.22], "width": 0.74, "edge": 660, "turn": 10},
+        {"on": "set your race", "late": -0.1, "picture": "how-phone", "top": 760, "to": 1020, "wait": 0.1, "over": 0.9, "tap": [0.79, 0.29, 1.05], "width": 0.84, "edge": 660, "turn": -8},
+        {"on": "follow your", "late": -0.1, "picture": "how-phone", "top": 1020, "to": 4060, "wait": 0, "over": 1.05, "tap": [0.5, 0.265, 1.2], "width": 0.78, "edge": 660, "turn": 9},
+        {"on": "follow your", "late": 1.3, "picture": "workout-phone", "top": 0, "width": 0.84, "edge": 660, "turn": -4}
+      ],
+      "titles": [
+        {"on": "That's where", "late": 0.3, "lines": ["Triathlon training.", "*Made simpler."]},
+        {"on": "Choose", "label": "Step 01", "lines": ["Choose", "*your plan."]},
+        {"on": "set your race", "label": "Step 02", "lines": ["Set your", "*race date."]},
+        {"on": "follow your", "label": "Step 03", "lines": ["Follow", "*your training."]}
+      ]
+    },
+    {
+      "kind": "laptop",
+      "from": "training dashboard",
+      "early": 0.35,
+      "picture": "member-calendar",
+      "x": 0.5,
+      "y": 0.5,
+      "titles": [{"on": "training dashboard", "late": -0.2, "lines": ["Your own", "training", "*dashboard."]}]
+    },
+    {
+      "kind": "athlete",
+      "sport": "swim",
+      "session": "session-swim",
+      "from": "No monthly",
+      "early": 1.15,
+      "titles": [
+        {"on": "No monthly", "late": -1.05, "lines": ["One-off", "*purchase."]},
+        {"on": "monthly subscription", "late": 0.1, "lines": ["No monthly", "*subscription."]}
+      ]
+    },
+    {
+      "kind": "athlete",
+      "sport": "ride",
+      "session": "session-bike",
+      "from": "No TrainingPeaks",
+      "titles": [{"on": "No TrainingPeaks", "lines": ["No TrainingPeaks", "*required."]}]
+    },
+    {
+      "kind": "athlete",
+      "sport": "run",
+      "session": "session-run",
+      "from": "Just structured",
+      "titles": [{"on": "Just structured", "lines": ["Swim, bike, run.", "*Week by week."]}]
+    },
+    {
+      "kind": "ready",
+      "from": "Less guesswork",
+      "picture": "member-calendar",
+      "titles": [
+        {"on": ["Less guesswork", "More confidence"], "lines": ["Less guesswork.", "*More confidence."]},
+        {"on": "confidence", "late": 0.6, "lines": ["Built for beginners.", "*Made for real life."]}
+      ]
+    },
+    {
+      "kind": "end",
+      "from": "Everyday Try",
+      "early": 0.15,
+      "line": "Your first triathlon starts",
+      "lines": ["Your first triathlon", "starts here."],
+      "action": "Find your training plan.",
+      "url": "everydaytri.com",
+      "note": "Plans launch January 2027",
+      "titles": []
+    }
+  ]
+}

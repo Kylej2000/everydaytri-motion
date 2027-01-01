@@ -1,3 +1,6 @@
+import {PROMO_SHEET_FRAMES, PromoSheet, PromoVideo, promoMetadata} from './videos/promo/PromoVideo';
+import {PROMOS} from './videos/promo/promos';
+import {promoSchema} from './videos/promo/schema';
 import {PromoAthletes, PromoDesk, PromoFigures} from './promo/PromoViews';
 import whatIfYouDid from '../content/WhatIfYouDid.json';
 import {STORY_SHEET_FRAMES, WhatIfYouDid, WhatIfYouDidSheet, whatIfYouDidMetadata} from './videos/story/WhatIfYouDid';
@@ -10,6 +13,7 @@ import {ShotTest} from './story/shots/ShotTest';
 import {StoryGear, StoryViews} from './story/StoryViews';
 import {Fragment} from 'react';
 import {Composition, Folder} from 'remotion';
+import {z} from 'zod';
 import './brand/fonts';
 import {ContactSheet, sheetSize} from './components/ContactSheet';
 import cadenceDemo from '../content/CadenceDemo.json';
@@ -166,6 +170,31 @@ export const Root: React.FC = () => (
             schema={runSchema}
             defaultProps={content}
             calculateMetadata={runMetadata(id)}
+          />
+        </Fragment>
+      ))}
+      {Object.entries(PROMOS).map(([id, content]) => (
+        <Fragment key={id}>
+          <Composition
+            id={id}
+            component={PromoVideo}
+            durationInFrames={1200}
+            fps={30}
+            width={1080}
+            height={1920}
+            schema={promoSchema.extend({id: z.string()})}
+            defaultProps={{...content, id}}
+            calculateMetadata={promoMetadata(id)}
+          />
+          <Composition
+            id={`${id}Sheet`}
+            component={PromoSheet}
+            durationInFrames={1200}
+            fps={30}
+            {...sheetSize(PROMO_SHEET_FRAMES)}
+            schema={promoSchema.extend({id: z.string()})}
+            defaultProps={{...content, id}}
+            calculateMetadata={promoMetadata(id)}
           />
         </Fragment>
       ))}

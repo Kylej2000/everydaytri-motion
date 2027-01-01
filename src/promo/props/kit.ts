@@ -52,7 +52,7 @@ const turned = (profile: readonly (readonly [number, number])[], m: Material) =>
 export const makeMug = (): Group =>
   group(
     turned([[0, 0], [0.036, 0], [0.039, 0.003], [0.04, 0.09], [0.0385, 0.092], [0.0365, 0.09], [0.0355, 0.012], [0, 0.01]], matter({color: color.coral, rough: 0.45, both: true})),
-    casting(new Mesh(new CylinderGeometry(0.0358, 0.0358, 0.001, 36).translate(0, 0.078, 0), matter({color: '#2B1D18', rough: 0.3}))),
+    casting(new Mesh(new CylinderGeometry(0.0358, 0.0358, 0.001, 36).translate(0, 0.078, 0), matter({color: '#1E120D', rough: 0.95}))),
     hose([[0.038, 0.074, 0], [0.062, 0.072, 0], [0.068, 0.046, 0], [0.056, 0.022, 0], [0.038, 0.02, 0]], 0.0055, matter({color: color.coral, rough: 0.45})),
   );
 /** A desk lamp whose shade points at `to`. Its light is the studio's `lamp`. */
@@ -76,8 +76,8 @@ export const makeDesk = (w = 1.5, d = 0.68, h = 0.735): Group => {
 export const makeChair = (): Group => {
   const shell = matter({color: color.tealDeep, rough: 0.75});
   const leg = stuff.dark();
-  const seat = solid(sculpt([limb([-0.17, 0.455, -0.14], [0.17, 0.452, -0.14], 0.022, 0.022, 0.05), limb([-0.17, 0.455, 0.14], [0.17, 0.452, 0.14], 0.022, 0.022, 0.05), egg([0, 0.45, 0], [[1, 0, 0], 0.215], [[0, 1, 0], 0.022], [[0, 0, 1], 0.215], 0.05)], 0.009), shell);
-  const back = solid(sculpt([egg([-0.24, 0.72, 0], [[0.2, 0.98, 0], 0.15], [[0.98, -0.2, 0], 0.018], [[0, 0, 1], 0.2], 0.03)], 0.009), shell);
+  const seat = solid(sculpt([limb([-0.17, 0.455, -0.14], [0.17, 0.452, -0.14], 0.022, 0.022, 0.05), limb([-0.17, 0.455, 0.14], [0.17, 0.452, 0.14], 0.022, 0.022, 0.05), egg([0, 0.45, 0], [[1, 0, 0], 0.215], [[0, 1, 0], 0.022], [[0, 0, 1], 0.215], 0.05)], 0.0055), shell);
+  const back = solid(sculpt([egg([-0.24, 0.72, 0], [[0.2, 0.98, 0], 0.15], [[0.98, -0.2, 0], 0.018], [[0, 0, 1], 0.2], 0.03)], 0.0055), shell);
   return group(seat, back, ...[-1, 1].map((z) => bar([-0.19, 0.45, z * 0.11], [-0.25, 0.68, z * 0.11], 0.009, leg)), ...[-1, 1].flatMap((x) => [-1, 1].map((z) => bar([x * 0.14, 0.44, z * 0.14], [x * 0.21, 0, z * 0.2], 0.012, leg, 0.009))));
 };
 export const makePlant = (): Group => {

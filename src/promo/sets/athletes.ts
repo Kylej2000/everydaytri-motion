@@ -1,14 +1,18 @@
-import {BoxGeometry, BufferAttribute, CapsuleGeometry, Color, ConeGeometry, CylinderGeometry, Group, InstancedMesh, Mesh, MeshPhysicalMaterial, PlaneGeometry} from 'three';
+import {BoxGeometry, BufferAttribute, CapsuleGeometry, Color, ConeGeometry, CylinderGeometry, Group, InstancedMesh, Mesh, MeshPhysicalMaterial, PlaneGeometry, type Texture} from 'three';
 import {scenery} from '../../brand/tokens';
 import {crankDegrees} from '../../motion/cycling';
 import {GAITS, type GaitName} from '../../motion/gait';
 import {land, many} from '../../story/form/kit';
 import {gaitPose, moved, ridePose, swimPose, type Pose} from '../../story/people/pose';
 import {BIKE} from '../../motion/cycling';
+import {lerp} from '../../motion/vec';
+import {settle} from '../../motion/ease';
+import {along, cross, ease, len, sub, unit, type V} from '../../story/form/v';
+import {makeCard} from '../devices/device';
 import {makeWirePerson, type WireOptions} from '../people/wirePerson';
 import {makeHelmet, makeRoadBike, makeSwimCap, makeSwimGoggles, makeTrainers} from '../props/kit';
 import {matter, stuff} from '../stage/materials';
-import {casting, studio} from '../stage/stage';
+import {casting, studio, type Eye, type Shot} from '../stage/stage';
 
 /** Swimming, cycling and running: a wireframe person, real kit and a stylised place. Athletes stay at the origin and the world passes them. */
 const person: WireOptions = {heft: 0.28, curve: 0.3};
@@ -40,8 +44,6 @@ const country = (speed: number, o: {readonly road: number; readonly tone: string
   const moves = [passing(marks, 2.6, speed), passing(posts, 5, speed), passing(caps, 5, speed), passing(trees as unknown as Group, 18.4, speed), passing(edge, 3.2, speed)];
   return {group: g, at: (t: number) => moves.forEach((m) => m(t))};
 };
-
-
 
 export const rideSet = (speed = 7.4) => {
   const s = studio({key: [-1.6, 4.6, 3.6], at: [0.1, 0.7, 0], power: 125, spread: 32, floor: false, sky: 1.05});
@@ -85,10 +87,10 @@ export const runSet = (gait: GaitName = 'easyJog') => {
 };
 
 export const swimSet = (speed = 1.15) => {
-  const s = studio({key: [-1.2, 4.2, 2.2], at: [0.2, 0, 0], power: 120, spread: 36, floor: false, sky: 1.1, rim: 1.2});
+  const s = studio({key: [-1.2, 4.2, 2.2], at: [0.2, 0, 0], power: 120, spread: 36, floor: false, sky: 1.1, rim: 0.35});
   const [w, d, nx, nz] = [13, 7.5, 150, 86];
   const g = new PlaneGeometry(w, d, nx, nz).rotateX(-Math.PI / 2);
-  const surface = new Mesh(g, new MeshPhysicalMaterial({color: new Color('#2E8D96'), roughness: 0.16, metalness: 0, transparent: true, opacity: 0.8, clearcoat: 0.6, clearcoatRoughness: 0.12}));
+  const surface = new Mesh(g, new MeshPhysicalMaterial({color: new Color('#2E8D96'), roughness: 0.34, metalness: 0, transparent: true, opacity: 0.8, clearcoat: 0.25, clearcoatRoughness: 0.3, specularIntensity: 0.6}));
   surface.receiveShadow = true;
   const floor = new Mesh(new PlaneGeometry(w, d).rotateX(-Math.PI / 2), matter({color: scenery.water, rough: 1}));
   floor.position.y = -1.3;
@@ -129,6 +131,42 @@ export const swimSet = (speed = 1.15) => {
       }
       pos.needsUpdate = true;
       g.computeVertexNormals();
+    },
+  };
+};
+
+const SETS = {swim: () => swimSet(), ride: () => rideSet(), run: () => runSet()} as const;
+export type Sport = keyof typeof SETS;
+/** From and to: the camera travels between them for as long as the shot lasts */
+const VIEWS: Record<Sport, {readonly from: Eye; readonly to: Eye; /** The middle of the session card in the picture, in pixels, its width, and how far in front of the person it floats, in metres */ readonly card: readonly [x: number, y: number, width: number, near: number]}> = {
+  swim: {from: {at: [2.05, 1.05, 1.6], to: [0.2, 0.05, 0], fov: 41, focus: 2.5, aperture: 9, lift: -0.14}, to: {at: [1.85, 0.82, 1.85], to: [0.22, 0.06, 0], fov: 40, focus: 2.4, aperture: 9, lift: -0.14}, card: [360, 745, 560, 0.1]},
+  ride: {from: {at: [2.9, 0.95, 3.0], to: [-0.02, 0.78, 0.1], fov: 38, focus: 3.9, aperture: 16, lift: -0.18}, to: {at: [2.55, 1.15, 2.85], to: [-0.02, 0.78, 0.1], fov: 38, focus: 3.6, aperture: 16, lift: -0.18}, card: [350, 700, 540, 0.5]},
+  run: {from: {at: [3.0, 0.75, 2.3], to: [-0.2, 0.8, 0.2], fov: 43, focus: 3.6, aperture: 16, lift: -0.17}, to: {at: [2.0, 1.05, 3.0], to: [-0.22, 0.8, 0.14], fov: 42, focus: 3.4, aperture: 16, lift: -0.17}, card: [345, 735, 520, 0.5]},
+};
+
+/** One sport, with a real session from the training calendar floating beside the person doing it */
+export const athleteShot = (sport: Sport, session: Texture, seconds: number): Shot => {
+  const s = SETS[sport]();
+  const {from, to, card: [x, y, across, near]} = VIEWS[sport];
+  const picture = session.image as {width: number; height: number};
+  const card = makeCard(1, picture.height / picture.width, session, {corner: 0.04, depth: 0.018, edge: '#F2F5F8'});
+  s.scene.add(casting(card.group));
+  const between = (a: V, b: V, k: number): V => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+  return {
+    scene: s.scene,
+    at: (t) => {
+      s.at(t + 0.4);
+      const k = ease(t, -0.6, seconds + 0.6);
+      const eye: Eye = {at: between(from.at, to.at, k), to: between(from.to, to.to, k), fov: lerp(from.fov, to.fov, k), focus: lerp(from.focus!, to.focus!, k), aperture: from.aperture!, lift: lerp(from.lift!, to.lift!, k)};
+      const towards = unit(sub(eye.at, eye.to));
+      const right = unit(cross([0, 1, 0], towards));
+      const arrive = settle(Math.min(1, Math.max(0, (t - 0.12) / 0.7)));
+      // Metres across one pixel, at the depth where the card floats
+      const pixel = (2 * Math.tan((eye.fov * Math.PI) / 360) * (len(sub(eye.at, eye.to)) - near)) / 1920;
+      card.group.scale.setScalar(across * pixel);
+      card.group.position.set(...along(eye.to, [right, (x - 540 - (1 - arrive) * 760) * pixel], [cross(towards, right), (960 - (eye.lift ?? 0) * 1920 - y + 7 * Math.sin(t * 1.4)) * pixel], [towards, near]));
+      card.group.rotation.set(-Math.asin(towards[1]) * 0.9, Math.atan2(towards[0], towards[2]) + 0.16 - (1 - arrive) * 0.8 + 0.03 * Math.sin(t * 0.9), 0, 'YXZ');
+      return {eye, finish: {top: 0.6}};
     },
   };
 };

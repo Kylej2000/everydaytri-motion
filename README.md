@@ -40,6 +40,7 @@ Output is 1080 × 1920, 30 fps, H.264 with AAC audio, for Instagram Reels, TikTo
 
 | Name | What it is |
 | --- | --- |
+| `SignedUpNowWhat` | 40 seconds: the first promotional film, Signed up for a triathlon. Now what?, with the real website and Ryan's narration |
 | `WhatIfYouDid` | 45 seconds: the New Year film, What If You Actually Did It?, with Ryan's narration and its own score |
 | `LabEpisode01` | 50 seconds: EverydayTri Lab 01, why running slower can help you run faster, with Ryan's narration |
 | `RunSeries01` | 37 seconds: Run Series episode 01, a 25-minute first run-walk with Ryan's narration |

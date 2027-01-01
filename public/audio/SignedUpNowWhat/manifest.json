@@ -1,0 +1,418 @@
+{
+  "source": "elevenlabs",
+  "tracks": [
+    {
+      "id": "narration",
+      "kind": "voice",
+      "file": "audio/SignedUpNowWhat/narration.mp3",
+      "startSeconds": 0.4,
+      "durationSeconds": 38,
+      "volume": 1,
+      "words": [
+        {
+          "text": "Signed",
+          "start": 0.08,
+          "end": 0.32
+        },
+        {
+          "text": "up",
+          "start": 0.4,
+          "end": 0.48
+        },
+        {
+          "text": "for",
+          "start": 0.52,
+          "end": 0.56
+        },
+        {
+          "text": "your",
+          "start": 0.64,
+          "end": 0.72
+        },
+        {
+          "text": "first",
+          "start": 0.84,
+          "end": 0.96
+        },
+        {
+          "text": "triathlon?",
+          "start": 1.08,
+          "end": 1.76
+        },
+        {
+          "text": "Brilliant.",
+          "start": 2.37,
+          "end": 3.13
+        },
+        {
+          "text": "But",
+          "start": 3.37,
+          "end": 3.53
+        },
+        {
+          "text": "what",
+          "start": 3.69,
+          "end": 3.85
+        },
+        {
+          "text": "now?",
+          "start": 3.93,
+          "end": 4.37
+        },
+        {
+          "text": "Knowing",
+          "start": 5.2,
+          "end": 5.44
+        },
+        {
+          "text": "what",
+          "start": 5.52,
+          "end": 5.68
+        },
+        {
+          "text": "to",
+          "start": 5.76,
+          "end": 5.84
+        },
+        {
+          "text": "train,",
+          "start": 6,
+          "end": 6.28
+        },
+        {
+          "text": "when",
+          "start": 6.4,
+          "end": 6.56
+        },
+        {
+          "text": "to",
+          "start": 6.64,
+          "end": 6.72
+        },
+        {
+          "text": "train",
+          "start": 6.88,
+          "end": 7.04
+        },
+        {
+          "text": "and",
+          "start": 7.12,
+          "end": 7.28
+        },
+        {
+          "text": "how",
+          "start": 7.4,
+          "end": 7.52
+        },
+        {
+          "text": "much",
+          "start": 7.6,
+          "end": 7.84
+        },
+        {
+          "text": "to",
+          "start": 7.92,
+          "end": 8
+        },
+        {
+          "text": "train",
+          "start": 8.16,
+          "end": 8.32
+        },
+        {
+          "text": "can",
+          "start": 8.44,
+          "end": 8.56
+        },
+        {
+          "text": "feel",
+          "start": 8.68,
+          "end": 8.8
+        },
+        {
+          "text": "overwhelming.",
+          "start": 8.96,
+          "end": 9.68
+        },
+        {
+          "text": "That's",
+          "start": 10.32,
+          "end": 10.56
+        },
+        {
+          "text": "where",
+          "start": 10.64,
+          "end": 10.8
+        },
+        {
+          "text": "Everyday",
+          "start": 10.88,
+          "end": 11.2
+        },
+        {
+          "text": "Try",
+          "start": 11.28,
+          "end": 11.52
+        },
+        {
+          "text": "comes",
+          "start": 11.6,
+          "end": 11.84
+        },
+        {
+          "text": "in.",
+          "start": 11.92,
+          "end": 12.331
+        },
+        {
+          "text": "Choose",
+          "start": 13.1,
+          "end": 13.26
+        },
+        {
+          "text": "a",
+          "start": 13.42,
+          "end": 13.527
+        },
+        {
+          "text": "training",
+          "start": 13.633,
+          "end": 13.74
+        },
+        {
+          "text": "plan,",
+          "start": 13.94,
+          "end": 14.18
+        },
+        {
+          "text": "set",
+          "start": 15.27,
+          "end": 15.43
+        },
+        {
+          "text": "your",
+          "start": 15.51,
+          "end": 15.59
+        },
+        {
+          "text": "race",
+          "start": 15.71,
+          "end": 15.83
+        },
+        {
+          "text": "date",
+          "start": 15.95,
+          "end": 16.07
+        },
+        {
+          "text": "and",
+          "start": 17.15,
+          "end": 17.31
+        },
+        {
+          "text": "follow",
+          "start": 17.43,
+          "end": 17.55
+        },
+        {
+          "text": "your",
+          "start": 17.63,
+          "end": 17.79
+        },
+        {
+          "text": "structured",
+          "start": 17.87,
+          "end": 18.19
+        },
+        {
+          "text": "workouts",
+          "start": 18.27,
+          "end": 18.75
+        },
+        {
+          "text": "through",
+          "start": 19.33,
+          "end": 19.41
+        },
+        {
+          "text": "your",
+          "start": 19.49,
+          "end": 19.57
+        },
+        {
+          "text": "own",
+          "start": 19.65,
+          "end": 19.89
+        },
+        {
+          "text": "training",
+          "start": 20.05,
+          "end": 20.21
+        },
+        {
+          "text": "dashboard.",
+          "start": 20.29,
+          "end": 20.89
+        },
+        {
+          "text": "No",
+          "start": 22.59,
+          "end": 22.67
+        },
+        {
+          "text": "monthly",
+          "start": 22.75,
+          "end": 22.99
+        },
+        {
+          "text": "subscription.",
+          "start": 23.07,
+          "end": 23.79
+        },
+        {
+          "text": "No",
+          "start": 24.17,
+          "end": 24.25
+        },
+        {
+          "text": "TrainingPeaks",
+          "start": 24.33,
+          "end": 24.81
+        },
+        {
+          "text": "required.",
+          "start": 24.89,
+          "end": 25.49
+        },
+        {
+          "text": "Just",
+          "start": 26.147,
+          "end": 26.17
+        },
+        {
+          "text": "structured",
+          "start": 26.25,
+          "end": 26.65
+        },
+        {
+          "text": "training",
+          "start": 26.85,
+          "end": 27.05
+        },
+        {
+          "text": "designed",
+          "start": 27.13,
+          "end": 27.37
+        },
+        {
+          "text": "to",
+          "start": 27.45,
+          "end": 27.53
+        },
+        {
+          "text": "help",
+          "start": 27.61,
+          "end": 27.77
+        },
+        {
+          "text": "you",
+          "start": 27.85,
+          "end": 28.01
+        },
+        {
+          "text": "prepare",
+          "start": 28.21,
+          "end": 28.41
+        },
+        {
+          "text": "for",
+          "start": 28.49,
+          "end": 28.57
+        },
+        {
+          "text": "your",
+          "start": 28.65,
+          "end": 28.89
+        },
+        {
+          "text": "first",
+          "start": 29.01,
+          "end": 29.13
+        },
+        {
+          "text": "finish",
+          "start": 29.21,
+          "end": 29.45
+        },
+        {
+          "text": "line.",
+          "start": 29.53,
+          "end": 30.021
+        },
+        {
+          "text": "Less",
+          "start": 30.59,
+          "end": 30.75
+        },
+        {
+          "text": "guesswork.",
+          "start": 30.83,
+          "end": 31.55
+        },
+        {
+          "text": "More",
+          "start": 32.03,
+          "end": 32.07
+        },
+        {
+          "text": "confidence.",
+          "start": 32.51,
+          "end": 32.961
+        },
+        {
+          "text": "Everyday",
+          "start": 34.63,
+          "end": 35.03
+        },
+        {
+          "text": "Try.",
+          "start": 35.11,
+          "end": 35.681
+        },
+        {
+          "text": "Your",
+          "start": 36,
+          "end": 36.16
+        },
+        {
+          "text": "first",
+          "start": 36.24,
+          "end": 36.4
+        },
+        {
+          "text": "triathlon",
+          "start": 36.48,
+          "end": 37.12
+        },
+        {
+          "text": "starts",
+          "start": 37.2,
+          "end": 37.52
+        },
+        {
+          "text": "here.",
+          "start": 37.6,
+          "end": 38.08
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "kind": "music",
+      "file": "audio/SignedUpNowWhat/music.mp3",
+      "startSeconds": 0,
+      "durationSeconds": 43.886,
+      "volume": 0.2474
+    }
+  ]
+}

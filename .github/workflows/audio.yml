@@ -7,8 +7,9 @@ on:
       video:
         description: Which video
         type: choice
-        default: WhatIfYouDid
+        default: SignedUpNowWhat
         options:
+          - SignedUpNowWhat
           - WhatIfYouDid
           - LabEpisode01
           - RunSeries01

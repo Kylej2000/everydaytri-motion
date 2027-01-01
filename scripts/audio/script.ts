@@ -25,8 +25,8 @@ export const audioScript = z.object({
       prompt: z.string().min(1).max(2000),
       durationSeconds: z.number().min(3).max(180),
       volume: z.number().min(0).max(1),
-      /** Plays parts of the finished recording in this order, [from, to] in seconds, joined softly. Free. Cut just before the first beat of a bar. */
-      arrange: z.array(z.tuple([z.number().min(0), z.number().min(0)])).optional(),
+      /** Plays parts of the finished recording in this order, [from, to] in seconds, joined softly. Free. Cut just before the first beat of a bar. A third number makes that part louder or quieter, in dB. */
+      arrange: z.array(z.union([z.tuple([z.number().min(0), z.number().min(0)]), z.tuple([z.number().min(0), z.number().min(0), z.number().min(-24).max(18)])])).optional(),
     })
     .nullable(),
   effects: z.array(

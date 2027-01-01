@@ -1,0 +1,95 @@
+{
+  "voice": {
+    "voiceId": "EvfUC5EzfWjmoPWebkXG",
+    "modelId": "eleven_v4",
+    "stability": 0.35,
+    "similarityBoost": 0.75,
+    "speed": 1
+  },
+  "narration": [
+    {
+      "id": "narration",
+      "startSeconds": 0.4,
+      "text": "[friendly] [upbeat] Signed up for your first triathlon?\n\n[warmly] Brilliant. [curious] But what now?\n\n[understanding] Knowing what to train, when to train and how much to train can feel overwhelming.\n\n[brightly] That's where Everyday Try comes in.\n\n[confident] Choose a training plan, set your race date and follow your structured workouts through your own training dashboard.\n\n[matter-of-fact] No monthly subscription. No TrainingPeaks required.\n\n[reassuring] Just structured training designed to help you prepare for your first finish line.\n\n[warmly] Less guesswork. [confident] More confidence.\n\n[brightly] Everyday Try.\n\n[warmly] Your first triathlon starts here.",
+      "pauses": [
+        {
+          "after": "triathlon?",
+          "seconds": 0.25
+        },
+        {
+          "after": "now?",
+          "seconds": 0.55
+        },
+        {
+          "after": "overwhelming.",
+          "seconds": 0.4
+        },
+        {
+          "after": "in.",
+          "seconds": 0.7
+        },
+        {
+          "after": "plan,",
+          "seconds": 1.05
+        },
+        {
+          "after": "date",
+          "seconds": 1.0
+        },
+        {
+          "after": "workouts",
+          "seconds": 0.5
+        },
+        {
+          "after": "dashboard.",
+          "seconds": 1.5
+        },
+        {
+          "after": "subscription.",
+          "seconds": 0.3
+        },
+        {
+          "after": "required.",
+          "seconds": 0.4
+        },
+        {
+          "after": "line.",
+          "seconds": 0.5
+        },
+        {
+          "after": "guesswork.",
+          "seconds": 0.2
+        },
+        {
+          "after": "confidence.",
+          "seconds": 1.6
+        },
+        {
+          "after": "Try.",
+          "seconds": 0.25
+        }
+      ]
+    }
+  ],
+  "music": {
+    "prompt": "Create a premium contemporary instrumental soundtrack for a modern endurance sports technology brand.\n\nBegin with an understated rhythmic pulse and atmospheric textures, creating curiosity and anticipation.\n\nGradually introduce warm electronic textures, tasteful organic percussion, subtle bass and uplifting melodic elements.\n\nBuild momentum as the product is revealed.\n\nThe soundtrack should feel modern, confident, optimistic and sophisticated.\n\nPremium sports technology commercial quality.\n\nNo vocals, no lyrics, no aggressive EDM, no cheesy corporate stock music, no epic orchestral trailer sounds and no exaggerated dramatic drops.\n\nMaintain sufficient space for conversational narration while creating a strong sense of forward momentum.\n\nTiming, steady 112 BPM throughout: 0:00 to 0:05 a sparse muted pulse and soft air, curious. 0:05 to 0:10 slightly tense, restless ticking textures layer up, unresolved harmony. 0:10 the tension clears and the harmony resolves: warm bass, organic percussion and an optimistic plucked motif arrive together. 0:10 to 0:34 steady confident momentum, adding one light layer every eight bars. 0:34 to 0:42 the fullest and warmest moment, uplifting melody. 0:42 to 0:46 a clean, confident final chord that rings out to silence.",
+    "durationSeconds": 46,
+    "volume": 0.5,
+    "arrange": [
+      [
+        6.4,
+        17.114,
+        12
+      ],
+      [
+        17.114,
+        34.256
+      ],
+      [
+        29.97,
+        46
+      ]
+    ]
+  },
+  "effects": []
+}

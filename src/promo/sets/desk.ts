@@ -1,12 +1,13 @@
 import {Group, Mesh, MeshStandardMaterial, PlaneGeometry, type Texture} from 'three';
-import {ease, mix, type V} from '../../story/form/v';
+import {along, cross, ease, mix, sub, unit, type V} from '../../story/form/v';
 import {between, plan, type Plan} from '../../story/people/pose';
+import {lerp} from '../../motion/vec';
 import {LAPTOP, makeCard, makeLaptop} from '../devices/device';
 import {makeWirePerson} from '../people/wirePerson';
-import {box, makeChair, makeDesk, makeLamp, makeMug, makePlant, makeTrainers, place} from '../props/kit';
+import {box, makeChair, makeDesk, makeHelmet, makeLamp, makeMug, makePlant, makeRoadBike, makeTrainers, place} from '../props/kit';
 import {advice, calendar, entryConfirmed} from '../props/papers';
 import {matter, stuff} from '../stage/materials';
-import {casting, studio} from '../stage/stage';
+import {casting, studio, type Eye, type Shot} from '../stage/stage';
 
 /** Someone at a desk at home. They face +x; the laptop faces them. Used by the opening, the clutter and the calm after it. */
 export const DESK = {top: 0.735, laptop: [0.5, 0.735, 0] as V, seat: [0, 0.535, 0] as V} as const;
@@ -40,17 +41,23 @@ export const act = (acting: Acting, t: number): Plan => {
 
 export type DeskWords = {readonly entry: Parameters<typeof entryConfirmed>[0]; readonly month: string; readonly firstWeekday: number; readonly days: number; readonly race: number; readonly terms: readonly string[]};
 
-/** Where each sheet of advice hangs round the person once it has arrived: place, turn, tilt and size */
-const CLOUD: readonly {readonly make: (w: DeskWords) => Texture; readonly size: readonly [number, number]; readonly at: V; readonly turn: number; readonly tilt: number}[] = [
-  {make: advice.spreadsheet, size: [0.45, 0.32], at: [0.3, 1.52, -0.52], turn: 62, tilt: -5},
-  {make: advice.video, size: [0.42, 0.2625], at: [0.46, 1.58, 0.36], turn: 52, tilt: 6},
-  {make: advice.swim, size: [0.29, 0.29], at: [0.62, 1.2, -0.62], turn: 66, tilt: 5},
-  {make: advice.bike, size: [0.38, 0.242], at: [0.1, 1.86, -0.1], turn: 56, tilt: 3},
-  {make: advice.run, size: [0.26, 0.282], at: [0.7, 1.16, 0.5], turn: 46, tilt: -6},
-  {make: (w) => advice.terms(w.terms[0]!, 'coral'), size: [0.25, 0.11], at: [0.72, 1.44, -0.14], turn: 58, tilt: -8},
-  {make: (w) => advice.terms(w.terms[1]!, 'dark'), size: [0.22, 0.097], at: [-0.1, 1.4, 0.58], turn: 48, tilt: 7},
-  {make: (w) => advice.terms(w.terms[2]!, 'dark'), size: [0.27, 0.119], at: [-0.05, 1.63, -0.66], turn: 64, tilt: 6},
-  {make: (w) => advice.terms(w.terms[3]!, 'coral'), size: [0.23, 0.102], at: [0.34, 1.98, 0.3], turn: 50, tilt: -4},
+/** Where the camera stands once it has come round to their face. The advice is laid out from here. */
+export const FACE: Eye = {at: [2.25, 1.42, 1.55], to: [0.12, 1.16, 0], fov: 40, lift: -0.12};
+/**
+ * Where each sheet hangs once it has arrived, as seen from FACE: metres to the
+ * right of the face, above it and towards the camera, then turn and tilt. The
+ * face and the top of the frame stay clear.
+ */
+const CLOUD: readonly {readonly make: (w: DeskWords) => Texture; readonly size: readonly [number, number]; readonly seen: V; readonly turn: number; readonly tilt: number}[] = [
+  {make: advice.spreadsheet, size: [0.36, 0.256], seen: [-0.33, 0.14, -0.1], turn: 16, tilt: -5},
+  {make: advice.video, size: [0.35, 0.219], seen: [0.33, 0.2, 0], turn: -16, tilt: 5},
+  {make: advice.run, size: [0.235, 0.255], seen: [0.33, -0.14, 0.22], turn: -14, tilt: -5},
+  {make: advice.swim, size: [0.24, 0.24], seen: [-0.32, -0.2, 0.24], turn: 15, tilt: 5},
+  {make: advice.bike, size: [0.3, 0.191], seen: [0.2, -0.38, 0.6], turn: -8, tilt: 4},
+  {make: (w) => advice.terms(w.terms[0]!, 'coral'), size: [0.2, 0.088], seen: [0.0, 0.3, 0.1], turn: 4, tilt: -6},
+  {make: (w) => advice.terms(w.terms[1]!, 'dark'), size: [0.17, 0.075], seen: [-0.26, -0.03, 0.42], turn: 14, tilt: 7},
+  {make: (w) => advice.terms(w.terms[2]!, 'dark'), size: [0.19, 0.084], seen: [0.25, 0.03, 0.38], turn: -14, tilt: 6},
+  {make: (w) => advice.terms(w.terms[3]!, 'coral'), size: [0.18, 0.08], seen: [-0.17, -0.33, 0.62], turn: 8, tilt: -5},
 ];
 
 export const deskSet = (words: DeskWords) => {
@@ -63,12 +70,13 @@ export const deskSet = (words: DeskWords) => {
   side.position.set(1.5, 0, -1.55);
   const floor = new Mesh(new PlaneGeometry(8, 8).rotateX(-Math.PI / 2), matter({color: '#4A4546', rough: 0.9}));
   const skirt = stuff.panel();
-  const far = new Mesh(new PlaneGeometry(7, 4).translate(0, 2, 0), matter({color: '#2C5F68', rough: 0.95}));
+  // The wall the laptop stands against is behind the key light, so it carries a little light of its own
+  const far = new Mesh(new PlaneGeometry(7, 4).translate(0, 2, 0), matter({color: '#2C5F68', rough: 0.95, glow: 0.34, glowColor: '#2C6A73'}));
   far.position.set(2.9, 0, 0);
   far.rotation.y = -Math.PI / 2;
   room.add(wall, side, far, floor, box([0.02, 0.1, 7], [-1.24, 0, 0], skirt), box([7, 0.1, 0.02], [1.5, 0, -1.54], skirt));
   const month = new Mesh(new PlaneGeometry(0.43, 0.5255), new MeshStandardMaterial({map: calendar(words.month, words.firstWeekday, words.days, words.race), roughness: 0.9}));
-  month.position.set(-1.235, 1.62, -0.52);
+  month.position.set(-1.235, 1.5, -0.52);
   month.rotation.y = Math.PI / 2;
   const shelf = box([0.2, 0.025, 0.85], [-1.13, 1.5, 0.62], matter({color: '#6B5347', rough: 0.65}));
   const books = new Group();
@@ -95,11 +103,14 @@ export const deskSet = (words: DeskWords) => {
     const card = makeCard(c.size[0], c.size[1], c.make(words), {corner: 0.014});
     casting(card.group).visible = false;
     s.scene.add(card.group);
-    return {...c, card};
+    const towards = unit(sub(FACE.at, FACE.to));
+    const right = unit(cross([0, 1, 0], towards));
+    const at = along([0.12, 1.2, 0], [right, c.seen[0]], [cross(towards, right), c.seen[1]], [towards, c.seen[2]]);
+    return {...c, card, at, away: along(at, [right, Math.sign(c.seen[0] || 1) * 1.1], [[0, 1, 0], 0.2]), base: (Math.atan2(towards[0], towards[2]) * 180) / Math.PI};
   });
   /** `t` is now; `come` and `go` are when each sheet starts to arrive and to leave, in seconds */
   const cloud = (t: number, come: readonly number[], go: number) =>
-    cards.forEach(({card, at, turn, tilt}, i) => {
+    cards.forEach(({card, at, away, base, turn, tilt}, i) => {
       const start = come[i % come.length]! + Math.floor(i / come.length) * 0.16;
       const k = ease(t, start, start + 0.75);
       const out = ease(t, go + i * 0.03, go + 0.65 + i * 0.03);
@@ -107,10 +118,9 @@ export const deskSet = (words: DeskWords) => {
       if (!card.group.visible) return;
       const drift = 0.016;
       const from: V = [0.55, 0.95, at[2] * 0.3];
-      const away: V = [at[0] * 1.2, at[1] + 0.25, at[2] * 3.4 + Math.sign(at[2] || 1) * 0.9];
       const p = mix(mix(from, at, 1 - (1 - k) ** 2), away, out * out);
       card.group.position.set(p[0] + Math.sin(t * 0.8 + i) * drift, p[1] + Math.sin(t * 1.1 + i * 2.1) * drift, p[2]);
-      card.group.rotation.set(0, ((turn + Math.sin(t * 0.6 + i * 1.7) * 4 + (1 - k) * 70 + out * 60) * Math.PI) / 180, (tilt * Math.PI) / 180, 'YXZ');
+      card.group.rotation.set(0, ((base + turn + Math.sin(t * 0.6 + i * 1.7) * 3 + (1 - k) * 70 + out * 60) * Math.PI) / 180, (tilt * Math.PI) / 180, 'YXZ');
       card.group.scale.setScalar(0.25 + 0.75 * k);
     });
   return {
@@ -118,11 +128,73 @@ export const deskSet = (words: DeskWords) => {
     laptop,
     person,
     entry,
+    chair,
     cloud,
     pose: (p: Plan) => {
       const q = plan(p);
       person.pose(q);
       shoes.follow(q);
+    },
+  };
+};
+
+/** The opening: an entry goes through, then "now what?", then all the advice at once, then quiet. Times are seconds in the shot. */
+export const deskShot = (words: DeskWords, when: {readonly wonder: number; readonly advice: readonly number[]; readonly clear: number}): Shot => {
+  const d = deskSet(words);
+  const [w, a, c] = [when.wonder, when.advice[0]!, when.clear];
+  return {
+    scene: d.scene,
+    at: (t) => {
+      d.pose(act([[0, 'pleased', 0], [w + 0.1, 'wondering', 0.75], [a + 1.5, 'overwhelmed', 1.1], [c + 0.55, 'settled', 0.7]], t));
+      d.cloud(t, when.advice, c);
+      // Over the shoulder to read the screen, round to the face, then slowly closer as it piles up
+      const round = ease(t, 0.75, w - 0.15);
+      const look = ease(t, 0.35, w * 0.62);
+      const push = ease(t, w, c);
+      const arc = Math.sin(Math.PI * round) * 0.55;
+      const eye: Eye = {
+        at: [lerp(-0.66, FACE.at[0], round) + arc * 0.2, lerp(1.42, FACE.at[1], round), lerp(0.56, FACE.at[2], round) + arc],
+        to: [lerp(0.5, FACE.to[0], look), lerp(0.9, FACE.to[1], look), lerp(0.04, 0, look)],
+        fov: lerp(40, FACE.fov, round) - 2.5 * push - 1.2 * Math.min(t, 1),
+        focus: lerp(1.2, 2.6, round),
+        aperture: lerp(20, 12, round),
+        lift: lerp(-0.13, FACE.lift!, round),
+      };
+      return {eye, finish: {top: 0.75, coral: 1 + 0.25 * push, exposure: 1.06}};
+    },
+  };
+};
+
+/** The same room, ready to go: standing tall, helmet under one arm, the bike by the wall and the week's plan open on the desk */
+export const readyShot = (words: DeskWords, screen: Texture): Shot => {
+  const d = deskSet(words);
+  d.chair.visible = false;
+  d.laptop.show(screen, {glare: 0.5});
+  place(d.laptop.group, [0.62, DESK.top, 0.16], 62);
+  d.laptop.open(104);
+  const bike = place(makeRoadBike().group, [-0.98, 0, 0.15], 90);
+  const helmet = makeHelmet();
+  const held = new Group();
+  held.add(helmet.group);
+  d.scene.add(casting(bike), held);
+  const calm: Plan = {
+    hips: [-0.28, 0.925, -0.3], facing: -24, lean: 0, tip: -1.5, twist: 4, nod: -3, look: -6,
+    hands: [{at: [0.03, 0.99, 0.235], pole: [-0.9, 0.05, 0.7], palm: [0.2, -0.2, -1], fingers: [0.75, -0.45, -0.5], curl: 0.35}, {at: [0.12, 0.98, 0.25], pole: [-0.7, -0.2, 0.8], palm: [0.1, 0.5, -1], fingers: [1, -0.1, -0.2], curl: 0.55}],
+    feet: [{at: [0.03, 0.078, 0.115], turn: 10}, {at: [-0.05, 0.078, 0.12], turn: 16}],
+  };
+  const a = (calm.facing * Math.PI) / 180;
+  const left = along([calm.hips[0], 1.05, calm.hips[2]], [[Math.cos(a), 0, -Math.sin(a)], 0.07], [[Math.sin(a), 0, Math.cos(a)], -0.235]);
+  held.position.set(...left);
+  held.rotation.set(0.15, a + 0.4, 1.25, 'YXZ');
+  return {
+    scene: d.scene,
+    at: (t) => {
+      const breath = Math.sin(t * 1.7);
+      const turn = ease(t, 0.1, 1.5);
+      d.pose({...calm, lean: 1.5 - 2.5 * turn + breath * 0.3, nod: lerp(9, -4, turn), look: lerp(-26, -4, turn) + Math.sin(t * 0.7) * 1.2});
+      const k = ease(t, 0, 4.2);
+      const eye: Eye = {at: [lerp(3.15, 2.75, k), lerp(1.0, 1.08, k), lerp(0.95, 0.5, k)], to: [0.05, 1.02, -0.02], fov: 38, focus: 3.0, aperture: 10, lift: -0.16};
+      return {eye, finish: {top: 0.6, teal: 1.1, exposure: 1.08}};
     },
   };
 };

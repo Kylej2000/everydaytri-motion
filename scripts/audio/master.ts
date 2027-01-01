@@ -60,20 +60,21 @@ export const addPauses = (sound: Sound, words: readonly Word[], pauses: readonly
 };
 
 /** Puts parts of a recording in a new order. Each part rings on for a moment under the start of the next, as it would in a room. */
-export const arrange = (sound: Sound, parts: readonly (readonly [from: number, to: number])[], ring = 0.09): Sound => {
+export const arrange = (sound: Sound, parts: readonly (readonly [from: number, to: number, decibels?: number])[], ring = 0.09): Sound => {
   const total = Math.round(parts.reduce((n, [a, b]) => n + b - a, 0) * RATE);
   const r = Math.round(ring * RATE);
   return sound.map((ch) => {
     const y = new Float64Array(total);
     let start = 0;
-    parts.forEach(([a, b], k) => {
+    parts.forEach(([a, b, decibels = 0], k) => {
+      const level = gain(decibels);
       const [from, n] = [Math.round(a * RATE), Math.round((b - a) * RATE)];
       const last = k === parts.length - 1;
       for (let i = 0; i < n + (last ? 0 : r); i++) {
         if (start + i >= total) break;
         const fadeIn = k === 0 ? Math.min(1, i / (r * 4)) : Math.sin((Math.min(1, i / r) * Math.PI) / 2);
         const fadeOut = i < n ? 1 : Math.cos((((i - n) / r) * Math.PI) / 2);
-        y[start + i]! += (ch[from + i] ?? 0) * fadeIn * fadeOut;
+        y[start + i]! += (ch[from + i] ?? 0) * fadeIn * fadeOut * level;
       }
       start += n;
     });
@@ -106,7 +107,9 @@ export const masterVideo = (id: string, script: AudioScript, tracks: readonly Au
       return {...t, file, volume: 1, durationSeconds: Number((voice[0]!.length / RATE).toFixed(3)), words: spoken.words};
     }
     const parts = t.kind === 'music' ? script.music?.arrange : undefined;
-    const raw = parts ? arrange(load(source), parts) : load(source);
+    const joined = parts ? arrange(load(source), parts) : load(source);
+    // Raising a quiet part also raises its sharpest ticks, so those are rounded off
+    const raw = parts?.some(([, , d = 0]) => d > 0) ? limit(joined, -2) : joined;
     if (parts) save(raw, path.join(root, 'public', file), 192);
     else copyFileSync(source, path.join(root, 'public', file));
     const lufs = loudness(raw);
