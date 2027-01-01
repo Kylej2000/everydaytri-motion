@@ -27,7 +27,7 @@ export const WhatIfYouDid: React.FC<Props> = ({manifest = null, ...content}) => 
       <Words lines={content.wanted} from={at.gogglesOnTable + 0.15} to={at.onTheStairs} rest={0.45} />
       <Words lines={content.figured} from={cue.certainly + 0.35} to={at.firstSteps + 0.1} />
       <Words lines={content.journey} from={[at.firstSteps + 0.2, at.openRoad + 0.05, at.catchingBreath + 0.55]} to={at.lastStretch} rest={0.5} />
-      <Words lines={content.imagine} from={at.overTheLine + CROSSING + 0.3} to={at.headland + 0.15} rest={0.5} />
+      <Words lines={content.imagine} from={at.overTheLine + CROSSING - 0.05} pace={1.8} to={at.headland + 0.15} rest={0.5} />
       <Words lines={content.whyNot} from={cue.ask} to={cue.make - 0.15} size={176} rest={0.35} />
       <Words lines={content.year} from={cue.make + 0.2} to={cue.brand - 0.35} rest={0.4} />
       <StoryEnd lines={content.endLines} url={content.url} mark={cue.brand - 0.1} line={cue.line} />
