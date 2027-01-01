@@ -40,7 +40,7 @@ export const LabEpisode01: React.FC<Props> = ({manifest = null, ...content}) => 
       <Note title={content.places.heart} from={shot.dive + 1.1} until={shot.vessel}>{content.anatomyNote}</Note>
       <Note title={content.places.blood} from={shot.vessel + 0.1} until={shot.muscle}>{content.anatomyNote}</Note>
       <Note title={content.places.muscle} from={shot.muscle + 0.1} until={shot.build}>{content.anatomyNote}</Note>
-      <Note from={shot.build + 0.6} until={shot.stand + 0.2}>{content.modelNote}</Note>
+      <Note from={shot.build + 0.6} until={shot.stand + 0.2}>{`${content.modelNote}\n${content.modelBoth}`}</Note>
       <Sequence name="Series mark" durationInFrames={Math.round(end * fps)}>
         <LabMark episode={content.episode} />
       </Sequence>

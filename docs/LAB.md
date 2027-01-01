@@ -76,6 +76,7 @@ Lab sounds in the shared library: `heartbeat`, `grains`, `microscopic`, `settle`
 
 - No pace, heart rate, zone or percentage for the viewer to aim at. A test checks this for episode 01.
 - Never say easy training is better than hard training, or that anything is guaranteed.
+- Show easy and harder training as equals. In a picture that compares them, neither may be smaller or dimmer than the other.
 - Anything that looks like data and is not says "Illustrative model" on screen.
 - Anatomy is stylised, clean and never graphic.
 - Three.js costs about three times as much render time a frame as grains here. Use it for the moments that need real volume.

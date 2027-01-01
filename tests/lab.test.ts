@@ -111,6 +111,18 @@ describe('Lab library', () => {
     expect(Array.from({length: 26}, (_, j) => strata.isHard(j)).filter(Boolean)).toHaveLength(4);
   });
 
+  it('never makes harder runs look worth less than easy ones', () => {
+    const [runs, hard] = [26, [4, 10, 15, 21]];
+    const strata = makeStrata({n: 5200, runs, hard});
+    const mean = (v: number[]) => v.reduce((a, b) => a + b, 0) / v.length;
+    const kind = (want: boolean) => (v: number, j: number) => (strata.isHard(j) === want ? [v] : []);
+    expect(mean(strata.layers.flatMap(kind(true)))).toBeCloseTo(mean(strata.layers.flatMap(kind(false))), 6);
+    // Brightening one kind leaves the other exactly as it was
+    const lens = lensFrom(shot);
+    const plain = strata.draw(lens).alpha.slice();
+    for (const glow of [-1, 1]) strata.draw(lens, {glow}).alpha.forEach((a, i) => expect(a).toBeGreaterThanOrEqual(plain[i]!));
+  });
+
   it('moves the speech bubble with the recorded words', () => {
     const w = words[3]!;
     expect(speaking(words, (w.start + w.end) / 2)).toBe(1);

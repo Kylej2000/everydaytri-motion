@@ -100,7 +100,7 @@ export const Note: React.FC<{readonly children: string; readonly title?: string;
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
-    <div style={{position: 'absolute', left: grid.left, top: 310, fontFamily, fontWeight: 400, fontSize: 30, lineHeight: 1.35, letterSpacing: '-0.01em', color: color.mist, opacity: progress(f, from * fps, 10) * (1 - progress(f, until * fps - 6, 6))}}>
+    <div style={{position: 'absolute', left: grid.left, top: 310, fontFamily, fontWeight: 400, fontSize: 30, lineHeight: 1.35, whiteSpace: 'pre-line', letterSpacing: '-0.01em', color: color.mist, opacity: progress(f, from * fps, 10) * (1 - progress(f, until * fps - 6, 6))}}>
       {title ? <div style={{fontWeight: 700, fontSize: 46, letterSpacing: '-0.03em', color: color.chalk}}>{title}</div> : null}
       {children}
     </div>
