@@ -1,15 +1,15 @@
-import {PlaneGeometry, Scene, type Group} from 'three';
+import {CylinderGeometry, PlaneGeometry, Scene, SphereGeometry, type Group} from 'three';
 import {color} from '../../brand/tokens';
 import {GAITS, gaitSpeed, type Gait} from '../../motion/gait';
 import {lerp} from '../../motion/vec';
-import {bar, box, group, land, place, roll, solid} from '../form/kit';
+import {bar, box, group, land, many, place, roll, solid} from '../form/kit';
 import {limb, sculpt, Sculpture} from '../form/sculpt';
 import {ease, type V} from '../form/v';
 import {AMA, DEV, JOAN, TOM, cloth} from '../people/cast';
 import {makePerson, type Look} from '../people/person';
-import {gaitPose, moved, plan, reaching, ridePose, swimPose} from '../people/pose';
+import {between, gaitPose, moved, plan, reaching, ridePose, swimPose, type Plan} from '../people/pose';
 import {SPRING, SUMMER, fence, hedge, meadow, ridges, trees, type Country} from '../places/country';
-import {arch, bunting, crowd, rails} from '../places/finish';
+import {arch, bunting, crowd, rails, welcome} from '../places/finish';
 import {HOUSE, boards, sash, wall} from '../places/home';
 import {pool} from '../places/pool';
 import {helmetStraps, makeBike, wear} from '../props/gear';
@@ -62,10 +62,11 @@ export const firstSteps: Make = () => {
   };
 };
 
+const SWIMMER: Look = {...JOAN, heft: 0.62, hair: {style: 'cap', paint: {color: color.coral, with: '#DB5329', chalk: 0.35, gloss: 0.25}}, top: {paint: cloth.navy, sleeve: 'none', loose: 0}, bottom: {paint: cloth.navy, leg: 'brief'}, shoes: null};
 /** 4b. One length of a quiet pool, from above */
 export const oneLength: Make = (d) => {
   const scene = new Scene();
-  const joan = makePerson({...JOAN, heft: 0.62, hair: {style: 'cap', paint: {color: color.coral, with: '#DB5329', chalk: 0.35, gloss: 0.25}}, top: {paint: cloth.navy, sleeve: 'none', loose: 0}, bottom: {paint: cloth.navy, leg: 'brief'}, shoes: null});
+  const joan = makePerson(SWIMMER);
   scene.add(makeSky({low: '#F3E0C4', mid: '#DCE0DA', high: '#B5CDD2', glow: '#FFE9C4'}), pool(40), joan.group);
   return {
     scene,
@@ -77,6 +78,36 @@ export const oneLength: Make = (d) => {
         eye: {at: [lerp(-1.2, -0.3, k), lerp(5.5, 5.1, k), lerp(0.5, 0.25, k)], to: [lerp(0.35, 1.1, k), 0, lerp(0.05, 0, k)], fov: 45, roll: lerp(-7, -3, k)},
         light: {sun: [0.5, 0.62, -0.55], sunColor: '#FFDDB0', sunPower: 0.72, sky: '#A9C3C6', ground: '#6FA4A8', air: '#CFE0DC', haze: 200, rim: 0.25, shadow: {at: [0.5, -0.5, 0], size: 4}},
         finish: {halo: 0.3, darks: '#04222B', contrast: 1.1, top: 0.35, vignette: 0.18, exposure: 0.95},
+      };
+    },
+  };
+};
+
+/** 4b, after the length. Arms on the side, getting her breath back. Everyone who swims knows this wall. */
+export const atTheWall: Make = (d) => {
+  const scene = new Scene();
+  const joan = makePerson(SWIMMER);
+  const tile: Paint = {color: '#D5D6CC', with: '#C3C8C1', patch: [0.3, 0.3, 0.3], chalk: 0.5, gloss: 0.25, rim: 0.15};
+  scene.add(
+    makeSky({low: '#E9D9C2', mid: '#B9CBCB', high: '#8FAEB6', glow: '#FFE2B8', spread: 0.8}), pool(40), joan.group,
+    box([6, 1.5, 12], [-3.06, -1.4, 0], tile), box([0.3, 0.05, 12], [-0.15, 0.1, 0], {color: '#4FA9AB', with: '#449A9F', patch: [0.2, 0.2, 0.2], chalk: 0.5, gloss: 0.3}),
+    ...[-3.2, -1.1, 1, 3.1].map((x) => box([0.35, 5, 0.3], [x + 3.4, 0, -6.2], {color: '#6F8E96', with: '#64838C', chalk: 0.6})),
+  );
+  return {
+    scene,
+    at: (t) => {
+      const breath = Math.sin(t * 5.2 + 0.6) * lerp(1, 0.55, t / d);
+      const up = ease(t, d * 0.45, d * 0.98);
+      joan.pose(plan({
+        hips: [0.4, -0.27 + breath * 0.008, 0], facing: 180, lean: 24, nod: lerp(44, 2, up) + breath * 2, look: lerp(6, -4, up), cock: lerp(7, 2, up), shrug: 0.012 + breath * 0.014,
+        hands: [{at: [0.5, 0.185, 0.0], pole: [0.05, -0.1, 1], fingers: [0.1, 0, -1], palm: [0, -1, 0], curl: 0.35}, {at: [0.43, 0.2, 0.02], pole: [0.05, -0.1, 1], fingers: [0.1, 0, -1], palm: [0, -1, 0], curl: 0.35}],
+        feet: [{at: [-0.3, -1.22, 0.1], pitch: 50}, {at: [-0.15, -1.25, 0.12], pitch: 40}],
+      }), 0.0088);
+      const k = t / d;
+      return {
+        eye: {at: [lerp(-1.5, -1.4, k), lerp(0.6, 0.56, k), lerp(1.5, 1.4, k)], to: [0.14, 0.5, -0.04], fov: 42, focus: 2.1, aperture: 30},
+        light: {sun: [0.55, 0.34, -0.72], sunColor: '#FFD3A0', sunPower: 0.95, sky: '#9AA9AA', ground: '#B0937F', air: '#CBD9D5', haze: 90, rim: 0.9, shadow: {at: [0, 0, 0], size: 2.4}},
+        finish: {halo: 0.45, top: 0.32, vignette: 0.24, contrast: 1.08},
       };
     },
   };
@@ -136,6 +167,44 @@ export const longGrass: Make = () => {
         eye: {at: [x + 0.55 - t * 0.25, 0.85, 4.1], to: [x + 0.25, 1.22, 0], fov: 41, focus: 4.1, aperture: 42},
         light: {sun: [-0.34, 0.25, -0.9], sunColor: '#FFC07A', sunPower: 1.05, sky: '#8E97A0', ground: '#7A6A4E', air: '#F0CDA2', airSun: '#FFE0A8', haze: 85, rim: 1.1, shadow: {at: [x, 0.7, 0.5], size: 3.4}},
         finish: {halo: 0.7, top: 0.12, vignette: 0.14},
+      };
+    },
+  };
+};
+
+/** 4d. The day it nearly stopped. Drizzle, hands on knees, and then she looks up. Nobody is pushing her. */
+export const catchingBreath: Make = (d) => {
+  const scene = new Scene();
+  const wet: Paint = {...TRACK, color: '#7C7468', with: '#6A655D', gloss: 0.35};
+  const grey: Country = {...SPRING, near: {...SPRING.near, color: '#66735F', with: '#5B695C'}, grass: {...SPRING.grass, color: '#7C8A62', with: '#697A5C'}};
+  const {y, parts} = lane(grey, wet, 0.85, [55, 110], 21);
+  const ama = makePerson(AMA);
+  // Two sheets of drizzle falling one after the other
+  const drop = new CylinderGeometry(0.0016, 0.0016, 0.16, 4);
+  const sheets = [0, 1].map(() => many(drop, {color: '#C9D5DA', chalk: 0, thin: 0.8, rim: 0}, 380, (_, luck) => ({at: [(luck('rx') - 0.5) * 6, luck('ry') * 4, (luck('rz') - 0.62) * 6.5], tilt: 5}), false));
+  scene.add(
+    makeSky({low: '#B7BDBB', mid: '#8796A0', high: '#56687A', glow: '#D9CDBB', cloud: 1, cloudLit: '#B9BEC0', cloudShade: '#64727F', spread: 0.9, disc: 0}), ...parts, ama.group, ...sheets,
+    meadow(grey, 4200, [-5, 9, -6, 3], 0.3, y, (_, z) => z < -0.8 || z > 1.3, 7), fence(-16, 20, -3.6, y, HOUSE.board),
+    trees(grey, [[-5, 0, -13, 1], [3.4, 0, -16, 1.2], [8, 0, -12, 0.9], [-11, 0, -17, 1.1]]),
+  );
+  const low: Plan = {
+    hips: [-0.1, 0.84, 0], facing: 0, lean: 58, nod: 34, hands: [{at: [0.27, 0.585, 0.15], pole: [-0.35, 0.3, 1], fingers: [0.25, -1, -0.2], palm: [-1, -0.2, 0], curl: 0.35}, {at: [0.3, 0.58, 0.15], pole: [-0.35, 0.3, 1], fingers: [0.25, -1, -0.2], palm: [-1, -0.2, 0], curl: 0.35}],
+    feet: [{at: [0.06, 0.078, 0.15], turn: 12}, {at: [0.16, 0.078, 0.15], turn: 12}],
+  };
+  const tall: Plan = {...low, hips: [0.03, 0.915, 0], lean: 7, nod: 0, hands: [{at: [0.1, 0.83, 0.23], curl: 0.45}, {at: [0.14, 0.84, 0.23], curl: 0.45}]};
+  return {
+    scene,
+    at: (t) => {
+      const breath = Math.sin(t * 5.6);
+      const up = ease(t, d * 0.36, d * 1.02);
+      const p = between(low, tall, up);
+      ama.pose(plan({...p, lean: p.lean! + breath * lerp(2.4, 1, up), shrug: breath * 0.012}), 0.0095);
+      sheets.forEach((s, i) => { s.position.y = ((i * 4 - t * 6.5) % 8 + 8) % 8 - 4; });
+      const k = t / d;
+      return {
+        eye: {at: [lerp(-0.35, -0.15, k), lerp(0.98, 1.1, k), lerp(3.75, 3.5, k)], to: [0.16, lerp(1.08, 1.3, ease(k)), 0], fov: 40, focus: 3.6, aperture: 34},
+        light: {sun: [0.5, 0.42, -0.75], sunColor: '#D9D2C4', sunPower: lerp(0.5, 0.72, up), sky: '#7B8D9B', ground: '#4E5657', air: '#A3ADB1', airSun: '#CFCDC2', haze: 30, mist: 6, rim: 0.85, shadow: {at: [0, 0.6, 0], size: 2.6}},
+        finish: {halo: 0.35, top: 0.34, vignette: 0.26, darks: '#0C1B26'},
       };
     },
   };
@@ -229,14 +298,15 @@ const finishPlace = (near: boolean) => {
   hills.rotation.y = Math.PI;
   const people: [number, number, number][] = [];
   for (let i = 0; i < 11; i++) { people.push([near ? 3.2 + i * 0.95 : 2.5 + i * 1.35, -2.75 - (i % 2) * 0.5, -90 + ((i * 23) % 40) - 10]); if (!near) people.push([3 + i * 1.3, 2.75 + (i % 2) * 0.5, 90 + ((i * 17) % 40) - 25]); }
-  const watching = crowd(people, near ? 2 : 0);
+  const watching = crowd(near ? [] : people);
+  const welcoming = welcome(near ? people.map(([x, , ], i) => [x + Math.sin(i * 4.1) * 0.16, -2.72 - (i % 3) * 0.24] as const) : [], 2);
   const flags = [bunting([8.9, 3.1, 2.5], [0, 2.7, 3.1], 0.35, 20), bunting([8.9, 3.1, -2.5], [0, 2.7, -3.1], 0.35, 20), bunting([9.1, 3.1, -2.5], [17, 2.7, -3.1], 0.35, 18)];
   scene.add(
-    makeSky(EVENING), ...parts, hills, place(arch(2.25, 3.35, near ? [-1] : [1, -1]), [9, 0, 0]), rails(-3, 19, -2.35), ...(near ? [] : [rails(-3, 9, 2.35)]), watching.group, ...flags.map((f) => f.group),
+    makeSky(EVENING), ...parts, hills, place(arch(2.25, 3.35, near ? [-1] : [1, -1]), [9, 0, 0]), rails(-3, 19, -2.35), ...(near ? [] : [rails(-3, 9, 2.35)]), watching.group, welcoming.group, ...flags.map((f) => f.group),
     ...[[0, 3.1], [0, -3.1], [17, -3.1]].map(([x, z]) => bar([x!, 0, z!], [x!, 2.75, z!], 0.03, cloth.chalk)),
     meadow(SUMMER, 4200, [-4, 26, -9, 9], 0.3, y, (_, z) => Math.abs(z) > 3.4, 9), trees(SUMMER, [[26, 0, 9, 1.1], [33, 0, 11, 1.2], [30, 0, -10, 1.2], [21, 0, -13, 1], [12, 0, -16, 1.1], [5, 0, -18, 1], [42, 0, -9, 1.2]]),
   );
-  return {scene, watching, flags};
+  return {scene, watching, welcoming, flags};
 };
 
 /** 5a. The last stretch */
@@ -248,7 +318,7 @@ export const lastStretch: Make = (d) => {
     scene,
     at: (t) => {
       // Slowed down a little, as it is remembered
-      const {x, phase} = going(GAITS.easyJog, t * 0.72, 0.2);
+      const {x, phase} = going(GAITS.easyJog, t * 0.72 - t * t * 0.03, 0.2);
       ama.pose(moved(gaitPose(GAITS.easyJog, phase), [x - 0.6, 0, 0]), 0.0115);
       watching.move(t * 0.8, 1);
       flags.forEach((f) => f.move(t * 0.8));
@@ -262,31 +332,40 @@ export const lastStretch: Make = (d) => {
   };
 };
 
-/** 5b. Over the line. Arms come up before she knows it. */
+/** When she crosses, in seconds into the shot. The music and the crowd both wait for it. */
+export const CROSSING = 1.25;
+/** 5b. Over the line, slower than life. Arms come up before she knows it. */
 export const overTheLine: Make = (d) => {
-  const {scene, watching, flags} = finishPlace(true);
+  const {scene, welcoming, flags} = finishPlace(true);
   const ama = makePerson(FINISHER);
-  scene.add(ama.group);
+  // Pollen and dust in the last of the sun
+  const motes = many(new SphereGeometry(0.0075, 6, 5), {color: '#FFE3B0', chalk: 0, thin: 1, rim: 1}, 120, (_, luck) => ({at: [6 + luck('mx') * 9, 0.3 + luck('my') * 2.9, -2.2 + luck('mz') * 4.6], size: [0.5 + luck('ms'), 0.5 + luck('ms'), 0.5 + luck('ms')]}), false);
+  scene.add(ama.group, motes);
+  // Time itself eases from a jog into slow motion as she reaches the line
+  const slow = (t: number) => 0.34 * t + 0.34 * (1 - Math.exp(-t * 1.5)) / 1.5;
+  const start = 9 - gaitSpeed(GAITS.easyJog) * slow(CROSSING);
   return {
     scene,
     at: (t) => {
-      const slow = t * 0.5;
-      const {x: run, phase} = going(GAITS.easyJog, slow, 0.05);
-      const x = 8.1 + run;
-      const up = ease(t, 0.35, 2.3);
+      const {x: run, phase} = going(GAITS.easyJog, slow(t), 0.05);
+      const x = start + run;
+      const up = ease(t, CROSSING - 0.5, CROSSING + 1.1);
       const p = moved(gaitPose(GAITS.easyJog, phase), [x, 0, 0]);
-      const lift = Math.sin(t * 1.3) * 0.02;
-      const look = ease(t, 0.9, 3.2) * 0.3;
+      const lift = Math.sin(t * 1.1) * 0.015;
+      const look = ease(t, CROSSING - 0.1, CROSSING + 1.9) * 0.36;
       const tipped = {...p, head: {...p.head, face: [Math.cos(look - 0.1), Math.sin(look - 0.1), 0] as V, crown: [-Math.sin(look - 0.1), Math.cos(look - 0.1), 0] as V, right: [0, 0, 1] as V}};
-      ama.pose(reaching(tipped, up, [{at: [0.16, 1.84 + lift, 0.44], pole: [0.1, -0.5, 1], curl: 0.35, palm: [1, 0, -0.3]}, {at: [0.2, 1.87 - lift, 0.42], pole: [0.1, -0.5, 1], curl: 0.35, palm: [1, 0, -0.3]}]), 0.0105);
-      watching.move(t * 0.6, 1.6);
-      flags.forEach((f) => f.move(t * 0.6));
-      const k = ease(t, -0.7, 1.4);
-      const near = ease(t, 0, d + 1);
+      ama.pose(reaching(tipped, up, [{at: [0.16, 1.84 + lift, 0.44], pole: [0.1, -0.5, 1], curl: 0.35, palm: [1, 0, -0.3]}, {at: [0.2, 1.87 - lift, 0.42], pole: [0.1, -0.5, 1], curl: 0.35, palm: [1, 0, -0.3]}]), 0.0098);
+      const k = ease(t, -0.7, CROSSING + 0.1);
+      const near = ease(t, 0, d + 0.8);
+      const eyeX = x + lerp(0.15, 1.3, k);
+      welcoming.move(t, x, CROSSING, [eyeX - 2.9, eyeX + 2.6]);
+      flags.forEach((f) => f.move(slow(t) * 1.4));
+      motes.position.set(-t * 0.1, Math.sin(t * 0.5) * 0.06, 0);
+      const warm = ease(t, CROSSING - 0.6, CROSSING + 1.2);
       return {
-        eye: {at: [x + lerp(0.15, 1.3, k), lerp(0.95, 0.85, near), lerp(4.7, 4.15, near)], to: [x + 0.18, lerp(1.62, 1.72, near), 0], fov: 46, focus: 4.4, aperture: 40},
-        light: {...GOLD, sun: [0.8, 0.24, -0.5], key: [0.85, 0.42, -0.12], shadow: {at: [9, 1, 0], size: 5}},
-        finish: {halo: 0.8, haloColor: '#FFC58C', vignette: 0.16, top: 0.3},
+        eye: {at: [eyeX, lerp(0.95, 0.8, near), lerp(4.7, 3.85, near)], to: [x + 0.18, lerp(1.62, 1.74, near), 0], fov: 46, focus: lerp(4.5, 3.8, near), aperture: 50},
+        light: {...GOLD, sun: [0.34, 0.2, -0.92], key: [0.62, 0.36, -0.5], sunColor: '#FFB368', sunPower: lerp(1.1, 1.3, warm), sky: '#7F839A', rim: lerp(1.5, 1.9, warm), shadow: {at: [x, 1, 0], size: 4.5}},
+        finish: {halo: lerp(0.85, 1.15, warm), haloColor: '#FFBE82', vignette: 0.24, top: 0.36, contrast: 1.09},
       };
     },
   };

@@ -4,6 +4,7 @@ import {SoundEffects} from '../../audio/SoundEffects';
 import {loadAudio, spokenWords, type AudioManifest} from '../../audio/manifest';
 import {ContactSheet} from '../../components/ContactSheet';
 import {Score} from '../../story/sound/Score';
+import {CROSSING} from '../../story/shots/outside';
 import {StoryEnd} from '../../story/type/StoryEnd';
 import {Words} from '../../story/type/Words';
 import {Film} from './Film';
@@ -22,11 +23,11 @@ export const WhatIfYouDid: React.FC<Props> = ({manifest = null, ...content}) => 
   return (
     <AbsoluteFill>
       <Film line={line} />
-      <Words lines={content.newYear} from={[1.4, 2.5]} to={at.shoesByDoor + 0.1} />
-      <Words lines={content.wanted} from={at.gogglesOnTable + 0.3} to={at.onTheStairs} rest={0.45} />
+      <Words lines={content.question} from={0.05} to={at.shoesByDoor + 0.05} size={94} top={208} pace={2} />
+      <Words lines={content.wanted} from={at.gogglesOnTable + 0.15} to={at.onTheStairs} rest={0.45} />
       <Words lines={content.figured} from={cue.certainly + 0.35} to={at.firstSteps + 0.1} />
-      <Words lines={content.journey} from={[at.firstSteps + 0.25, at.openRoad + 0.05, at.walkingBreak + 0.05]} to={at.lastStretch} rest={0.5} />
-      <Words lines={content.imagine} from={at.overTheLine + 1.7} to={at.headland + 0.15} rest={0.5} />
+      <Words lines={content.journey} from={[at.firstSteps + 0.2, at.openRoad + 0.05, at.catchingBreath + 0.55]} to={at.lastStretch} rest={0.5} />
+      <Words lines={content.imagine} from={at.overTheLine + CROSSING + 0.3} to={at.headland + 0.15} rest={0.5} />
       <Words lines={content.whyNot} from={cue.ask} to={cue.make - 0.15} size={176} rest={0.35} />
       <Words lines={content.year} from={cue.make + 0.2} to={cue.brand - 0.35} rest={0.4} />
       <StoryEnd lines={content.endLines} url={content.url} mark={cue.brand - 0.1} line={cue.line} />

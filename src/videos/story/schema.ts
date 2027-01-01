@@ -2,7 +2,7 @@ import {z} from 'zod';
 
 /** Lines of a title. Words after `*` are coral. Long lines shrink to fit. */
 const lines = (max: number, count: number) => z.array(z.string().min(1).max(max)).min(1).max(count);
-const CUES = ['maybe', 'something', 'first', 'fastest', 'equipment', 'certainly', 'journey', 'later', 'ask', 'make', 'brand', 'line'] as const;
+const CUES = ['maybe', 'something', 'first', 'fastest', 'equipment', 'certainly', 'journey', 'later', 'imagine', 'ask', 'make', 'brand', 'line'] as const;
 export type CueName = (typeof CUES)[number];
 /** In the order they are spoken */
 export const CUE_ORDER: readonly CueName[] = CUES;
@@ -10,7 +10,7 @@ export const CUE_ORDER: readonly CueName[] = CUES;
 /** The words on screen in the New Year film. Scene lengths are not here on purpose: they follow the narration. */
 export const whatIfYouDidSchema = z.object({
   title: z.string().max(80),
-  newYear: lines(24, 2),
+  question: lines(24, 3),
   wanted: lines(26, 2),
   figured: lines(26, 3),
   journey: lines(24, 3),

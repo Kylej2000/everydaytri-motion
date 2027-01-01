@@ -9,40 +9,40 @@
   "narration": [
     {
       "id": "narration",
-      "startSeconds": 1.3,
+      "startSeconds": 1.0,
       "text": "[softly] [reflective] It's a new year.\n\nAnd maybe there's something you've been thinking about doing for a while.\n\n[thoughtful] Something that excites you, but scares you a little too.\n\n[warmly] Your first triathlon, perhaps.\n\n[sincere] You don't need to be the fastest.\n\nYou don't need the best equipment.\n\nAnd you certainly don't need to have it all figured out.\n\n[quietly confident] That's what the journey is for.\n\n[hopeful] A year from now, imagine looking back and being glad you gave it a go.\n\n[warmly] So why not?\n\n[hopeful] Why not make twenty twenty-seven the year you actually do it?\n\n[softly] Everyday Try.\n\n[warmly] Your first finish line starts here.",
       "pauses": [
         {
           "after": "year.",
-          "seconds": 1.4
+          "seconds": 0.55
         },
         {
           "after": "while.",
-          "seconds": 0.6
+          "seconds": 0.2
         },
         {
           "after": "too.",
-          "seconds": 0.8
+          "seconds": 0.35
         },
         {
           "after": "perhaps.",
-          "seconds": 1.3
+          "seconds": 0.5
         },
         {
           "after": "fastest.",
-          "seconds": 0.45
+          "seconds": 0.3
         },
         {
           "after": "equipment.",
-          "seconds": 0.45
+          "seconds": 0.4
         },
         {
           "after": "out.",
-          "seconds": 0.9
+          "seconds": 0.5
         },
         {
           "after": "for.",
-          "seconds": 6.1
+          "seconds": 4.8
         },
         {
           "after": "now,",
@@ -50,19 +50,19 @@
         },
         {
           "after": "go.",
-          "seconds": 3.6
+          "seconds": 2.95
         },
         {
           "after": "not?",
-          "seconds": 1.8
+          "seconds": 1.0
         },
         {
           "after": "it?",
-          "seconds": 1.3
+          "seconds": 0.6
         },
         {
           "after": "Try.",
-          "seconds": 0.35
+          "seconds": 0.3
         }
       ]
     }
@@ -70,7 +70,29 @@
   "music": {
     "prompt": "Create a deeply inspiring, emotionally uplifting cinematic instrumental soundtrack for a short documentary about an ordinary person finding the courage to pursue a meaningful new goal. Begin quietly with intimate felt piano, warm atmospheric textures and subtle ambient sound. Gradually introduce delicate strings, soft organic percussion and an understated rhythmic pulse. Build a growing sense of possibility, courage and determination. In the second half, introduce fuller orchestral textures, uplifting harmonies, emotional strings and restrained cinematic percussion. Reach a powerful but tasteful emotional crescendo as the athlete approaches a finish line. Finish with a beautiful, hopeful musical resolution. The music should evoke the feeling of standing at the beginning of a meaningful personal journey. Premium sports documentary quality. Authentic, heartfelt, inspiring and cinematic. No vocals. No lyrics. No aggressive EDM. No generic corporate music. No exaggerated Hollywood trailer impacts. No cheesy motivational stock music. Leave sufficient space for spoken narration while maintaining a strong emotional identity.\n\nTiming: 0:00 to 0:14 solo felt piano, sparse and intimate, with soft air. 0:14 to 0:23 delicate strings and a quiet pulse join. 0:23 to 0:30 organic percussion, momentum and optimism, more expansive. 0:30 to 0:42 full strings and orchestra, rising to the emotional peak at 0:34 and holding it. 0:43 to 0:52 everything falls away to warm strings and the felt piano theme, resolving on a final held major chord that rings out and fades to silence.",
     "durationSeconds": 53,
-    "volume": 0.5
+    "volume": 0.5,
+    "arrange": [
+      [
+        2.226,
+        5.0
+      ],
+      [
+        6.714,
+        27.34
+      ],
+      [
+        34.19,
+        44.49
+      ],
+      [
+        30.77,
+        34.19
+      ],
+      [
+        44.49,
+        53
+      ]
+    ]
   },
   "effects": []
 }

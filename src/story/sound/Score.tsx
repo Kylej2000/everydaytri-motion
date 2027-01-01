@@ -14,10 +14,10 @@ export const STORY_MIX = {
   /** How far the music steps back under words, in dB */
   under: -8,
   /** Pauses shorter than this stay stepped back */
-  hold: 0.9,
+  hold: 0.65,
   /** Seconds to step back, and to come forward again */
   back: 0.5,
-  forward: 1.1,
+  forward: 0.8,
 } as const;
 
 /** How loud the music should be when nobody speaks: [second, change to the recording in dB] */

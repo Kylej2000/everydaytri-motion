@@ -18,6 +18,7 @@ Short films that make someone feel they could do this. No lesson, no plan, no se
 - Walking is part of it, never a failure.
 - Natural colours are welcome: dawn, grass, water. Coral and teal belong to clothes, kit and a word or two.
 - Most changes are straight cuts. Dissolve only when time or feeling changes.
+- Ask the question in the first second. Show one or two honest hard moments, without pain or failure, so the ending feels earned.
 - Ask. Never push, promise, or make anyone feel behind.
 
 ## Make the next film
@@ -30,7 +31,7 @@ Short films that make someone feel they could do this. No lesson, no plan, no se
 2. To reuse this music, copy the `music` setting exactly. `npm run audio:plan -- <Film>` is free and lists what is new.
 3. Copy `src/videos/story` to a new folder. `timeline.ts` turns spoken words into cuts. Shots are in `src/story/shots` and can be used again: each is a function that takes its length in seconds and returns a place, a camera and a light.
 4. Look at shots alone with `ShotTest` (150 frames each, in the order listed in `ShotTest.tsx`) before building the film.
-5. Set the shape of the music in `storyArc` and the real sounds in `storySounds`.
+5. Put the music's own peak on the moment that matters. `music.arrange` in `content/<Film>.audio.json` plays parts of a finished recording in a new order, for free: cut just before the first beat of a bar. Then set its shape in `storyArc` and the real sounds in `storySounds`.
 6. Register `<Film>` and `<Film>Sheet` in `src/Root.tsx`, both workflows and `USES_3D`. Then `npm run stills -- <Film>Sheet`, `npm run check`, push.
 
 Words on screen are in `content/WhatIfYouDid.json` and need no code. Words after `*` are coral.
@@ -52,7 +53,8 @@ Everything is in `src/story`.
 | `trees`, `hedge`, `meadow`, `ridges`, `fence` | `places/country.ts` | Countryside in spring or summer |
 | `pool` | `places/pool.ts` | A quiet lane |
 | `arch`, `bunting`, `rails`, `crowd` | `places/finish.ts` | A small local finish line |
-| Eighteen finished shots | `shots/home.ts`, `shots/outside.ts` | From the window at dawn to the headland, each ready to use at any length |
+| `welcome` | `places/finish.ts` | People near the camera who notice someone finishing, turn to follow, and clap, wave, cheer or are moved, each in their own time |
+| Twenty finished shots | `shots/home.ts`, `shots/outside.ts` | From the window at dawn to the headland, each ready to use at any length. `longGrass` is not in the first film, so it is fresh for the next. |
 | `Words`, `StoryEnd` | `type/` | Titles that fade up line by line, and the ending |
 | `Score`, `STORY_MIX` | `sound/Score.tsx` | Music with a shape: steps back gently under words and comes forward in pauses |
 
@@ -69,7 +71,7 @@ Sounds bought for this film and free to reuse: `finish-crowd` and `laces`.
 | Two effects: a small finish-line crowd, laces | 37 |
 | **Total, from the account's own counter** | **1,496** |
 
-Rendering again costs nothing. No paid pictures were used: everything on screen is drawn in code.
+The shorter second version reused all of this and bought nothing. Rendering again costs nothing. No paid pictures were used: everything on screen is drawn in code.
 
 ## Rendering
 

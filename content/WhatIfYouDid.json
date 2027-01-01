@@ -1,6 +1,6 @@
 {
   "title": "What If You Actually Did It?",
-  "newYear": ["A new year.", "A new possibility."],
+  "question": ["What if this was", "the year you", "*actually did it?"],
   "wanted": ["Something you’ve", "always wanted to try?"],
   "figured": ["You don’t have to", "have it all", "figured out."],
   "journey": ["One step.", "One session.", "One day at a time."],
@@ -18,6 +18,7 @@
     "certainly": "And you certainly",
     "journey": "That's what the journey",
     "later": "A year from now",
+    "imagine": "imagine looking back",
     "ask": "So why not",
     "make": "Why not make",
     "brand": "Everyday Try",

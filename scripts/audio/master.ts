@@ -59,6 +59,28 @@ export const addPauses = (sound: Sound, words: readonly Word[], pauses: readonly
   return {sound: out, words: shifted};
 };
 
+/** Puts parts of a recording in a new order. Each part rings on for a moment under the start of the next, as it would in a room. */
+export const arrange = (sound: Sound, parts: readonly (readonly [from: number, to: number])[], ring = 0.09): Sound => {
+  const total = Math.round(parts.reduce((n, [a, b]) => n + b - a, 0) * RATE);
+  const r = Math.round(ring * RATE);
+  return sound.map((ch) => {
+    const y = new Float64Array(total);
+    let start = 0;
+    parts.forEach(([a, b], k) => {
+      const [from, n] = [Math.round(a * RATE), Math.round((b - a) * RATE)];
+      const last = k === parts.length - 1;
+      for (let i = 0; i < n + (last ? 0 : r); i++) {
+        if (start + i >= total) break;
+        const fadeIn = k === 0 ? Math.min(1, i / (r * 4)) : Math.sin((Math.min(1, i / r) * Math.PI) / 2);
+        const fadeOut = i < n ? 1 : Math.cos((((i - n) / r) * Math.PI) / 2);
+        y[start + i]! += (ch[from + i] ?? 0) * fadeIn * fadeOut;
+      }
+      start += n;
+    });
+    return y;
+  });
+};
+
 /** Speech: rumble out, a touch of clarity for phone speakers, evened out, then set to one loudness with no peak above the ceiling. */
 export const polishVoice = (raw: Sound): Sound => {
   const clean = filter(raw, ['highpass', 78, 0.707], ['peak', 260, 1, -1.5], ['peak', 3300, 0.9, 2]);
@@ -83,8 +105,10 @@ export const masterVideo = (id: string, script: AudioScript, tracks: readonly Au
       console.log(`${t.id}: ${loudness(voice).toFixed(1)} LUFS, peak ${peak(voice).toFixed(1)} dB, ${(voice[0]!.length / RATE).toFixed(2)} s`);
       return {...t, file, volume: 1, durationSeconds: Number((voice[0]!.length / RATE).toFixed(3)), words: spoken.words};
     }
-    const raw = load(source);
-    copyFileSync(source, path.join(root, 'public', file));
+    const parts = t.kind === 'music' ? script.music?.arrange : undefined;
+    const raw = parts ? arrange(load(source), parts) : load(source);
+    if (parts) save(raw, path.join(root, 'public', file), 192);
+    else copyFileSync(source, path.join(root, 'public', file));
     const lufs = loudness(raw);
     console.log(`${t.id}: ${lufs.toFixed(1)} LUFS, peak ${peak(raw).toFixed(1)} dB`);
     // `volume` is the level when nobody is speaking; the player dips it further under speech

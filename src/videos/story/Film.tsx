@@ -9,10 +9,10 @@ import type {ShotName, StoryTimeline} from './timeline';
 
 const make: Record<Exclude<ShotName, 'headland'>, (seconds: number) => Shot> = {
   windowAtDawn: home.windowAtDawn, shoesByDoor: home.shoesByDoor, gogglesOnTable: home.gogglesOnTable, bikeInGarage: home.bikeInGarage, onTheStairs: home.onTheStairs, tyingLaces: home.tyingLaces, gogglesOn: home.gogglesOn, helmetOn: home.helmetOn, doorOpens: home.doorOpens,
-  firstSteps: outside.firstSteps, oneLength: outside.oneLength, openRoad: outside.openRoad, longGrass: outside.longGrass, walkingBreak: outside.walkingBreak, anotherDay: outside.anotherDay, lastStretch: outside.lastStretch, overTheLine: outside.overTheLine,
+  firstSteps: outside.firstSteps, oneLength: outside.oneLength, openRoad: outside.openRoad, atTheWall: outside.atTheWall, catchingBreath: outside.catchingBreath, walkingBreak: outside.walkingBreak, anotherDay: outside.anotherDay, lastStretch: outside.lastStretch, overTheLine: outside.overTheLine,
 };
 
-/** Eighteen pictures, cut and dissolved to the voice */
+/** Nineteen pictures, cut and dissolved to the voice */
 export const Film: React.FC<{readonly line: StoryTimeline}> = ({line}) => {
   const {fps} = useVideoConfig();
   const frame = useCurrentFrame();
@@ -33,7 +33,7 @@ export const Film: React.FC<{readonly line: StoryTimeline}> = ({line}) => {
           </Sequence>
         );
       })}
-      <AbsoluteFill style={{backgroundColor: color.ink, opacity: Math.max(1 - ease(t, 0, 1.1), ease(t, line.seconds - 1.1, line.seconds - 0.05))}} />
+      <AbsoluteFill style={{backgroundColor: color.ink, opacity: Math.max(1 - ease(t, -0.35, 0.5), ease(t, line.seconds - 1.1, line.seconds - 0.05))}} />
     </AbsoluteFill>
   );
 };

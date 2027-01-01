@@ -20,7 +20,15 @@ export const audioScript = z.object({
       pauses: z.array(z.object({after: z.string(), seconds: z.number().min(0).max(8)})).optional(),
     }),
   ),
-  music: z.object({prompt: z.string().min(1).max(2000), durationSeconds: z.number().min(3).max(180), volume: z.number().min(0).max(1)}).nullable(),
+  music: z
+    .object({
+      prompt: z.string().min(1).max(2000),
+      durationSeconds: z.number().min(3).max(180),
+      volume: z.number().min(0).max(1),
+      /** Plays parts of the finished recording in this order, [from, to] in seconds, joined softly. Free. Cut just before the first beat of a bar. */
+      arrange: z.array(z.tuple([z.number().min(0), z.number().min(0)])).optional(),
+    })
+    .nullable(),
   effects: z.array(
     z.object({
       id: z.string().regex(/^[a-z0-9-]+$/),

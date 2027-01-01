@@ -223,7 +223,7 @@ export const Root: React.FC = () => (
       <Composition id="LabViews" component={LabViews} width={1080} height={1920} fps={30} durationInFrames={180} />
       <Composition id="StoryViews" component={StoryViews} width={1080} height={1920} fps={30} durationInFrames={180} />
       <Composition id="StoryGear" component={StoryGear} width={1080} height={1920} fps={30} durationInFrames={180} />
-      <Composition id="ShotTest" component={ShotTest} width={1080} height={1920} fps={30} durationInFrames={3000} />
+      <Composition id="ShotTest" component={ShotTest} width={1080} height={1920} fps={30} durationInFrames={3300} />
       <Composition id="Course3D" component={CourseSheet} width={1080} height={1920} fps={30} durationInFrames={150} />
     </Folder>
   </>
