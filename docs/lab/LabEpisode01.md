@@ -46,7 +46,8 @@ One bracketed direction, `[curious]`, and the spelling "Everyday Try Lab" are on
 
 | | Time | Size |
 | --- | --- | --- |
-| Full film, 1080 × 1920, 1,504 frames, Claude's machine with 4 cores | 279 s | 85 MB |
+| **Full film on GitHub Actions**, 1080 × 1920, 1,504 frames | 570 s, about 10 minutes with setup | 83 MB |
+| Full film on Claude's machine, 4 cores | 279 to 329 s | 85 MB |
 | Preview, 540 × 960, same machine | 238 s | 12 MB |
 | A frame of grains only | about 0.1 s | |
 | A frame with Three.js anatomy | about 0.3 s | |
