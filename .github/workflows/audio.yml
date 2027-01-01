@@ -7,8 +7,9 @@ on:
       video:
         description: Which video
         type: choice
-        default: LabEpisode01
+        default: WhatIfYouDid
         options:
+          - WhatIfYouDid
           - LabEpisode01
           - RunSeries01
           - SwimSeries01

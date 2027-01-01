@@ -3,12 +3,12 @@
  *   npm run render -- FirstBikeWorkoutV2 --quality draft    PREVIEW: 540 x 960, quick and small, never for posting
  *   npm run render -- FirstBikeWorkoutV2 --quality final    FINAL: 1080 x 1920, for Reels, TikTok and Facebook
  */
-import {getCompositions, renderMedia, renderStill, selectComposition} from '@remotion/renderer';
+import {combineChunks, getCompositions, renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import {execFileSync} from 'node:child_process';
-import {appendFileSync, mkdirSync, statSync} from 'node:fs';
-import {availableParallelism} from 'node:os';
+import {appendFileSync, mkdirSync, mkdtempSync, rmSync, statSync} from 'node:fs';
+import {availableParallelism, tmpdir} from 'node:os';
 import path from 'node:path';
-import {browserExecutable, bundleStudio, chromiumOptionsFor, contentFor, flag, root} from './lib';
+import {IN_PARTS, browserExecutable, bundleStudio, chromiumOptionsFor, contentFor, flag, root} from './lib';
 import {load, loudness, peak} from './audio/dsp';
 import {checkSpec, startsFast, type Probe} from './spec';
 
@@ -41,27 +41,62 @@ const size = {width: composition.width * settings.scale, height: composition.hei
 const name = `EverydayTri-${id}-${label}-${size.width}x${size.height}`;
 const video = path.join(root, 'out', `${name}.mp4`);
 let last = -1;
-await renderMedia({
+const tell = (progress: number) => {
+  const step = Math.floor(progress * 10);
+  if (step > last) console.log(`${(last = step) * 10}%`);
+};
+const shared = {
   serveUrl,
   composition,
   inputProps,
-  codec: 'h264',
-  outputLocation: video,
   imageFormat: 'jpeg',
   pixelFormat: 'yuv420p',
+  // A new place can take a while to build before its first frame
+  timeoutInMilliseconds: 180_000,
   colorSpace: 'bt709',
   audioCodec: 'aac',
   // A silent track keeps apps that expect sound from rejecting or re-encoding the file
   enforceAudioTrack: true,
-  concurrency: availableParallelism(),
   browserExecutable,
   chromiumOptions,
   ...settings,
-  onProgress: ({progress}) => {
-    const step = Math.floor(progress * 10);
-    if (step > last) console.log(`${(last = step) * 10}%`);
-  },
-});
+} as const;
+
+/** Renders in short parts, several browsers at once, and joins them without encoding again */
+const renderInParts = async () => {
+  const frames = composition.durationInFrames;
+  const framesPerChunk = 90;
+  const parts = Array.from({length: Math.ceil(frames / framesPerChunk)}, (_, i) => i);
+  const done = parts.map(() => 0);
+  const dir = mkdtempSync(path.join(tmpdir(), 'parts-'));
+  const files = (kind: string) => parts.map((i) => path.join(dir, `${String(i).padStart(3, '0')}.${kind}`));
+  const [pictures, sounds] = [files('ts'), files('aac')];
+  const waiting = [...parts];
+  const worker = async () => {
+    for (let i = waiting.shift(); i !== undefined; i = waiting.shift()) {
+      const part = i;
+      await renderMedia({
+        ...shared,
+        codec: 'h264-ts',
+        outputLocation: pictures[part]!,
+        separateAudioTo: sounds[part]!,
+        forSeamlessAacConcatenation: true,
+        frameRange: [part * framesPerChunk, Math.min(frames, (part + 1) * framesPerChunk) - 1],
+        concurrency: 1,
+        onProgress: ({progress}) => {
+          done[part] = progress;
+          tell(done.reduce((a, b) => a + b, 0) / parts.length);
+        },
+      });
+    }
+  };
+  await Promise.all(Array.from({length: Math.min(4, availableParallelism())}, worker));
+  await combineChunks({videoFiles: pictures, audioFiles: sounds, outputLocation: video, codec: 'h264', audioCodec: 'aac', audioBitrate: settings.audioBitrate, fps: composition.fps, framesPerChunk, compositionDurationInFrames: frames, preferLossless: false});
+  rmSync(dir, {recursive: true});
+};
+
+if (IN_PARTS.includes(id)) await renderInParts();
+else await renderMedia({...shared, codec: 'h264', outputLocation: video, concurrency: availableParallelism(), onProgress: ({progress}) => tell(progress)});
 if (sheet) {
   await renderStill({
     serveUrl,
@@ -70,6 +105,7 @@ if (sheet) {
     output: path.join(root, 'out', `EverydayTri-${id}-overview.jpg`),
     imageFormat: 'jpeg',
     jpegQuality: 88,
+    timeoutInMilliseconds: 180_000,
     scale: 0.75,
     browserExecutable,
     chromiumOptions,

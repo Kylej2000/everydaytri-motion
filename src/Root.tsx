@@ -1,7 +1,12 @@
+import whatIfYouDid from '../content/WhatIfYouDid.json';
+import {STORY_SHEET_FRAMES, WhatIfYouDid, WhatIfYouDidSheet, whatIfYouDidMetadata} from './videos/story/WhatIfYouDid';
+import {whatIfYouDidSchema} from './videos/story/schema';
 import labEpisode01 from '../content/LabEpisode01.json';
 import {LAB_SHEET_FRAMES, LabEpisode01, LabSheet, labEpisode01Metadata} from './videos/lab/LabEpisode01';
 import {labEpisode01Schema} from './videos/lab/schema';
 import {LabViews} from './lab/LabViews';
+import {ShotTest} from './story/shots/ShotTest';
+import {StoryGear, StoryViews} from './story/StoryViews';
 import {Fragment} from 'react';
 import {Composition, Folder} from 'remotion';
 import './brand/fonts';
@@ -164,6 +169,27 @@ export const Root: React.FC = () => (
         </Fragment>
       ))}
       <Composition
+        id="WhatIfYouDid"
+        component={WhatIfYouDid}
+        durationInFrames={1584}
+        fps={30}
+        width={1080}
+        height={1920}
+        schema={whatIfYouDidSchema}
+        defaultProps={whatIfYouDidSchema.parse(whatIfYouDid)}
+        calculateMetadata={whatIfYouDidMetadata}
+      />
+      <Composition
+        id="WhatIfYouDidSheet"
+        component={WhatIfYouDidSheet}
+        durationInFrames={1584}
+        fps={30}
+        {...sheetSize(STORY_SHEET_FRAMES)}
+        schema={whatIfYouDidSchema}
+        defaultProps={whatIfYouDidSchema.parse(whatIfYouDid)}
+        calculateMetadata={whatIfYouDidMetadata}
+      />
+      <Composition
         id="LabEpisode01"
         component={LabEpisode01}
         durationInFrames={1480}
@@ -195,6 +221,9 @@ export const Root: React.FC = () => (
       <Composition id="Data" component={DataSheet} width={1080} height={1920} fps={30} durationInFrames={240} />
       <Composition id="Diagram" component={DiagramSheet} width={1080} height={1920} fps={30} durationInFrames={180} />
       <Composition id="LabViews" component={LabViews} width={1080} height={1920} fps={30} durationInFrames={180} />
+      <Composition id="StoryViews" component={StoryViews} width={1080} height={1920} fps={30} durationInFrames={180} />
+      <Composition id="StoryGear" component={StoryGear} width={1080} height={1920} fps={30} durationInFrames={180} />
+      <Composition id="ShotTest" component={ShotTest} width={1080} height={1920} fps={30} durationInFrames={3000} />
       <Composition id="Course3D" component={CourseSheet} width={1080} height={1920} fps={30} durationInFrames={150} />
     </Folder>
   </>

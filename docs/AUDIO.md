@@ -1,6 +1,6 @@
 # Narration, music and sound effects
 
-`FirstBikeWorkoutV2`, `SwimSeries01`, `RunSeries01` and `LabEpisode01` have their finished ElevenLabs sound. It is saved in this repository, so **rendering it again never costs credits**.
+`FirstBikeWorkoutV2`, `SwimSeries01`, `RunSeries01`, `LabEpisode01` and `WhatIfYouDid` have their finished ElevenLabs sound. It is saved in this repository, so **rendering it again never costs credits**.
 
 ## What was made
 
@@ -17,6 +17,8 @@ One take of each was made, on 1 January 2027, through the ElevenLabs connector i
 `FirstBikeWorkout` and `CadenceDemo` still use free placeholder sound made by code.
 
 `LabEpisode01` has its own narration, music and six effects: 1,774 credits, listed in [lab/LabEpisode01.md](lab/LabEpisode01.md).
+
+`WhatIfYouDid` has its own narration, score and two effects: 1,496 credits, listed in [STORY.md](STORY.md).
 
 ## Where things are
 

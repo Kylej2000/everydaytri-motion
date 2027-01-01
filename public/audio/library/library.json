@@ -221,5 +221,25 @@
     "peak": -4.7,
     "source": "ElevenLabs sound effects, made for LabEpisode01",
     "prompt": "Understated closing audio signature: one soft low heartbeat, then two warm felt piano notes rising gently a fifth, with a faint airy glass shimmer, calm, curious and resolved, intimate and premium, no drums, no voice"
+  },
+  {
+    "id": "finish-crowd",
+    "use": "A few friendly people clapping at a small finish line",
+    "file": "audio/library/finish-crowd.mp3",
+    "seconds": 8,
+    "lufs": -24.1,
+    "peak": -3.7,
+    "source": "ElevenLabs sound effects, made for WhatIfYouDid",
+    "prompt": "Small friendly crowd at a local community race finish line outdoors, warm gentle clapping and a few distant encouraging cheers, natural documentary field recording, no music, no announcer, no whistles"
+  },
+  {
+    "id": "laces",
+    "use": "Running shoe laces being tied",
+    "file": "audio/library/laces.mp3",
+    "seconds": 3,
+    "lufs": -27.2,
+    "peak": -5.4,
+    "source": "ElevenLabs sound effects, made for WhatIfYouDid",
+    "prompt": "Close-up of running shoe laces being pulled tight and tied in a quiet hallway, soft fabric rustle and lace friction, intimate realistic foley, no music"
   }
 ]

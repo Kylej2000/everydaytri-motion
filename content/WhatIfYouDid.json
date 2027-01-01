@@ -1,0 +1,27 @@
+{
+  "title": "What If You Actually Did It?",
+  "newYear": ["A new year.", "A new possibility."],
+  "wanted": ["Something you’ve", "always wanted to try?"],
+  "figured": ["You don’t have to", "have it all", "figured out."],
+  "journey": ["One step.", "One session.", "One day at a time."],
+  "imagine": ["Imagine looking back", "and being glad", "you gave it a go."],
+  "whyNot": ["Why not", "*you?"],
+  "year": ["Make 2027 the year", "you actually *do it."],
+  "endLines": ["Your first finish line", "starts here."],
+  "url": "everydaytri.com",
+  "cues": {
+    "maybe": "And maybe",
+    "something": "Something that excites",
+    "first": "Your first triathlon",
+    "fastest": "You don't need to be",
+    "equipment": "You don't need the best",
+    "certainly": "And you certainly",
+    "journey": "That's what the journey",
+    "later": "A year from now",
+    "ask": "So why not",
+    "make": "Why not make",
+    "brand": "Everyday Try",
+    "line": "Your first finish line"
+  },
+  "audio": true
+}

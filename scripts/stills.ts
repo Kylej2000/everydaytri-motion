@@ -24,7 +24,7 @@ const composition = await selectComposition({serveUrl, id, inputProps, puppeteer
 await Promise.all(
   frames.map(async (frame) => {
     const output = path.join(out, `${id}-${String(frame).padStart(4, '0')}.png`);
-    await renderStill({serveUrl, composition, inputProps, frame, scale, output, puppeteerInstance});
+    await renderStill({serveUrl, composition, inputProps, frame, scale, output, puppeteerInstance, timeoutInMilliseconds: 180_000});
     console.log(output);
   }),
 );
