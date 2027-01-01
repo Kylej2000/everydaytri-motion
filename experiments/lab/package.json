@@ -1,0 +1,23 @@
+{
+  "name": "everydaytri-lab-experiments",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EverydayTri Lab research prototypes. Extra libraries live here, so the production engine's package.json never changes.",
+  "type": "module",
+  "scripts": {
+    "render": "tsx scripts/render.ts",
+    "stills": "tsx scripts/stills.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "d3-interpolate": "3.0.2",
+    "d3-scale": "4.0.3",
+    "d3-shape": "3.2.1",
+    "gsap": "3.15.1"
+  },
+  "devDependencies": {
+    "@types/d3-interpolate": "3.0.4",
+    "@types/d3-scale": "4.0.9",
+    "@types/d3-shape": "3.1.7"
+  }
+}

@@ -1,0 +1,81 @@
+name: Render lab prototypes
+
+# Separate from "Render video", so experiments can never change or delay the finished series.
+# Same machine, same browser, same spec check and same plain MP4 downloads for iPhone.
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: draft is a small preview, final is 1080 x 1920
+        type: choice
+        default: final
+        options:
+          - final
+          - draft
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'experiments/lab/src/**'
+      - 'experiments/lab/scripts/**'
+      - 'experiments/lab/package-lock.json'
+      - '.github/workflows/lab.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  QUALITY: ${{ inputs.quality || 'final' }}
+  SIZE: ${{ inputs.quality == 'draft' && 'PREVIEW-540x960' || 'FINAL-1080x1920' }}
+
+jobs:
+  render:
+    name: ${{ matrix.film }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        film: [LabA-InsideTheAthlete, LabB-AnimatedScience, LabC-TriathlonLaboratory]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            experiments/lab/package-lock.json
+      - run: npm ci
+      - run: npm ci
+        working-directory: experiments/lab
+      - run: npm run typecheck
+        working-directory: experiments/lab
+      - name: Reuse the render browser
+        uses: actions/cache@v6
+        with:
+          path: node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: remotion-browser-${{ runner.os }}-
+      - run: npx remotion browser ensure
+      - name: Render
+        working-directory: experiments/lab
+        run: npm run render -- "${{ matrix.film }}" --quality "$QUALITY"
+      # archive: false gives a plain .mp4, so iPhone needs no unzip step
+      - name: Video
+        uses: actions/upload-artifact@v7
+        with:
+          path: out/EverydayTri-${{ matrix.film }}-${{ env.SIZE }}.mp4
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+      - name: Overview image
+        uses: actions/upload-artifact@v7
+        with:
+          path: out/EverydayTri-${{ matrix.film }}-overview.jpg
+          archive: false
+          if-no-files-found: ignore
+          retention-days: 14
