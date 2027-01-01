@@ -28,8 +28,8 @@ const limb = (a: Vec3, b: Vec3, front: Vec3, shape: LimbShape, from: number, gro
 };
 
 /** [along the spine from the hips, front, back, half-width] */
-const CHEST: Rows = [[-52, 104, 116, 166], [10, 97, 110, 158], [90, 87, 94, 140], [170, 92, 92, 142], [250, 104, 104, 156], [330, 104, 112, 168], [410, 88, 104, 168], [462, 70, 84, 140], [500, 56, 66, 88]];
-const HIPS: Rows = [[-96, 62, 84, 128], [-40, 82, 104, 152], [20, 86, 102, 150], [60, 84, 94, 140]];
+const CHEST: Rows = [[-8, 110, 120, 170], [40, 102, 110, 161], [90, 87, 94, 140], [170, 92, 92, 142], [250, 104, 104, 156], [330, 104, 112, 168], [410, 88, 104, 168], [462, 70, 84, 140], [500, 56, 66, 88]];
+const HIPS: Rows = [[-96, 70, 86, 128], [-40, 94, 107, 153], [20, 98, 108, 156], [60, 90, 98, 146]];
 const SKULL: Rows = [[-98, 62, 20, 34], [-70, 88, 46, 52], [-30, 94, 84, 68], [10, 92, 98, 76], [50, 86, 100, 76], [88, 68, 82, 62], [116, 34, 42, 34]];
 const CAP: Rows = [[14, 98, 106, 82], [50, 93, 107, 82], [90, 74, 88, 68], [122, 38, 46, 38]];
 
@@ -86,7 +86,7 @@ const partsOf = (pose: RunnerPose) => {
   const uppers: Part[] = [];
   const soles: Part[] = [];
   for (const leg of pose.legs) {
-    skin.push(limb(leg.hip, leg.knee, leg.front, LEG, 0), limb(leg.knee, leg.ankle, leg.front, LEG, 1));
+    skin.push(limb(leg.hip, leg.knee, leg.front, LEG, 0, 1, [0.2, 1]), limb(leg.knee, leg.ankle, leg.front, LEG, 1));
     shorts.push(limb(leg.hip, leg.knee, leg.front, LEG, 0, 1.17, [-0.04, 0.56]));
     const s = shoe(leg);
     uppers.push(...s.upper);
@@ -111,7 +111,10 @@ const partsOf = (pose: RunnerPose) => {
       },
     },
   ];
-  return {skin, shirt, shorts, uppers, soles, cap, glass};
+  // The shorts stop level at the waist, so the shirt hangs over them with a clean hem
+  const [waist, rise] = [p3(pose.hips), d3(up)];
+  const tucked = shorts.map((s): Part => ({...s, at: (x, y, z) => Math.max(s.at(x, y, z), (x - waist[0]) * rise[0] + (y - waist[1]) * rise[1] + (z - waist[2]) * rise[2] - 0.004)}));
+  return {skin, shirt, shorts: tucked, uppers, soles, cap, glass};
 };
 
 const DETAIL = {skin: [0.0088, 0.022], shirt: [0.0105, 0.055], shorts: [0.0105, 0.045], uppers: [0.008, 0.02], soles: [0.0075, 0.012], cap: [0.0085, 0.012], glass: [0.006, 0]} as const;

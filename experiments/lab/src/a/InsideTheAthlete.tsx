@@ -22,7 +22,7 @@ import {VESSEL_LENS, followOxygen, makeVessel} from './vessel';
  * Prototype A. One dive through seven orders of magnitude and back: the
  * athlete, the heart, the blood, the muscle fibre, and the athlete again.
  */
-export const A_FRAMES = 438;
+export const A_FRAMES = 448;
 const T = {push: 62, heart: 112, dive: 166, blood: 184, muscle: 246, back: 362} as const;
 const io = Easing.inOut(Easing.cubic);
 const sweep = Easing.bezier(0.65, 0, 0.2, 1);
@@ -98,10 +98,10 @@ const Athlete: React.FC<{readonly part: 'in' | 'out'}> = ({part}) => {
   world.heart.beat(mod(f / 30 / 0.8, 1));
   const heartAt = new Vector3(...p3(seat)).add(v(left).multiplyScalar(0.008));
 
-  const near = out ? 1 - progress(f, T.back - 6, 50, io) : progress(f, T.push, 54, sweep);
+  const near = out ? 1 - progress(f, T.back - 4, 38, io) : progress(f, T.push, 54, sweep);
   const dive = out ? 0 : progress(f, T.dive - 8, 26, Easing.in(Easing.quad));
-  const open = out ? 0.095 * (1 - progress(f, T.back + 4, 30, io)) : 0.095 * progress(f, T.push + 12, 38, Easing.out(Easing.cubic));
-  const orbit = out ? lerp(14, 34, progress(f, T.back, 70)) : lerp(26, 40, clamp(f / T.push, 0, 1)) + 30 * near + 5 * progress(f, T.heart, 60, io);
+  const open = out ? 0.095 * (1 - progress(f, T.back + 2, 26, io)) : 0.095 * progress(f, T.push + 12, 38, Easing.out(Easing.cubic));
+  const orbit = out ? lerp(72, 32, progress(f, T.back - 2, 56, io)) : lerp(26, 40, clamp(f / T.push, 0, 1)) + 30 * near + 5 * progress(f, T.heart, 60, io);
   const target = new Vector3(0.02, 0.98, 0).lerp(heartAt, near);
   const distance = lerp(Math.exp(lerp(Math.log(6.25), Math.log(0.72), near)), 0.16, dive);
   const [az, el] = [(orbit * Math.PI) / 180, (lerp(4, 9, near) * Math.PI) / 180];
@@ -171,9 +171,12 @@ const words = {fontFamily, letterSpacing: '-0.02em'} as const;
 const Label: React.FC<{readonly text: string; readonly at: readonly [number, number]; readonly to: readonly [number, number]; readonly from: number; readonly until: number}> = ({text, at, to, from, until}) => {
   const f = useCurrentFrame();
   const p = progress(f, from, 18) * (1 - progress(f, until - 8, 8));
+  // The line leaves from the side of the word that faces the thing, never through the letters
+  const inward = to[0] < at[0] ? -1 : 1;
+  const [x, y] = [at[0] + inward * (text.length * 21 + 14), at[1] - 12];
   return p <= 0 ? null : (
-    <svg width={1080} height={1920} style={{position: 'absolute', opacity: Math.min(1, p * 1.5)}}>
-      <path d={`M${at[0]} ${at[1] + 16}L${lerp(at[0], to[0], p)} ${lerp(at[1] + 16, to[1], p)}`} stroke={color.chalk} strokeWidth={2.5} strokeLinecap="round" />
+    <svg width={1080} height={1920} style={{position: 'absolute', opacity: Math.min(1, p * 1.5), filter: `drop-shadow(0 0 14px ${color.ink})`}}>
+      <path d={`M${x} ${y}L${lerp(x, to[0], p)} ${lerp(y, to[1], p)}`} stroke={color.chalk} strokeWidth={2.5} strokeLinecap="round" />
       <circle cx={to[0]} cy={to[1]} r={7 * p} fill={color.chalk} />
       <text x={at[0]} y={at[1]} textAnchor={to[0] < at[0] ? 'end' : 'start'} fill={color.chalk} style={{...words, fontWeight: 600, fontSize: 36}}>{text}</text>
     </svg>
@@ -187,8 +190,8 @@ export const InsideTheAthlete: React.FC<{readonly audio?: boolean}> = ({audio = 
   const f = useCurrentFrame();
   const inside = progress(f, T.push + 16, 30, io) * (1 - progress(f, T.back + 14, 30, io));
   // Width of the picture in metres, on a log scale
-  const metres = 10 ** interpolate(f, [0, T.push, T.push + 50, T.dive + 2, T.blood + 4, T.muscle - 6, T.muscle + 30, T.back - 10, T.back + 2, T.back + 44], [0.25, 0.25, -0.66, -0.68, -4.3, -4.34, -5.14, -5.15, -0.6, 0.25], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.quad)});
-  const week = Math.round(lerp(1, 8, weeksAt(f)));
+  const metres = 10 ** interpolate(f, [0, T.push, T.push + 50, T.dive + 2, T.blood + 4, T.muscle - 6, T.muscle + 30, T.back - 10, T.back + 2, T.back + 34], [0.25, 0.25, -0.66, -0.68, -4.3, -4.34, -5.14, -5.15, -0.6, 0.25], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.quad)});
+  const later = progress(f, T.muscle + 46, 14);
   const showWeek = progress(f, T.muscle + 26, 14) * (1 - progress(f, T.back - 14, 10));
   return (
     <AbsoluteFill>
@@ -198,29 +201,34 @@ export const InsideTheAthlete: React.FC<{readonly audio?: boolean}> = ({audio = 
       {f >= T.blood - 10 && f < T.muscle + 11 ? <Blood /> : null}
       {f >= T.back - 6 ? <AbsoluteFill style={{opacity: progress(f, T.back - 6, 12, io)}}><Athlete part="out" /></AbsoluteFill> : null}
       <Floor opacity={inside} />
-      <Scale metres={metres} opacity={progress(f, T.push - 6, 20) * (1 - progress(f, T.back + 34, 16))} />
+      <AbsoluteFill style={{opacity: inside, background: `linear-gradient(to right, rgba(22,30,37,0.82) 0%, rgba(22,30,37,0.55) 16%, rgba(22,30,37,0) 30%)`}} />
+      <AbsoluteFill style={{opacity: showWeek, background: `linear-gradient(to bottom, ${color.ink} 0%, rgba(22,30,37,0.94) 19%, rgba(22,30,37,0.7) 23%, rgba(22,30,37,0) 30%)`}} />
+      <Scale metres={metres} opacity={progress(f, T.push - 6, 20) * (1 - progress(f, T.back + 28, 12))} />
       <Label text="Heart" at={[905, 560]} to={[640, 735]} from={T.heart + 2} until={T.dive + 4} />
       <svg width={1080} height={1920} style={{position: 'absolute', opacity: showWeek}}>
         <text x={950} y={420} textAnchor="end" fill={color.chalk} style={{...words, fontWeight: 300, fontSize: 64, fontVariantNumeric: 'tabular-nums'}}>
-          Week <tspan style={{fontWeight: 700}}>{week}</tspan>
+          <tspan opacity={1 - later}>Week 1</tspan>
+        </text>
+        <text x={950} y={420} textAnchor="end" fill={color.chalk} opacity={later} style={{...words, fontWeight: 300, fontSize: 64}}>
+          Weeks <tspan style={{fontWeight: 700}}>later</tspan>
         </text>
       </svg>
       <LabMark />
       <Note opacity={progress(f, T.heart - 8, 14) * (1 - progress(f, T.muscle + 20, 10))}>Simplified anatomy</Note>
-      <Note opacity={showWeek}>{`Average gain of ${Math.round((AFTER / BEFORE - 1) * 100)}%: Mølmen et al., Sports Medicine 2025`}</Note>
-      <SignOff from={T.back + 40} />
+      <Note opacity={showWeek}>{`Average gain in studies ${Math.round((AFTER / BEFORE - 1) * 100)}%: Mølmen et al., 2025`}</Note>
+      <SignOff from={T.back + 44} />
       <Say
         lines={[
-          {text: 'Why running *slower*', from: 0, to: T.push + 12},
-          {text: 'can help you run *faster*', from: 8, to: T.push + 14},
+          {text: 'Why running *slower*', from: 0, to: T.push + 6},
+          {text: 'can help you run *faster*', from: 8, to: T.push + 8},
           {text: 'Regular easy running helps', from: T.push + 34, to: T.dive + 8, size: 62},
           {text: 'your heart pump *more per beat*', from: T.push + 42, to: T.dive + 10, size: 55},
           {text: 'That blood carries *oxygen*', from: T.blood + 2, to: T.muscle - 2, size: 62},
           {text: 'to the muscles doing the work', from: T.blood + 10, to: T.muscle, size: 55},
           {text: 'Muscle builds more *mitochondria*', from: T.muscle + 14, to: T.back - 8, size: 52},
           {text: 'They use oxygen to release energy', from: T.muscle + 30, to: T.back - 6, size: 38, gap: 14, tone: color.mist},
-          {text: 'In time, the *same effort*', from: T.back + 14, to: 9999, size: 62},
-          {text: 'can carry you *faster*', from: T.back + 24, to: 9999, size: 62},
+          {text: 'In time, the *same effort*', from: T.back + 27, to: 9999, size: 62},
+          {text: 'can carry you *faster*', from: T.back + 35, to: 9999, size: 62},
         ]}
       />
       {audio ? <LabSound cues={[{name: 'push', sound: 'whoosh-low', at: 2.2, level: -29}, {name: 'dive', sound: 'whoosh', at: 5.6, level: -30}, {name: 'blood', sound: 'underwater', at: 6, seconds: 2.4, level: -31, fadeIn: 0.4, fadeOut: 0.6}, {name: 'weeks', sound: 'chime', at: 9.3, level: -28}, {name: 'weeks-end', sound: 'chime-3', at: 11.3, level: -29}, {name: 'back', sound: 'swish', at: 11.9, level: -31}]} /> : null}

@@ -227,12 +227,24 @@ export const Laboratory: React.FC<{readonly audio?: boolean}> = ({audio = true})
     <AbsoluteFill>
       <Stage y={760} warm={0.34 * second} />
       <svg width={1080} height={1920} style={{position: 'absolute'}}>
-        <Wall view={view} kind="hard" seconds={s} opacity={wall} />
-        <Lane view={view} kind="hard" seconds={s} opacity={second} />
-        <Plate view={view} kind="hard" seconds={s} opacity={second} ghosts={lerp(1, 0.38, wall)} />
-        <Wall view={view} kind="easy" seconds={s} opacity={wall} />
-        <Lane view={view} kind="easy" seconds={s} opacity={leave * progress(s, 1.7, 0.8)} />
-        <Plate view={view} kind="easy" seconds={s} opacity={leave} ghosts={lerp(1, 0.38, wall)} />
+        {/* The scene steps back behind the readouts, so nothing runs through the words */}
+        <defs>
+          <linearGradient id="aside" gradientUnits="userSpaceOnUse" x1={300} x2={560} y1={0} y2={0}>
+            <stop offset={0} stopColor="#fff" stopOpacity={lerp(1, 0.06, wall)} />
+            <stop offset={1} stopColor="#fff" />
+          </linearGradient>
+          <mask id="scene" maskUnits="userSpaceOnUse" x={0} y={0} width={1080} height={1920}>
+            <rect width={1080} height={1920} fill="url(#aside)" />
+          </mask>
+        </defs>
+        <g mask="url(#scene)">
+          <Wall view={view} kind="hard" seconds={s} opacity={wall} />
+          <Lane view={view} kind="hard" seconds={s} opacity={second} />
+          <Plate view={view} kind="hard" seconds={s} opacity={second} ghosts={lerp(1, 0.38, wall)} />
+          <Wall view={view} kind="easy" seconds={s} opacity={wall} />
+          <Lane view={view} kind="easy" seconds={s} opacity={leave * progress(s, 1.7, 0.8)} />
+          <Plate view={view} kind="easy" seconds={s} opacity={leave} ghosts={lerp(1, 0.38, wall)} />
+        </g>
         <Weeks view={view} seconds={s} />
         <Plate view={view} kind="easy" seconds={s} opacity={progress(s, C.end - 0.35, 0.9)} ghosts={0.8} z={LANE.last} />
         <Days view={view} opacity={progress(s, C.week + 0.9, 0.4) * (1 - progress(s, C.build, 0.4))} />

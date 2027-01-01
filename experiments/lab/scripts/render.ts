@@ -4,8 +4,8 @@
  */
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import {execFileSync} from 'node:child_process';
-import {appendFileSync, mkdirSync, statSync} from 'node:fs';
-import {availableParallelism} from 'node:os';
+import {appendFileSync, mkdirSync, mkdtempSync, readFileSync, statSync} from 'node:fs';
+import {availableParallelism, tmpdir} from 'node:os';
 import path from 'node:path';
 import {load, loudness, peak} from '../../../scripts/audio/dsp';
 import {checkSpec, startsFast, type Probe} from '../../../scripts/spec';
@@ -55,10 +55,19 @@ await renderMedia({
 });
 const rendering = (Date.now() - started) / 1000;
 
-const sheet = `${id}Sheet`;
+// The overview is fifteen frames of the finished film, so it shows exactly what was made and costs no second render
+const frames = mkdtempSync(path.join(tmpdir(), 'lab-'));
+const moments = Array.from({length: 15}, (_, i) => Math.round(((i + 0.35) / 15) * composition.durationInFrames));
+const images = moments.map((frame) => {
+  const file = path.join(frames, `${frame}.jpg`);
+  execFileSync('npx', ['remotion', 'ffmpeg', '-v', 'error', '-y', '-ss', String(frame / composition.fps), '-i', video, '-frames:v', '1', '-q:v', '2', file], {cwd: root, stdio: ['ignore', 'ignore', 'inherit']});
+  return {frame, src: `data:image/jpeg;base64,${readFileSync(file).toString('base64')}`};
+});
+const inputProps = {images};
 await renderStill({
   serveUrl,
-  composition: await selectComposition({serveUrl, id: sheet, browserExecutable, chromiumOptions}),
+  composition: await selectComposition({serveUrl, id: 'LabSheet', inputProps, browserExecutable, chromiumOptions}),
+  inputProps,
   output: path.join(root, 'out', `EverydayTri-${id}-overview.jpg`),
   imageFormat: 'jpeg',
   jpegQuality: 88,

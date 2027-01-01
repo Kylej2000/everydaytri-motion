@@ -114,7 +114,7 @@ const Chart: React.FC = () => {
         <circle cx={here} cy={y} r={19 * level * beat} fill={color.coral} />
         <g opacity={progress(f, T.level + 14, 16)} fill={color.chalk} style={{...small, fontWeight: 600}}>
           <text x={first - 20} y={y - 32} textAnchor="end">Week 1</text>
-          <text x={here + 4} y={y + 60}>{`Week ${Math.round(walk) + 1}`}</text>
+          <text x={here + 26} y={y + 58} opacity={progress(walk, PLAN.weeks - 1.7, 0.6)}>{`Week ${PLAN.weeks}`}</text>
         </g>
       </g>
     </svg>
