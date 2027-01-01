@@ -77,7 +77,8 @@ The shorter second version reused all of this and bought nothing. Rendering agai
 
 | | Time | Size |
 | --- | --- | --- |
-| Preview, 540 × 960, Claude's machine with 4 cores | 523 s | 17 MB |
+| Preview, 540 × 960, Claude's machine with 4 cores | 500 s | 14 MB |
+| Final, 1080 × 1920, same machine | 1,206 s | 130 MB |
 
 - Every frame is 3D, so this costs more time than any other series. No graphics card is needed.
 - One browser draws 3D on a single core. Videos in `IN_PARTS` (`scripts/lib.ts`) are rendered in three-second parts, several browsers at once, and joined without encoding the picture again. Before this, the preview was under 10% done after two and a half minutes. After it, the first 10% took about one.
