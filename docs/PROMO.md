@@ -83,6 +83,18 @@ Ryan, `eleven_v4`. The music is instrumental: a soft pulse, then a lift when the
 
 `arrange` in the audio file plays parts of the recording in order. A third number makes a part louder or softer in dB.
 
+## Render times of `SignedUpNowWhat`
+
+40.5 seconds, 1,214 frames, 3D in every frame, rendered in parts.
+
+| Where | Quality | Time |
+| --- | --- | --- |
+| GitHub Actions | final, 1080 × 1920 | 55 minutes |
+| Claude's cloud session | final, 1080 × 1920 | 13 minutes |
+| Claude's cloud session | draft, 540 × 960 | 6 minutes |
+
+The GitHub job stops at 75 minutes, so a longer film needs a higher limit in `render.yml`.
+
 ## The parts
 
 Everything is in `src/promo`.
