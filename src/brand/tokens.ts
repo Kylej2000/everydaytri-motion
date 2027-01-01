@@ -44,6 +44,50 @@ export const color = {
   frameLight: '#93A3AB',
 } as const;
 
+/**
+ * Places. Every tone is a mix of the brand's teal, coral and charcoal at a
+ * different depth: far things are lighter and greener, near things darker.
+ */
+export const scenery = {
+  peak: '#35707A',
+  peakFoot: '#2C4A53',
+  ridge: '#275560',
+  ridgeFoot: '#223C44',
+  hillFar: '#244D57',
+  hill: '#20424B',
+  bankFar: '#1F3F48',
+  bank: '#1C3942',
+  bankNear: '#1A333B',
+  plain: '#21424A',
+  field: '#1D343C',
+  tree: '#1B3A42',
+  grass: '#235058',
+  roadFar: '#3A4A52',
+  road: '#2B373F',
+  roadNear: '#232D35',
+  deck: '#33424A',
+  deckLit: '#43545D',
+  glow: '#A85237',
+  glowMid: '#964B36',
+  glowEdge: '#6E3E36',
+  wall: '#235A64',
+  wallMid: '#213F49',
+  wallFoot: '#22323B',
+  wallSide: '#1C2F38',
+  skirting: '#18252D',
+  sash: '#16222A',
+  sill: '#3A4B54',
+  dawn: '#4B5A60',
+  floorFar: '#39464E',
+  floor: '#3B3B40',
+  floorNear: '#6E4438',
+  mat: '#25333B',
+  card: '#253038',
+  rim: '#24313A',
+  spokeWell: '#35444D',
+  gear: '#3A4851',
+} as const;
+
 /** Effort from easy to all out: teal is easy, coral is hard, everywhere in the brand. */
 export const zoneRamp = ['#2F7F88', '#4CB5BA', '#FFA383', '#F0663B', '#C23E17'] as const;
 

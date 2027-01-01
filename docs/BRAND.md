@@ -54,11 +54,24 @@ Three rounded bars, teal, coral, white, drawn on from the left. Use `<Divider>`.
 
 ## Motion
 
-- The background, athlete and graph carry on through every cut. Only the words change.
+- One camera carries each place without a cut. Change place with `<DividerWipe>`, or cut inside a close-up of the turning pedals with the camera matched on both sides.
+- Change what the viewer sees every two to four seconds, and only when the words give a reason.
+- In narrated videos every headline, number and cut is timed from the recorded voice, never the other way round.
 - Words fade in 7 frames, then the next headline rises from behind a mask.
 - Everything eases. Nothing bounces.
 
+## Places
+
+`src/environments` holds three: an open country road, the workout as a landscape, and an indoor room with a turbo trainer.
+
+- They are built from the brand background: teal light above, coral light low on the ground, the weave over everything. Tones come from `scenery` in `tokens.ts`.
+- Far things are lighter and greener, near things darker. Hills are placed at real distances, so they slide past at the right speeds.
+- Nothing passes between the camera and the rider, and no trees stand behind the end card's button.
+- In the workout landscape, length is time and height is effort. Coral ground is work, teal ground is easy, with one tick for each minute.
+
 ## Athletes
+
+`src/space` draws the rider and bike in true perspective, so never stretch or skew a side view to fake an angle.
 
 Flat-toned technical figures with teal kit and coral trim. No drawn faces beyond the profile, no outlines. Working muscles light up in time with the movement: teal for easy, coral for moderate and above. The patterns are simplified for teaching, not measured from a person.
 

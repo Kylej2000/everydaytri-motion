@@ -1,5 +1,6 @@
 import {getStaticFiles, staticFile} from 'remotion';
 import {z} from 'zod';
+import {MIX, gain} from './mix';
 
 const word = z.object({text: z.string(), start: z.number(), end: z.number()});
 export type Word = z.infer<typeof word>;
@@ -38,15 +39,25 @@ export const spokenWords = (manifest: AudioManifest | null): Word[] =>
     .flatMap((t) => (t.words ?? []).map((w) => ({text: w.text, start: w.start + t.startSeconds, end: w.end + t.startSeconds})))
     .sort((a, b) => a.start - b.start);
 
-/** Music level at a moment: drops under speech and recovers after it. */
-export const duck = (tracks: readonly AudioTrack[], seconds: number, low = 0.3, ramp = 0.35) => {
-  let level = 1;
-  for (const t of tracks) {
-    if (t.kind !== 'voice') continue;
-    const before = t.startSeconds - seconds;
-    const after = seconds - (t.startSeconds + t.durationSeconds);
-    const away = Math.max(before, after, 0);
-    level = Math.min(level, low + (1 - low) * Math.min(1, away / ramp));
-  }
-  return level;
+/** Stretches of speech. Short gaps between words or sentences count as speech, so the music does not pump. */
+export const phrases = (tracks: readonly AudioTrack[], hold: number = MIX.holdSeconds): {start: number; end: number}[] => {
+  const spoken = tracks
+    .filter((t) => t.kind === 'voice')
+    .flatMap((t) => (t.words?.length ? t.words.map((w) => ({start: w.start + t.startSeconds, end: w.end + t.startSeconds})) : [{start: t.startSeconds, end: t.startSeconds + t.durationSeconds}]))
+    .sort((a, b) => a.start - b.start);
+  return spoken.reduce<{start: number; end: number}[]>((list, w) => {
+    const last = list[list.length - 1];
+    if (!last || w.start - last.end > hold) return [...list, {...w}];
+    return [...list.slice(0, -1), {start: last.start, end: Math.max(last.end, w.end)}];
+  }, []);
 };
+
+const LOW = gain(-MIX.musicLift);
+
+/** Music level at a moment: drops under speech and recovers after it. */
+export const duck = (tracks: readonly AudioTrack[], seconds: number, low: number = LOW, ramp: number = MIX.rampSeconds) =>
+  phrases(tracks).reduce((level, p) => {
+    const away = Math.max(p.start - seconds, seconds - p.end, 0);
+    const t = Math.min(1, away / ramp);
+    return Math.min(level, low + (1 - low) * t * t * (3 - 2 * t));
+  }, 1);

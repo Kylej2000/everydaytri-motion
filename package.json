@@ -12,6 +12,8 @@
     "render": "tsx scripts/render.ts",
     "stills": "tsx scripts/stills.ts",
     "audio:plan": "tsx scripts/audio/generate.ts",
+    "audio:master": "tsx scripts/audio/generate.ts --master",
+    "audio:library": "tsx scripts/audio/library.ts",
     "audio:placeholder": "tsx scripts/audio/placeholder.ts",
     "lint": "eslint src scripts tests",
     "typecheck": "tsc --noEmit",

@@ -75,7 +75,14 @@ type Alignment = {characters: string[]; character_start_times_seconds: number[];
 export const wordsFromAlignment = (a: Alignment): Word[] => {
   const words: Word[] = [];
   let open: Word | null = null;
+  let direction = false;
   a.characters.forEach((ch, i) => {
+    // "[warmly]" is a direction to the voice, not a spoken word
+    if (ch === '[') direction = true;
+    if (direction) {
+      if (ch === ']') direction = false;
+      return;
+    }
     if (/\s/.test(ch)) {
       open = null;
       return;

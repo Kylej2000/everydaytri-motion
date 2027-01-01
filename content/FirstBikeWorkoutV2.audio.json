@@ -1,0 +1,31 @@
+{
+  "voice": {
+    "voiceId": "EvfUC5EzfWjmoPWebkXG",
+    "modelId": "eleven_v4",
+    "stability": 0.35,
+    "similarityBoost": 0.75,
+    "speed": 1
+  },
+  "narration": [
+    {
+      "id": "narration",
+      "startSeconds": 0.25,
+      "text": "[warmly] [conversational] Training for your first triathlon? Here's a simple thirty-minute bike workout to get you started.\n\nBegin with eight minutes of easy cycling.\n\nThen complete three rounds of three minutes at a moderate effort, followed by two minutes easy.\n\nYou should be working a little harder, but still feel in control.\n\nFinish with seven minutes of relaxed cycling.\n\nNo power meter. No complicated numbers. Just thirty minutes of structured training.\n\n[warmly] Save this workout for your next ride.",
+      "pauses": [
+        {"after": "started.", "seconds": 0.35},
+        {"after": "cycling.", "seconds": 0.25},
+        {"after": "easy.", "seconds": 0.3},
+        {"after": "control.", "seconds": 0.25},
+        {"after": "cycling.", "seconds": 0.25},
+        {"after": "numbers.", "seconds": 0.2},
+        {"after": "training.", "seconds": 0.5}
+      ]
+    }
+  ],
+  "music": {
+    "prompt": "Premium minimalist sports documentary soundtrack. Warm atmospheric textures, understated organic percussion, subtle rhythmic pulse, soft ambient synth layers and a gentle sense of forward momentum. Modern, sophisticated and quietly motivating. Suitable for an educational endurance sports video. No vocals, no aggressive electronic dance music, no epic cinematic drums, no corporate advertising sound, no dramatic drops. Keep the arrangement sparse enough to sit comfortably underneath spoken narration. Smooth beginning and gentle ending.",
+    "durationSeconds": 38,
+    "volume": 0.3
+  },
+  "effects": []
+}

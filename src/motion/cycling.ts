@@ -94,3 +94,25 @@ export const wheelDegrees = (kmh: number, seconds: number) =>
   ((kmh / 3.6) * seconds * 1000 * 180) / (Math.PI * BIKE.wheel);
 
 export const withSway = (v: Vec, crankDeg: number): Vec => add(v, riderSway(crankDeg));
+
+/**
+ * How the upper body answers the legs, in millimetres and degrees. Small on
+ * purpose: a comfortable beginner is quiet on the bike, not rocking. The body
+ * leans a little over the leg that pushes, and harder work shows slightly more.
+ */
+export const riderRock = (crankDeg: number, load: number) => {
+  const turn = (crankDeg * Math.PI) / 180;
+  const size = 0.75 + 0.5 * load;
+  return {
+    /** Sideways, towards the pushing leg */
+    shoulders: 9 * size * Math.sin(turn - 0.25),
+    hips: -4 * size * Math.sin(turn),
+    /** One shoulder dips as the other lifts */
+    roll: 5 * size * Math.sin(turn - 0.25),
+    /** Twice per turn, as each leg pushes */
+    bob: 3.5 * size * Math.sin(2 * turn - 0.6),
+    head: 0.35,
+    /** The bike leans the other way, in degrees */
+    lean: -0.55 * size * Math.sin(turn),
+  };
+};

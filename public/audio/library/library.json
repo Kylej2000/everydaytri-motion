@@ -1,0 +1,105 @@
+[
+  {
+    "id": "road",
+    "use": "Tyres on tarmac with a light breeze",
+    "file": "audio/library/road.mp3",
+    "seconds": 40,
+    "lufs": -24,
+    "peak": -4.5,
+    "source": "ElevenLabs sound effects, made for FirstBikeWorkoutV2",
+    "prompt": "Road bike tyres rolling gently on smooth tarmac with a very light breeze, steady and continuous, close perspective, no traffic, no voices, no birds"
+  },
+  {
+    "id": "drivetrain",
+    "use": "Chain and gears under a close-up",
+    "file": "audio/library/drivetrain.mp3",
+    "seconds": 40,
+    "lufs": -24,
+    "peak": -7.6,
+    "source": "ElevenLabs sound effects, made for FirstBikeWorkoutV2",
+    "prompt": "Well oiled road bike chain and drivetrain turning quietly while pedalling at a steady relaxed rhythm, soft mechanical whir, close microphone, no freewheel clicking, no squeaks"
+  },
+  {
+    "id": "chime",
+    "use": "An interval or a number arriving",
+    "file": "audio/library/chime.mp3",
+    "seconds": 1,
+    "lufs": -24.5,
+    "peak": -10.7,
+    "source": "ElevenLabs sound effects, made for FirstBikeWorkoutV2",
+    "prompt": "Single soft warm wooden marimba note, rounded and quiet, short natural decay, gentle confirmation tone"
+  },
+  {
+    "id": "chime-2",
+    "use": "The second of a set: the same note, one step up",
+    "file": "audio/library/chime-2.mp3",
+    "seconds": 0.89,
+    "lufs": -24.1,
+    "peak": -10.7,
+    "source": "Made from chime, free"
+  },
+  {
+    "id": "chime-3",
+    "use": "The third of a set: the same note, two steps up",
+    "file": "audio/library/chime-3.mp3",
+    "seconds": 0.8,
+    "lufs": -24.7,
+    "peak": -10.7,
+    "source": "Made from chime, free"
+  },
+  {
+    "id": "sting",
+    "use": "The branded ending",
+    "file": "audio/library/sting.mp3",
+    "seconds": 3,
+    "lufs": -16.3,
+    "peak": -2.1,
+    "source": "ElevenLabs sound effects, made for FirstBikeWorkoutV2",
+    "prompt": "Restrained premium brand sting: one soft warm low resonant tone blooming into a gentle airy shimmer, calm and resolved, no drums, no voice"
+  },
+  {
+    "id": "whoosh",
+    "use": "A camera move between scenes",
+    "file": "audio/library/whoosh.mp3",
+    "seconds": 1,
+    "lufs": -29.6,
+    "peak": -12.6,
+    "source": "ElevenLabs sound effects, reused from an earlier EverydayTri video"
+  },
+  {
+    "id": "whoosh-low",
+    "use": "A slower camera move",
+    "file": "audio/library/whoosh-low.mp3",
+    "seconds": 1,
+    "lufs": -30.9,
+    "peak": -16.3,
+    "source": "ElevenLabs sound effects, reused from an earlier EverydayTri video"
+  },
+  {
+    "id": "swish",
+    "use": "A small element sliding in",
+    "file": "audio/library/swish.mp3",
+    "seconds": 0.48,
+    "lufs": -25,
+    "peak": -6.3,
+    "source": "ElevenLabs sound effects, reused from an earlier EverydayTri video"
+  },
+  {
+    "id": "impact",
+    "use": "A soft landing",
+    "file": "audio/library/impact.mp3",
+    "seconds": 1.48,
+    "lufs": -29.8,
+    "peak": -10.1,
+    "source": "ElevenLabs sound effects, reused from an earlier EverydayTri video"
+  },
+  {
+    "id": "click",
+    "use": "A tiny tick",
+    "file": "audio/library/click.mp3",
+    "seconds": 0.48,
+    "lufs": -31.3,
+    "peak": -7.1,
+    "source": "ElevenLabs sound effects, reused from an earlier EverydayTri video"
+  }
+]

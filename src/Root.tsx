@@ -3,12 +3,16 @@ import './brand/fonts';
 import {ContactSheet, sheetSize} from './components/ContactSheet';
 import cadenceDemo from '../content/CadenceDemo.json';
 import firstBikeWorkout from '../content/FirstBikeWorkout.json';
+import firstBikeWorkoutV2 from '../content/FirstBikeWorkoutV2.json';
 import {CadenceDemo} from './videos/cadence-demo/CadenceDemo';
 import {cadenceDemoSchema, type CadenceDemoProps} from './videos/cadence-demo/schema';
 import {DURATION} from './videos/cadence-demo/timeline';
 import {Loops} from './videos/library/Loops';
 import {CourseSheet, DataSheet, DiagramSheet} from './videos/library/Sheets';
+import {Turntable} from './videos/library/Turntable';
 import {withAudio} from './videos/register';
+import {RideSheet, RideVideo, SHEET_FRAMES, rideMetadata} from './videos/ride/RideVideo';
+import {rideSchema} from './videos/ride/schema';
 import {WorkoutVideo} from './videos/workout/WorkoutVideo';
 import {workoutVideoSchema, type WorkoutVideoProps} from './videos/workout/schema';
 import {DURATION as WORKOUT_DURATION} from './videos/workout/timeline';
@@ -68,9 +72,32 @@ export const Root: React.FC = () => (
         schema={workoutVideoSchema}
         defaultProps={workoutVideoSchema.parse(firstBikeWorkout)}
       />
+      {/* Length is set from the narration, so the numbers here are only a starting point */}
+      <Composition
+        id="FirstBikeWorkoutV2"
+        component={RideVideo}
+        durationInFrames={990}
+        fps={30}
+        width={1080}
+        height={1920}
+        schema={rideSchema}
+        defaultProps={rideSchema.parse(firstBikeWorkoutV2)}
+        calculateMetadata={rideMetadata('FirstBikeWorkoutV2')}
+      />
+      <Composition
+        id="FirstBikeWorkoutV2Sheet"
+        component={RideSheet}
+        durationInFrames={990}
+        fps={30}
+        {...sheetSize(SHEET_FRAMES)}
+        schema={rideSchema}
+        defaultProps={rideSchema.parse(firstBikeWorkoutV2)}
+        calculateMetadata={rideMetadata('FirstBikeWorkoutV2')}
+      />
     </Folder>
     <Folder name="Library">
       <Composition id="Loops" component={Loops} width={1080} height={1920} fps={30} durationInFrames={300} />
+      <Composition id="Turntable" component={Turntable} width={1080} height={1920} fps={30} durationInFrames={1} />
       <Composition id="Data" component={DataSheet} width={1080} height={1920} fps={30} durationInFrames={240} />
       <Composition id="Diagram" component={DiagramSheet} width={1080} height={1920} fps={30} durationInFrames={180} />
       <Composition id="Course3D" component={CourseSheet} width={1080} height={1920} fps={30} durationInFrames={150} />

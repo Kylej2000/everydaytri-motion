@@ -27,3 +27,27 @@ export const EffortScale: React.FC<{readonly range: readonly [number, number]; r
     </div>
   );
 };
+
+/** The same scale lying down, to sit under a headline. */
+export const EffortBar: React.FC<{readonly range: readonly [number, number]; readonly now: number; readonly width: number; readonly label: string}> = ({range, now, width, label}) => {
+  const gap = 10;
+  const step = (width - gap * 9) / 10;
+  return (
+    <div style={{width}}>
+      <div style={{display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', whiteSpace: 'nowrap', color: color.chalk}}>
+        <span style={{...text.statement, fontSize: 44, lineHeight: 1}}>{label}</span>
+        <span style={{...text.data, letterSpacing: '-0.02em', fontSize: 56, lineHeight: 1}}>
+          {formatRpe(range)}
+          <span style={{color: color.mist, fontSize: 40}}> / 10</span>
+        </span>
+      </div>
+      <div style={{display: 'flex', gap, marginTop: 18}}>
+        {Array.from({length: 10}, (_, i) => (
+          <div key={i} style={{width: step, height: 22, borderRadius: 6, backgroundColor: color.line, overflow: 'hidden'}}>
+            <div style={{width: `${clamp(now - i, 0, 1) * 100}%`, height: 22, backgroundColor: inkFor(i + 1)}} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};

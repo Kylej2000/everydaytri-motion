@@ -19,17 +19,24 @@ Output is 1080 × 1920, 30 fps, H.264 with AAC audio, for Instagram Reels, TikTo
 | Line chart, time in zones | `src/charts` | Performance graphs and training zones |
 | Pedal clock, callouts | `src/diagrams` | Teaching diagrams |
 | Workout graph | `src/charts/WorkoutGraph.tsx` | Any session as bars: width is time, height is effort |
-| Hook, headline, effort scale, subtitles, end card | `src/components` | Text and closing scene |
+| Rider and bike in real space | `src/space` | A true 3D figure drawn as SVG: any angle, any distance, no Three.js cost. `<CyclistInSpace>` takes a camera |
+| Camera moves and close-ups | `src/space/space.ts` | Camera positions over time: `cameraAt`, `mixCamera`, `breathe`, `settleOn` |
+| Places | `src/environments` | `OpenRoad` (hills, mountains, moving road), `EffortRoad` (the workout as a landscape) and `TurboRoom` (indoor trainer) |
+| Branded transition | `src/components/DividerWipe.tsx` | The three divider bars draw the next scene across |
+| Hook, headline, effort scale, summary card, subtitles, end card | `src/components` | Text and closing scene |
 | Wordmark, divider, backdrop, chips, pills, cards, colours, type | `src/brand` | The EverydayTri design system |
 | Workout video template | `src/videos/workout` | A 35-second workout video for bike, run or swim, built from one JSON file |
-| Audio bed, music ducking, word timings | `src/audio` | Sound, kept in sync by one manifest file |
+| Narrated ride template | `src/videos/ride` | A documentary-style bike workout. Every cut is timed from the recorded voice |
+| Narration cues, music, ducking, effects | `src/audio` | `cues.ts` finds spoken words, `mix.ts` holds every level, `SoundEffects` plays the shared library |
+| Mastering | `scripts/audio` | Evens out the voice, measures loudness and builds the sound library. Free |
 | 3D course profile | `src/three` | The only Three.js scene. About 4× slower to render, so use it sparingly |
 
 ## Videos
 
 | Name | What it is |
 | --- | --- |
-| `FirstBikeWorkout` | 35 seconds: a beginner's 30-minute bike session, from warm-up to a summary worth saving |
+| `FirstBikeWorkoutV2` | 33 seconds: the refined film, with Ryan's narration, music, real camera moves and places |
+| `FirstBikeWorkout` | 35 seconds: the first version of the same session, kept for comparison |
 | `CadenceDemo` | The original 15-second demo, kept as it was with its old look |
 
 Words and numbers are in `content/<Video>.json`, which can be edited in the GitHub website without touching code.
@@ -39,7 +46,7 @@ Words and numbers are in `content/<Video>.json`, which can be edited in the GitH
 ```sh
 npm ci
 npm run studio                                   # live preview
-npm run render -- FirstBikeWorkout --quality draft
+npm run render -- FirstBikeWorkoutV2 --quality draft
 npm run check                                    # types, lint, tests
 ```
 

@@ -17,38 +17,42 @@ No pull request yet? Ask Claude to open one.
 2. Tap **Render video**. On a phone the list of workflows may be behind a menu at the top of the page.
 3. Tap **Run workflow**.
 4. Leave **Branch** on `main`. Choose the video and the quality:
-   - **draft** is half size and a small file, for checking on mobile data
    - **final** is 1080 × 1920, for posting
+   - **draft** is a small 540 × 960 preview, for checking on mobile data. Never post this one.
 5. Tap the green **Run workflow** button.
 6. Wait a few seconds, refresh, and tap the new run at the top of the list. It is finished when it shows a green tick.
 
 ## Watch or download it
 
 1. On the finished run's page, scroll down to **Artifacts**.
-2. Tap `EverydayTri-FirstBikeWorkout-final.mp4`. It is a plain video file, not a zip.
+2. Tap `EverydayTri-FirstBikeWorkoutV2-FINAL-1080x1920.mp4`. It is a plain video file, not a zip. The size is in the name: previews say `PREVIEW-540x960`.
 3. If Safari asks, tap **Download**. The file goes to the **Files** app, in **Downloads**.
 4. Open it in Files, tap **Share**, then **Save Video**. It is now in Photos, ready to post.
 
-`EverydayTri-FirstBikeWorkout-overview.jpg` is one image showing the whole video, handy for a quick look.
+Post the downloaded file itself. A screen recording, or a video saved from a chat preview, can be much smaller than the real one. To check a video in Photos, swipe up on it: it should say 1080 × 1920.
+
+`EverydayTri-FirstBikeWorkoutV2-overview.jpg` is one image showing the whole video, handy for a quick look.
 
 Files are kept for 14 days. You can always render again.
 
 ## Change the words or numbers
 
-1. Open `content/FirstBikeWorkout.json` in the repository.
+1. Open `content/FirstBikeWorkoutV2.json` in the repository.
 2. Tap the pencil to edit. Change text inside the quote marks only, or a number.
 3. Tap **Commit changes**.
 4. Render a **draft** to check it, then a **final**.
 
 Words after a `*` in a headline are coral. If text is too long or a number is out of range, the render stops and names the problem.
 
-Change `minutes`, `rounds` or `rpe` in the `workout` part and the graph, tiles and total update themselves. Two things are plain text, so change them too if the session changes: "30 minutes" in `promise`, and the narration in `content/FirstBikeWorkout.audio.json`.
+Change `minutes`, `rounds` or `rpe` in the `workout` part and the graph, tiles and total update themselves. Two things do not: "30 minutes" in `promise`, and Ryan's recorded voice, which says the numbers out loud. If the session changes, ask Claude to plan a new recording, which uses ElevenLabs credits.
+
+Leave the `cues` part alone. It tells the video which spoken words start each scene, so scene lengths follow the voice.
 
 To make a run or swim version, ask Claude: the same template draws all three sports.
 
 ## Ask Claude for something new
 
-Open this repository in Claude on your phone and describe the video. Each time Claude pushes a change to its branch, a draft renders by itself and appears under **Actions**.
+Open this repository in Claude on your phone and describe the video. Each time Claude pushes a change to its branch, the newest video renders by itself at full size and appears under **Actions**.
 
 ## If a run fails
 

@@ -4,6 +4,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {describe, expect, it, vi} from 'vitest';
 import {duck, spokenWords, type AudioTrack} from '../src/audio/manifest';
+import {MIX} from '../src/audio/mix';
 import {LIMITS, buildJobs, fileStem, generate, overLimit, overlaps, plan, wordsFromAlignment} from '../scripts/audio/elevenlabs';
 import type {AudioScript} from '../scripts/audio/script';
 
@@ -92,10 +93,13 @@ describe('timing', () => {
 
   it('groups characters into words', () => {
     expect(wordsFromAlignment(alignment).map((w) => w.text)).toEqual(['Hi', 'you']);
+    // Directions to the voice are not words
+    const acted = [...'[warm] Hi'];
+    expect(wordsFromAlignment({characters: acted, character_start_times_seconds: acted.map((_, i) => i), character_end_times_seconds: acted.map((_, i) => i + 1)})).toEqual([{text: 'Hi', start: 7, end: 9}]);
   });
 
   it('lowers music under speech only', () => {
-    expect(duck([track({})], 3)).toBeCloseTo(0.3);
+    expect(duck([track({})], 3)).toBeCloseTo(10 ** (-MIX.musicLift / 20));
     expect(duck([track({})], 0)).toBe(1);
     expect(duck([track({kind: 'sfx'})], 3)).toBe(1);
   });

@@ -6,18 +6,19 @@ on:
       video:
         description: Which video
         type: choice
-        default: FirstBikeWorkout
+        default: FirstBikeWorkoutV2
         options:
+          - FirstBikeWorkoutV2
           - FirstBikeWorkout
           - CadenceDemo
       quality:
-        description: draft is a small file for checking, final is for posting
+        description: draft is a small preview, final is 1080 x 1920 for posting
         type: choice
-        default: draft
+        default: final
         options:
-          - draft
           - final
-  # Every change Claude pushes to a working branch gets a draft automatically
+          - draft
+  # Every change Claude pushes to a working branch renders the newest video at full size
   push:
     branches: ['claude/**']
     paths:
@@ -31,15 +32,17 @@ on:
 permissions:
   contents: read
 
-# A newer change replaces a draft that is still rendering
+# A newer change replaces a render that is still running
 concurrency:
   group: render-${{ github.ref }}-${{ inputs.quality || 'auto' }}
   cancel-in-progress: true
 
 env:
   # The video rendered automatically after a push
-  VIDEO: ${{ inputs.video || 'FirstBikeWorkout' }}
-  QUALITY: ${{ inputs.quality || 'draft' }}
+  VIDEO: ${{ inputs.video || 'FirstBikeWorkoutV2' }}
+  QUALITY: ${{ inputs.quality || 'final' }}
+  # Matches the file names in scripts/render.ts
+  SIZE: ${{ inputs.quality == 'draft' && 'PREVIEW-540x960' || 'FINAL-1080x1920' }}
 
 jobs:
   render:
@@ -66,7 +69,7 @@ jobs:
       - name: Video
         uses: actions/upload-artifact@v7
         with:
-          path: out/EverydayTri-${{ env.VIDEO }}-${{ env.QUALITY }}.mp4
+          path: out/EverydayTri-${{ env.VIDEO }}-${{ env.SIZE }}.mp4
           archive: false
           if-no-files-found: error
           retention-days: 14
