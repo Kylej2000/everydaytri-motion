@@ -20,7 +20,7 @@ type Sport = 'swim' | 'bike' | 'run';
 const SCENE: Record<Sport, (y: number) => React.ReactNode> = {
   swim: (y) => {
     const view = viewFrom({target: v3(160, 60, 0), azimuth: -90, elevation: 80, distance: 6000, focal: 2350, centre: {x: 540, y}});
-        return <SwimInPool view={view} at={11000} pose={crawl(0.1)} stroke={null} seconds={2} load={0} warmth={0.5} />;
+    return <SwimInPool view={view} at={11000} pose={crawl(0.1)} stroke={null} seconds={2} load={0} warmth={0.5} />;
   },
   bike: (y) => {
     const view = viewFrom({target: v3(120, -500, 0), azimuth: 66, elevation: 5, distance: 5200, focal: 2350, centre: {x: 540, y}});

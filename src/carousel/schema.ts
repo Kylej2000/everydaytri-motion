@@ -22,6 +22,16 @@ export const slideSchema = z.discriminatedUnion('layout', [
   z.object({layout: z.literal('claims'), claims: z.array(lines).min(2).max(3), lead: sentence}).strict(),
   /** Something is happening on a date */
   z.object({layout: z.literal('announce'), ...head, news: lines, date: z.string().max(10), lead: z.array(z.string().max(40)).max(2), url: z.string().max(24)}).strict(),
+  /** One or two words as large as they go, over a swimmer gliding past */
+  z.object({layout: z.literal('hello'), ...head, lead: sentence, note: sentence.optional()}).strict(),
+  /** A date at first light. Quieter than `announce`: no web address */
+  z.object({layout: z.literal('day'), ...head, lead: sentence, date: z.string().max(10)}).strict(),
+  /** A question and its answer, over a wide strip for each sport */
+  z.object({layout: z.literal('strips'), ...head, lead: z.string().min(1).max(110), sports: z.array(sport).min(2).max(3).default(['swim', 'bike', 'run'])}).strict(),
+  /** Three to five short lines, easy to scan */
+  z.object({layout: z.literal('list'), ...head, items: z.array(z.string().max(44)).min(3).max(5)}).strict(),
+  /** A soft ending: a runner heading off, one line, the web address and a few last words */
+  z.object({layout: z.literal('close'), ...head, lead: z.string().max(40), url: z.string().max(24), note: z.string().max(40).optional()}).strict(),
   /** Two to four numbered points, for teaching something */
   z.object({layout: z.literal('points'), ...head, points: z.array(z.object({title: z.string().max(24), text: z.string().max(80)}).strict()).min(2).max(4)}).strict(),
 ]);

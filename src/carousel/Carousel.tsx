@@ -5,9 +5,14 @@ import {Foot, Top} from './Frame';
 import {Announce} from './layouts/Announce';
 import {Athletes} from './layouts/Athletes';
 import {Claims} from './layouts/Claims';
+import {Close} from './layouts/Close';
+import {Day} from './layouts/Day';
+import {Hello} from './layouts/Hello';
+import {List} from './layouts/List';
 import {Points} from './layouts/Points';
 import {Product} from './layouts/Product';
 import {Questions} from './layouts/Questions';
+import {Strips} from './layouts/Strips';
 import type {CarouselContent, Slide} from './schema';
 
 const Layout: React.FC<{readonly slide: Slide; readonly f: Format}> = ({slide, f}) => {
@@ -22,6 +27,16 @@ const Layout: React.FC<{readonly slide: Slide; readonly f: Format}> = ({slide, f
       return <Claims slide={slide} f={f} />;
     case 'announce':
       return <Announce slide={slide} f={f} />;
+    case 'hello':
+      return <Hello slide={slide} f={f} />;
+    case 'day':
+      return <Day slide={slide} f={f} />;
+    case 'strips':
+      return <Strips slide={slide} f={f} />;
+    case 'list':
+      return <List slide={slide} f={f} />;
+    case 'close':
+      return <Close slide={slide} f={f} />;
     case 'points':
       return <Points slide={slide} f={f} />;
   }

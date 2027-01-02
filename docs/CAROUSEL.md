@@ -26,6 +26,11 @@ Edit `carousels/<Name>.json` on the GitHub website and commit. Words after a `*`
 | `product` | Showing EverydayTri | Headline, up to three points, a picture on the laptop and one on the phone |
 | `claims` | Two or three big statements | Statements, the last on coral, and one line |
 | `announce` | A date or a launch | Headline, the news, the date, two lines, the web address |
+| `hello` | A thank-you or a greeting | One or two huge words, one line, an optional smaller line |
+| `day` | A date, quietly | Headline, one line, the date |
+| `strips` | Explaining what something is | Headline, a sentence, two or three of `swim`, `bike`, `run` |
+| `list` | Things to scan | Headline and three to five short lines |
+| `close` | A soft ending | Headline, one line, the web address, an optional last word |
 | `points` | Teaching something | Headline and two to four numbered points |
 
 `linesTall` breaks a headline differently for TikTok, if that reads better. The wordmark, slide number and swipe hint (every slide but the last) add themselves.
@@ -49,4 +54,6 @@ Edit `carousels/<Name>.json` on the GitHub website and commit. Words after a `*`
 | No TrainingPeaks required | FAQ: "Do I need TrainingPeaks to use the paid plans? No." |
 | Plans launch on 4 January 2027 | The owner. The site said only "January 2027" |
 
-"Tomorrow" is true only on 3 January 2027.
+"Tomorrow" is true only on 3 January 2027, here and in ThankYou.
+
+ThankYou repeats these claims in softer words. "Beginner-friendly training support" and "More helpful content every week" are the owner's own promises.

@@ -1,0 +1,39 @@
+{
+  "slides": [
+    {
+      "layout": "hello",
+      "lines": ["Thank", "*you."],
+      "lead": "To everyone who joined the waiting list.",
+      "note": "We really appreciate the support."
+    },
+    {
+      "layout": "day",
+      "lines": ["We launch", "*tomorrow."],
+      "lead": "And we’re excited to finally share EverydayTri.",
+      "date": "04.01.2027"
+    },
+    {
+      "layout": "strips",
+      "lines": ["So what is", "*EverydayTri?"],
+      "lead": "Beginner-friendly triathlon training plans designed to make your first triathlon feel simpler."
+    },
+    {
+      "layout": "list",
+      "lines": ["Here’s what", "*we’re building."],
+      "items": [
+        "Swim, bike and run workout content",
+        "Beginner-friendly training support",
+        "Structured triathlon plans",
+        "A simple training dashboard",
+        "More helpful content every week"
+      ]
+    },
+    {
+      "layout": "close",
+      "lines": ["Built for beginners.", "*Made for real life."],
+      "lead": "Launching tomorrow.",
+      "url": "everydaytri.com",
+      "note": "Thanks for being here early."
+    }
+  ]
+}
