@@ -59,6 +59,57 @@ export const addPauses = (sound: Sound, words: readonly Word[], pauses: readonly
   return {sound: out, words: shifted};
 };
 
+export type Part = {readonly say: string; readonly from?: number | undefined; readonly to?: number | undefined};
+
+/** The quietest moment between two times. With `late`, the later of two that are as quiet as each other. */
+const quietest = (ch: Float64Array, from: number, to: number, late: boolean) => {
+  const size = Math.round(0.012 * RATE);
+  const [a, b] = [Math.max(0, Math.round(from * RATE)), Math.min(ch.length, Math.round(to * RATE))];
+  let [best, quiet] = [a, Infinity];
+  for (let s = a; s + size <= b; s += size / 3) {
+    let e = 0;
+    for (let k = 0; k < size; k++) e += ch[Math.round(s) + k]! ** 2;
+    if (e < quiet * (late ? 1.05 : 0.95)) [best, quiet] = [s, Math.min(e, quiet)];
+  }
+  return (best + size / 2) / RATE;
+};
+
+/** Re-edits speech: keeps the parts named, in the order given, and times their words again. */
+export const recut = (sound: Sound, words: readonly Word[], parts: readonly Part[]): {sound: Sound; words: Word[]} => {
+  const fade = Math.round(0.008 * RATE);
+  const pieces = parts.map(({say, from, to}) => {
+    const want = say.split(/\s+/);
+    const i = words.findIndex((_, n) => want.every((x, k) => words[n + k]?.text === x));
+    if (i === -1) throw new Error(`The recording never says "${say}". Copy the words and their punctuation from the text.`);
+    const j = i + want.length - 1;
+    const [first, last, before, after] = [words[i]!, words[j]!, words[i - 1], words[j + 1]];
+    return {
+      i, j,
+      a: from ?? (before ? quietest(sound[0]!, before.end, first.start + 0.01, true) : Math.max(0, first.start - 0.15)),
+      b: to ?? (after ? quietest(sound[0]!, last.end - 0.02, Math.max(after.start, last.end + 0.02), false) : sound[0]!.length / RATE),
+    };
+  });
+  const size = (p: (typeof pieces)[number]) => Math.round((p.b - p.a) * RATE);
+  const total = pieces.reduce((n, p) => n + size(p), 0);
+  const out = sound.map((ch) => {
+    const y = new Float64Array(total);
+    let write = 0;
+    for (const p of pieces) {
+      const [n, read] = [size(p), Math.round(p.a * RATE)];
+      for (let i = 0; i < n; i++) y[write + i] = (ch[read + i] ?? 0) * Math.min(1, (i + 1) / fade, (n - i) / fade);
+      write += n;
+    }
+    return y;
+  });
+  let start = 0;
+  const timed = pieces.flatMap((p) => {
+    const move = start - p.a;
+    start += size(p) / RATE;
+    return words.slice(p.i, p.j + 1).map((w) => ({text: w.text, start: Number((Math.max(p.a, w.start) + move).toFixed(3)), end: Number((Math.min(p.b, w.end) + move).toFixed(3))}));
+  });
+  return {sound: out, words: timed};
+};
+
 /** Puts parts of a recording in a new order. Each part rings on for a moment under the start of the next, as it would in a room. */
 export const arrange = (sound: Sound, parts: readonly (readonly [from: number, to: number, decibels?: number])[], ring = 0.09): Sound => {
   const total = Math.round(parts.reduce((n, [a, b]) => n + b - a, 0) * RATE);
@@ -99,8 +150,10 @@ export const masterVideo = (id: string, script: AudioScript, tracks: readonly Au
     const file = `audio/${id}/${t.id}.mp3`;
     const source = path.join(root, 'public', t.file);
     if (t.kind === 'voice') {
-      const pauses = script.narration.find((l) => l.id === t.id)?.pauses ?? [];
-      const spoken = addPauses(load(source, 1), t.words ?? [], pauses);
+      const line = script.narration.find((l) => l.id === t.id);
+      const said = {sound: load(source, 1), words: [...(t.words ?? [])]};
+      const cut = line?.parts ? recut(said.sound, said.words, line.parts) : said;
+      const spoken = addPauses(cut.sound, cut.words, line?.pauses ?? []);
       const voice = polishVoice(spoken.sound);
       save(voice, path.join(root, 'public', file), 160);
       console.log(`${t.id}: ${loudness(voice).toFixed(1)} LUFS, peak ${peak(voice).toFixed(1)} dB, ${(voice[0]!.length / RATE).toFixed(2)} s`);

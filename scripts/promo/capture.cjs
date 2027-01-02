@@ -5,7 +5,8 @@
  * is what the site shows. Run it again when the site changes, then look at the
  * stills. It needs Playwright and network access to everydaytri.com.
  *
- *   node scripts/promo/capture.cjs
+ *   node scripts/promo/capture.cjs                    takes every picture again
+ *   node scripts/promo/capture.cjs calendar-laptop    saves only the one named
  */
 const {chromium} = require('playwright');
 const {execFileSync} = require('node:child_process');
@@ -19,7 +20,8 @@ const TMP = mkdtempSync(path.join(tmpdir(), 'product-'));
 /** The picture of the member area that the site itself publishes */
 const MEMBER_CALENDAR = '/__l5e/assets-v1/f0d1d0cd-d975-4172-8acd-1e59864faa13/member-calendar-preview.png';
 
-const keep = (file, name, crop) => execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', file, ...(crop ? ['-vf', `crop=iw:min(ih-${crop[0]}\\,${crop[1]}):0:${crop[0]}`] : []), '-quality', '92', path.join(OUT, `${name}.webp`)]);
+const only = process.argv[2];
+const keep = (file, name, crop) => (only && only !== name ? undefined : execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', file, ...(crop ? ['-vf', `crop=iw:min(ih-${crop[0]}\\,${crop[1]}):0:${crop[0]}`] : []), '-quality', '92', path.join(OUT, `${name}.webp`)]));
 
 (async () => {
   const browser = await chromium.launch(process.env.HTTPS_PROXY ? {proxy: {server: process.env.HTTPS_PROXY}} : {});
@@ -72,6 +74,11 @@ const keep = (file, name, crop) => execFileSync('ffmpeg', ['-v', 'error', '-y', 
   const laptop = await visitor({viewport: {width: 1280, height: 820}, deviceScaleFactor: 2});
   await open(laptop, '/');
   keep(await shoot(laptop, 'home-laptop'), 'home-laptop');
+  // The sample training week, Monday to Sunday, in the shape of a laptop screen and sharp enough for a close-up
+  const sharp = await visitor({viewport: {width: 1280, height: 820}, deviceScaleFactor: 3});
+  await open(sharp, '/how-it-works');
+  const week = await sharp.evaluate(() => [...document.querySelectorAll('h2, h3')].find((e) => e.textContent.trim() === 'See your training calendar').getBoundingClientRect().top + scrollY - 70);
+  keep(await shoot(sharp, 'calendar-laptop', {fullPage: true, clip: {x: 0, y: week, width: 1280, height: 820}}), 'calendar-laptop');
   const member = path.join(TMP, 'member-calendar.png');
   writeFileSync(member, await (await laptop.request.get(SITE + MEMBER_CALENDAR)).body());
   keep(member, 'member-calendar');

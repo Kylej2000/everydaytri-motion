@@ -23,14 +23,14 @@ export const episodeTimeline = (words: readonly Word[], content: EpisodeProps) =
     let after = start;
     const beats = (s.beats ?? []).map((p) => { after = findCue(words, p, after).start; return after - from; });
     const screens: Screen[] = (s.screens ?? []).map(({on, late = 0, ...x}, k) => ({...x, at: k === 0 ? 0 : findCue(words, on, start).start + late - from}));
-    return {name: s.shot, from, to, melt: s.melt ?? 0, brief: {seconds: to - from, beats, screens, picture: s.picture, words: s.words ?? []}};
+    return {name: s.shot, from, to, melt: s.melt ?? 0, brief: {lively: content.lively, seconds: to - from, beats, screens, picture: s.picture, words: s.words ?? []}};
   });
   const endAt = findCue(words, content.end.from, starts.at(-1)!.said).start;
   let last = 0;
   const begins = content.titles.map((t, i) => {
     const at = (typeof t.on === 'string' ? [t.on] : t.on).map((p) => { last = findCue(words, p, last).start; return last + (t.late ?? 0) - 0.1; });
     // The first words of a film are there from its first frame: it is also the cover
-    return i === 0 ? at.map(() => -1) : at;
+    return i === 0 ? at.map((x) => (x === at[0] ? -1 : x)) : at;
   });
   const titles = content.titles.map((t, i) => {
     const at = begins[i]!;

@@ -2,7 +2,7 @@ import {existsSync, readFileSync} from 'node:fs';
 import path from 'node:path';
 import {describe, expect, it} from 'vitest';
 import {plan as toBuy} from '../scripts/audio/elevenlabs';
-import {originalsDir} from '../scripts/audio/master';
+import {originalsDir, otherOriginals} from '../scripts/audio/master';
 import {audioScript} from '../scripts/audio/script';
 import {IN_PARTS, USES_3D} from '../scripts/lib';
 import {soundInfo} from '../src/audio/SoundEffects';
@@ -10,7 +10,7 @@ import {audioManifest, spokenWords} from '../src/audio/manifest';
 import {MIX} from '../src/audio/mix';
 import {fitHeadline} from '../src/brand/fit';
 import {grid} from '../src/brand/tokens';
-import {acts, feels} from '../src/jessica/act';
+import {acts, feels, livelyActs, livelyFeels} from '../src/jessica/act';
 import {blink, FEELING} from '../src/jessica/face';
 import {WARDROBE} from '../src/jessica/jessica';
 import {MOVING, STANCE} from '../src/jessica/poses';
@@ -57,6 +57,17 @@ describe('Jessica', () => {
     }
   });
 
+  it('acts with life, still without jumping, and is never quite still', () => {
+    const arms = (t: number) => livelyActs(t, [[0, STANCE.atLaptop], [0.8, STANCE.leanBack]], 0.5, 1, 3);
+    const face = (t: number) => livelyFeels(t, [[0, 'nervous'], [1, 'beaming']], 3, 0.3);
+    for (let f = 1; f < 90; f++) {
+      const [a, b] = [arms(f / 30), arms((f - 1) / 30)];
+      expect(len(sub(a.arms[0].wrist, b.arms[0].wrist))).toBeLessThan(0.06);
+      expect(Math.abs(face(f / 30).smile - face((f - 1) / 30).smile)).toBeLessThan(0.25);
+    }
+    expect(len(sub(arms(2.5).arms[0].wrist, arms(3).arms[0].wrist)) + Math.abs(face(2.5).gaze[0] - face(3).gaze[0])).toBeGreaterThan(0);
+  });
+
   it('keeps her hands clear of her hips when she runs', () => {
     for (let i = 0; i < 24; i++) {
       const p = MOVING.jog(i / 24);
@@ -73,7 +84,7 @@ describe.each(Object.entries(EPISODES))('Jessica episode %s', (id, content) => {
   const product = content.shots.some((s) => s.picture ?? s.screens);
 
   it('has all its sound already, in Ryan’s voice, so a render never buys anything', () => {
-    expect(toBuy(script, originalsDir(id)).jobs.every((j) => j.cached)).toBe(true);
+    expect(toBuy(script, originalsDir(id), otherOriginals(id)).jobs.every((j) => j.cached)).toBe(true);
     expect(script.voice.voiceId).toBe('EvfUC5EzfWjmoPWebkXG');
   });
 
@@ -130,5 +141,23 @@ describe.each(Object.entries(EPISODES))('Jessica episode %s', (id, content) => {
   it('renders with 3D switched on, in parts', () => {
     expect(USES_3D).toEqual(expect.arrayContaining([id, `${id}Sheet`]));
     expect(IN_PARTS).toContain(id);
+  });
+});
+
+describe('MeetJessicaV2', () => {
+  const words = spokenWords(audioManifest.parse(json('public/audio/MeetJessicaV2/manifest.json')));
+  const content = EPISODES.MeetJessicaV2!;
+  const line = episodeTimeline(words, content);
+
+  it('has the whole hook on screen within two seconds, and the website within twelve', () => {
+    expect(line.titles[0]!.lines.join(' ').replaceAll('*', '')).toMatch(/She’s signed up for a triathlon\. She has no idea where to start\./i);
+    expect(line.titles[0]!.at.at(-1)!).toBeLessThan(1.6);
+    expect(line.shots.find((s) => s.brief.screens.length > 0)!.from).toBeLessThan(12);
+  });
+
+  it('lasts 35 to 40 seconds and never goes out of date', () => {
+    expect(line.seconds).toBeGreaterThanOrEqual(35);
+    expect(line.seconds).toBeLessThanOrEqual(40);
+    expect(JSON.stringify(content)).not.toMatch(/January|2027|launch|coming soon/i);
   });
 });

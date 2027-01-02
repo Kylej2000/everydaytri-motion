@@ -1,6 +1,6 @@
 # Jessica's story
 
-Jessica is EverydayTri's recurring character: an ordinary person on the way to her first triathlon. `MeetJessica` is her first episode. She replaces the wireframe people for promotional films.
+Jessica is EverydayTri's recurring character: an ordinary person on the way to her first triathlon. `MeetJessicaV2` is her first episode, and the pattern for the next ones. `MeetJessica` is its first version, kept for comparison: leave it as it is. She replaces the wireframe people for promotional films.
 
 ## Who she is
 
@@ -21,13 +21,15 @@ Her face, hair, build and clothes are set in one file, `src/jessica/jessica.ts`.
 | `JessicaPlaces` | Every place |
 
 - **Clothes:** `home`, `lounge`, `everyday`, `work`, `swim`, `poolside`, `ride`, `run`
-- **Feelings:** calm, content, happy, laughing, excited, nervous, unsure, puzzled, overwhelmed, concentrating, relieved, confident, tired, puffed
+- **Feelings:** calm, content, happy, laughing, excited, nervous, unsure, puzzled, overwhelmed, concentrating, relieved, confident, tired, puffed, beaming, eek, wry, exhale
 - **Stances:** stand, atLaptop, leanBack, chinOnHand, headInHands, phone, unsure, excited, relieved, ready, laces, holding
 - **Moving:** walk, briskWalk, jog, ride, swim
 - **Places:** kitchen (from both sides), living room, home office, bedroom, garage, hallway, front door, pool, country road, park path, work, event morning
 
 | Shot | What happens |
 | --- | --- |
+| `signedUp` | The hook: a big grin, then *what have I done* |
+| `hello` | A small wave |
 | `atTheTable` | She reads something good, then looks up |
 | `entryOnScreen` | Over her shoulder: a race entry (drawn, with no event name) |
 | `firstNerves` | A grin, then the thought after it |
@@ -37,6 +39,8 @@ Her face, hair, build and clothes are set in one file, `src/jessica/jessica.ts`.
 | `searching` | A search, typed as we watch |
 | `tooMuch` | Advice piles up, then clears |
 | `onHerLaptop` | The real website or dashboard on her laptop |
+| `closeOnLaptop` | The real website filling the laptop screen: `zoom`, `x` and `panX` move across it |
+| `itClicks` | She breathes out, and smiles |
 | `inHerHand` | The real website on her phone: scrolls, touches, changes screen |
 | `atEase` | A warm mug, and relief |
 | `gogglesDown`, `easyLength`, `easyRide`, `easyRun` | Her training |
@@ -67,6 +71,18 @@ A new situation is a new shot in `src/jessica/shots.ts`, usually 15 lines: a pla
 | Her transition bag, race-day nerves | event morning, bedroom | A bag, a transition rack |
 | Her first finish line | event morning | A finish. Save it: her story leads there. |
 
+## Acting
+
+Set `"lively": true` in the episode. Her eyes move first, then her brows, mouth and head, and her body follows. She breathes, blinks as she looks around and is never quite still. Every new episode should use it: without it she looks like a mannequin.
+
+Keep her hands below her chin in close shots, so her face is always seen.
+
+## Opening and ending
+
+- The whole problem is on screen within two seconds, then we meet her.
+- EverydayTri appears by 12 seconds in an episode that shows it.
+- Nothing on the last card goes out of date: no dates and no prices.
+
 ## How she should look on screen
 
 - Painted, warm and textured, in real light. No glow, no wireframes, no comedy faces.
@@ -79,7 +95,7 @@ A new situation is a new shot in `src/jessica/shots.ts`, usually 15 lines: a pla
 
 Checked on everydaytri.com on 1 and 2 January 2027, and listed with their sources in [PROMO.md](PROMO.md): beginners, choose a plan, set your race date, training week by week, a training calendar, one-off purchase, no monthly subscription, no TrainingPeaks required.
 
-**Plans are not on sale yet**, so the last card says *Plans launch January 2027*. Once they are, set `note` to `""` in `content/MeetJessica.json` and take the product pictures again.
+**Plans were not on sale yet** on 2 January 2027. `MeetJessica` says so on its last card. `MeetJessicaV2` has no date, by the owner's choice, and its close-ups leave out prices and "coming soon". Take the product pictures again when checkout opens.
 
 ## Sound
 
@@ -91,5 +107,7 @@ Ryan, `eleven_v4`, as a storyteller. The music starts curious and opens up as Ev
 | Narration, one take | 739 |
 | Typing, mug, freewheel, quiet room | 93 |
 | **Total** | **1,582** |
+
+`MeetJessicaV2` cost nothing: `parts` in its audio file plays Ryan's existing recording in a new order, and `arrange` does the same for the music.
 
 A later episode of this length costs about 740 credits, for its narration.

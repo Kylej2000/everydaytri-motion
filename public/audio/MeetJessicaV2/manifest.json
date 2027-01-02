@@ -1,0 +1,478 @@
+{
+  "source": "elevenlabs",
+  "tracks": [
+    {
+      "id": "narration",
+      "kind": "voice",
+      "file": "audio/MeetJessicaV2/narration.mp3",
+      "startSeconds": 0,
+      "durationSeconds": 35.585,
+      "volume": 1,
+      "words": [
+        {
+          "text": "She's",
+          "start": 0.227,
+          "end": 0.414
+        },
+        {
+          "text": "just",
+          "start": 0.494,
+          "end": 0.654
+        },
+        {
+          "text": "signed",
+          "start": 0.734,
+          "end": 0.974
+        },
+        {
+          "text": "up",
+          "start": 1.054,
+          "end": 1.134
+        },
+        {
+          "text": "for",
+          "start": 1.174,
+          "end": 1.214
+        },
+        {
+          "text": "her",
+          "start": 1.294,
+          "end": 1.454
+        },
+        {
+          "text": "first",
+          "start": 1.534,
+          "end": 1.774
+        },
+        {
+          "text": "triathlon.",
+          "start": 1.854,
+          "end": 2.614
+        },
+        {
+          "text": "Meet",
+          "start": 2.998,
+          "end": 3.158
+        },
+        {
+          "text": "Jessica.",
+          "start": 3.238,
+          "end": 3.958
+        },
+        {
+          "text": "she's",
+          "start": 4.124,
+          "end": 4.362
+        },
+        {
+          "text": "never",
+          "start": 4.482,
+          "end": 4.602
+        },
+        {
+          "text": "swum",
+          "start": 4.682,
+          "end": 4.922
+        },
+        {
+          "text": "more",
+          "start": 5.002,
+          "end": 5.082
+        },
+        {
+          "text": "than",
+          "start": 5.122,
+          "end": 5.162
+        },
+        {
+          "text": "a",
+          "start": 5.242,
+          "end": 5.322
+        },
+        {
+          "text": "few",
+          "start": 5.402,
+          "end": 5.562
+        },
+        {
+          "text": "lengths,",
+          "start": 5.642,
+          "end": 6.122
+        },
+        {
+          "text": "doesn't",
+          "start": 6.202,
+          "end": 6.442
+        },
+        {
+          "text": "own",
+          "start": 6.522,
+          "end": 6.602
+        },
+        {
+          "text": "a",
+          "start": 6.682,
+          "end": 6.722
+        },
+        {
+          "text": "fancy",
+          "start": 6.762,
+          "end": 7.162
+        },
+        {
+          "text": "bike",
+          "start": 7.322,
+          "end": 7.482
+        },
+        {
+          "text": "and",
+          "start": 7.642,
+          "end": 7.722
+        },
+        {
+          "text": "has",
+          "start": 7.842,
+          "end": 7.96
+        },
+        {
+          "text": "no",
+          "start": 8.135,
+          "end": 8.295
+        },
+        {
+          "text": "idea",
+          "start": 8.455,
+          "end": 8.775
+        },
+        {
+          "text": "how",
+          "start": 8.855,
+          "end": 8.935
+        },
+        {
+          "text": "to",
+          "start": 8.975,
+          "end": 9.015
+        },
+        {
+          "text": "put",
+          "start": 9.055,
+          "end": 9.095
+        },
+        {
+          "text": "a",
+          "start": 9.175,
+          "end": 9.255
+        },
+        {
+          "text": "training",
+          "start": 9.415,
+          "end": 9.575
+        },
+        {
+          "text": "plan",
+          "start": 9.655,
+          "end": 9.815
+        },
+        {
+          "text": "together.",
+          "start": 9.895,
+          "end": 10.495
+        },
+        {
+          "text": "Sound",
+          "start": 10.735,
+          "end": 10.775
+        },
+        {
+          "text": "familiar?",
+          "start": 11.015,
+          "end": 11.535
+        },
+        {
+          "text": "That's",
+          "start": 12.008,
+          "end": 12.115
+        },
+        {
+          "text": "why",
+          "start": 12.195,
+          "end": 12.355
+        },
+        {
+          "text": "we",
+          "start": 12.435,
+          "end": 12.515
+        },
+        {
+          "text": "built",
+          "start": 12.675,
+          "end": 12.835
+        },
+        {
+          "text": "Everyday",
+          "start": 12.915,
+          "end": 13.315
+        },
+        {
+          "text": "Try.",
+          "start": 13.395,
+          "end": 13.995
+        },
+        {
+          "text": "Choose",
+          "start": 14.591,
+          "end": 14.625
+        },
+        {
+          "text": "your",
+          "start": 14.705,
+          "end": 14.785
+        },
+        {
+          "text": "training",
+          "start": 14.945,
+          "end": 15.105
+        },
+        {
+          "text": "plan,",
+          "start": 15.185,
+          "end": 15.638
+        },
+        {
+          "text": "set",
+          "start": 16.442,
+          "end": 16.495
+        },
+        {
+          "text": "your",
+          "start": 16.575,
+          "end": 16.655
+        },
+        {
+          "text": "race",
+          "start": 16.775,
+          "end": 16.895
+        },
+        {
+          "text": "date",
+          "start": 16.975,
+          "end": 17.215
+        },
+        {
+          "text": "and",
+          "start": 18.145,
+          "end": 18.305
+        },
+        {
+          "text": "know",
+          "start": 18.385,
+          "end": 18.465
+        },
+        {
+          "text": "what",
+          "start": 18.545,
+          "end": 18.625
+        },
+        {
+          "text": "to",
+          "start": 18.705,
+          "end": 18.785
+        },
+        {
+          "text": "train,",
+          "start": 18.985,
+          "end": 19.265
+        },
+        {
+          "text": "week",
+          "start": 19.345,
+          "end": 19.505
+        },
+        {
+          "text": "by",
+          "start": 19.585,
+          "end": 19.745
+        },
+        {
+          "text": "week.",
+          "start": 19.865,
+          "end": 20.225
+        },
+        {
+          "text": "No",
+          "start": 21.305,
+          "end": 21.385
+        },
+        {
+          "text": "monthly",
+          "start": 21.465,
+          "end": 21.705
+        },
+        {
+          "text": "subscription.",
+          "start": 21.785,
+          "end": 22.665
+        },
+        {
+          "text": "No",
+          "start": 22.805,
+          "end": 22.845
+        },
+        {
+          "text": "TrainingPeaks",
+          "start": 23.005,
+          "end": 23.485
+        },
+        {
+          "text": "required.",
+          "start": 23.565,
+          "end": 24.285
+        },
+        {
+          "text": "Just",
+          "start": 24.675,
+          "end": 24.695
+        },
+        {
+          "text": "structured",
+          "start": 24.935,
+          "end": 25.175
+        },
+        {
+          "text": "training",
+          "start": 25.255,
+          "end": 25.655
+        },
+        {
+          "text": "and",
+          "start": 25.695,
+          "end": 25.735
+        },
+        {
+          "text": "a",
+          "start": 25.895,
+          "end": 25.935
+        },
+        {
+          "text": "clear",
+          "start": 25.975,
+          "end": 26.215
+        },
+        {
+          "text": "place",
+          "start": 26.335,
+          "end": 26.455
+        },
+        {
+          "text": "to",
+          "start": 26.535,
+          "end": 26.615
+        },
+        {
+          "text": "start.",
+          "start": 26.695,
+          "end": 27.255
+        },
+        {
+          "text": "Jessica's",
+          "start": 28.035,
+          "end": 28.435
+        },
+        {
+          "text": "journey",
+          "start": 28.515,
+          "end": 28.755
+        },
+        {
+          "text": "starts",
+          "start": 28.915,
+          "end": 29.235
+        },
+        {
+          "text": "here.",
+          "start": 29.315,
+          "end": 29.875
+        },
+        {
+          "text": "Where",
+          "start": 30.317,
+          "end": 30.335
+        },
+        {
+          "text": "will",
+          "start": 30.415,
+          "end": 30.495
+        },
+        {
+          "text": "yours",
+          "start": 30.575,
+          "end": 30.735
+        },
+        {
+          "text": "take",
+          "start": 30.815,
+          "end": 30.975
+        },
+        {
+          "text": "you?",
+          "start": 31.055,
+          "end": 31.535
+        },
+        {
+          "text": "Everyday",
+          "start": 31.915,
+          "end": 32.315
+        },
+        {
+          "text": "Try.",
+          "start": 32.395,
+          "end": 33.035
+        },
+        {
+          "text": "Built",
+          "start": 33.265,
+          "end": 33.345
+        },
+        {
+          "text": "for",
+          "start": 33.425,
+          "end": 33.505
+        },
+        {
+          "text": "beginners.",
+          "start": 33.625,
+          "end": 34.305
+        },
+        {
+          "text": "Made",
+          "start": 34.425,
+          "end": 34.545
+        },
+        {
+          "text": "for",
+          "start": 34.705,
+          "end": 34.785
+        },
+        {
+          "text": "real",
+          "start": 34.865,
+          "end": 35.025
+        },
+        {
+          "text": "life.",
+          "start": 35.105,
+          "end": 35.585
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "kind": "music",
+      "file": "audio/MeetJessicaV2/music.mp3",
+      "startSeconds": 0,
+      "durationSeconds": 37.96,
+      "volume": 0.1971
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Narration, music and sound effects
 
-`FirstBikeWorkoutV2`, `SwimSeries01`, `RunSeries01`, `LabEpisode01`, `WhatIfYouDid`, `SignedUpNowWhat` and `MeetJessica` have their finished ElevenLabs sound. It is saved in this repository, so **rendering it again never costs credits**.
+`FirstBikeWorkoutV2`, `SwimSeries01`, `RunSeries01`, `LabEpisode01`, `WhatIfYouDid`, `SignedUpNowWhat`, `MeetJessica` and `MeetJessicaV2` have their finished ElevenLabs sound. It is saved in this repository, so **rendering it again never costs credits**.
 
 ## What was made
 
@@ -39,6 +39,8 @@ One take of each was made, on 1 January 2027, through the ElevenLabs connector i
 - A render fails if the finished sound comes close to clipping, and reports its loudness in the run summary.
 
 Breaths between sentences were added afterwards (`pauses` in the audio file), which is free. Changing a level or a pause is free; changing the words is not.
+
+`parts` plays pieces of a recording in a new order, or leaves some out, also for free: copy each piece word for word from the text. Listen to every join.
 
 ## Making sound for a new video
 

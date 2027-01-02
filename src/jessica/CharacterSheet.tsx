@@ -127,7 +127,7 @@ export const JessicaSheet: React.FC<{readonly only?: 'turns' | 'faces' | 'clothe
     </div>
     <Divider delay={-60} />
     {!only || only === 'turns' ? <Row heading="From every side" of={TURNS} across={4} height={880} /> : null}
-    {!only || only === 'faces' ? <Row heading="What she feels" of={FACES} across={7} height={330} /> : null}
+    {!only || only === 'faces' ? <Row heading="What she feels" of={FACES} across={6} height={330} /> : null}
     {!only || only === 'clothes' ? <Row heading="What she wears" of={CLOTHES} across={7} height={620} /> : null}
     {!only || only === 'doing' ? <Row heading="What she does" of={DOING} across={4} height={470} /> : null}
   </AbsoluteFill>

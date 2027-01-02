@@ -51,7 +51,7 @@ Use the same scenes in a new content file, with a shorter script: start at `phon
 
 ## Product pictures
 
-They are in `public/product`, taken on 1 January 2027 by `scripts/promo/capture.cjs`, which visits the public pages and saves what is there. `member-calendar` is the picture of the member area that the website itself publishes. Nothing in them was edited.
+They are in `public/product`, taken on 1 January 2027 by `scripts/promo/capture.cjs`, which visits the public pages and saves what is there. `member-calendar` is the picture of the member area that the website itself publishes. `calendar-laptop`, the sample training week on the how-it-works page, was added on 2 January. Nothing in them was edited.
 
 **Take them again when the site changes**, above all when the plans go on sale: the pictures now say "Coming soon". Ask Claude: *"Take the product pictures again and render SignedUpNowWhat."* Scroll positions in the content file may need a small change.
 

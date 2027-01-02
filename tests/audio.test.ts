@@ -5,6 +5,7 @@ import path from 'node:path';
 import {describe, expect, it, vi} from 'vitest';
 import {duck, spokenWords, type AudioTrack} from '../src/audio/manifest';
 import {MIX} from '../src/audio/mix';
+import {recut} from '../scripts/audio/master';
 import {LIMITS, buildJobs, fileStem, generate, overLimit, overlaps, plan, wordsFromAlignment} from '../scripts/audio/elevenlabs';
 import type {AudioScript} from '../scripts/audio/script';
 
@@ -107,6 +108,25 @@ describe('timing', () => {
   it('spots narration that overlaps', () => {
     expect(overlaps([track({}), track({id: 'b', startSeconds: 3})])).toHaveLength(1);
     expect(overlaps([track({}), track({id: 'b', startSeconds: 5})])).toHaveLength(0);
+  });
+});
+
+describe('a recording in a new order', () => {
+  // Three seconds: a tone under each word, silence between
+  const words = ['One.', 'Two.', 'Three.'].map((text, i) => ({text, start: i + 0.2, end: i + 0.8}));
+  const tone = Float64Array.from({length: 3 * 48000}, (_, i) => ((i / 48000) % 1 > 0.2 && (i / 48000) % 1 < 0.8 ? Math.sin(i / 20) * 0.5 : 0));
+  const level = (ch: Float64Array, a: number, b: number) => Math.max(...ch.slice(Math.round(a * 48000), Math.round(b * 48000)).map(Math.abs));
+
+  it('moves the words with their sound, and leaves the rest out', () => {
+    const {sound, words: said} = recut([tone], words, [{say: 'Three.'}, {say: 'One.'}]);
+    expect(said.map((w) => w.text)).toEqual(['Three.', 'One.']);
+    for (const w of said) expect(level(sound[0]!, w.start + 0.05, w.end - 0.05)).toBeGreaterThan(0.45);
+    expect(level(sound[0]!, said[0]!.end + 0.02, said[1]!.start - 0.02)).toBeLessThan(0.01);
+    expect(said[1]!.end).toBeLessThanOrEqual(sound[0]!.length / 48000);
+  });
+
+  it('refuses words that were never recorded', () => {
+    expect(() => recut([tone], words, [{say: 'Four.'}])).toThrow(/never says/);
   });
 });
 

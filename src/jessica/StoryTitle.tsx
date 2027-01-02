@@ -24,7 +24,7 @@ export const StoryTitle: React.FC<StoryTitleTimes> = ({lines, at, to, label, siz
       {lines.map((line, i) => {
         const [plain, accent] = line.split('*') as [string, string | undefined];
         return (
-          <div key={line} style={{...text.display, fontSize: fitHeadline(lines.map((l) => l.replace('*', '')), size, grid.width), lineHeight: 1.04, color: color.chalk, whiteSpace: 'pre', opacity: on(i), translate: `0 ${(1 - on(i)) * 26}px`}}>
+          <div key={line} style={{...text.display, fontSize: fitHeadline(lines.map((l) => l.replace('*', '')), size, grid.width), lineHeight: 1.04, color: color.chalk, whiteSpace: 'pre', marginTop: lines.length === 4 && i === 2 ? 20 : 0, opacity: on(i), translate: `0 ${(1 - on(i)) * 26}px`}}>
             {plain}
             {accent ? <span style={{color: color.coral}}>{accent}</span> : null}
           </div>

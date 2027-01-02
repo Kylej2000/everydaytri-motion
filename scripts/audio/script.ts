@@ -16,6 +16,12 @@ export const audioScript = z.object({
       /** Words to speak. Directions in [brackets] are acted, not spoken (Eleven v4). */
       text: z.string().min(1).max(1200),
       startSeconds: z.number().min(0),
+      /**
+       * Plays parts of the finished recording in this order and leaves out the rest. Free. Each part is a run of
+       * words from `text`, joined in the quiet on either side of them. `from` and `to` set a join by hand, in
+       * seconds of the recording, where two words run together. `pauses` then work on the new order.
+       */
+      parts: z.array(z.object({say: z.string().min(1), from: z.number().min(0).optional(), to: z.number().min(0).optional()})).min(1).optional(),
       /** Extra breath after a word, added to the finished recording for free. Words are matched in order. */
       pauses: z.array(z.object({after: z.string(), seconds: z.number().min(0).max(8)})).optional(),
     }),

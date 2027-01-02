@@ -3,10 +3,10 @@ import {color} from '../brand/tokens';
 import {settle} from '../motion/ease';
 import {GAITS, gaitSpeed} from '../motion/gait';
 import {DEG, lerp} from '../motion/vec';
-import {PHONE} from '../promo/devices/device';
+import {LAPTOP, PHONE} from '../promo/devices/device';
 import {bar, box, ground, group, hose, place, print, solid} from '../story/form/kit';
 import {add, along, cross, ease, mix, unit, type V} from '../story/form/v';
-import {moved, plan, type Hand, type Plan} from '../story/people/pose';
+import {moved, plan, type Hand, type Plan, type Pose} from '../story/people/pose';
 import {SPRING, hedge, ridges, trees} from '../story/places/country';
 import {HOUSE, boards, wall} from '../story/places/home';
 import {pool} from '../story/places/pool';
@@ -14,8 +14,8 @@ import {makeBike, makeShoe} from '../story/props/gear';
 import type {Light} from '../story/stage/paint';
 import {makeSky} from '../story/stage/sky';
 import {casting, type Shot} from '../story/stage/stage';
-import {acts, feels, glide} from './act';
-import {makeJessica, type Outfit} from './jessica';
+import {acts, feels, glide, livelyActs, livelyFeels, trailing, type Beat, type Look} from './act';
+import {makeJessica, type Jessica, type Outfit} from './jessica';
 import {PLACES, type PlaceName} from './places';
 import {bounce, MOVING, STANCE} from './poses';
 import {drawn, held, makeLaptop, makeMug, makePhone, screenshot} from './props';
@@ -41,8 +41,12 @@ export type Screen = {
   readonly width: number;
   readonly edge: number;
   readonly turn: number;
+  /** How far the picture itself is enlarged, and the part it is centred on, 0 to 1 across. `panX` is where that moves to, with the scroll. */
+  readonly zoom?: number | undefined;
+  readonly x?: number | undefined;
+  readonly panX?: number | undefined;
 };
-export type Brief = {readonly seconds: number; readonly beats: readonly number[]; readonly screens: readonly Screen[]; /** A product picture */ readonly picture?: string | undefined; /** Words written on things in the scene */ readonly words: readonly string[]};
+export type Brief = {/** Livelier acting: see `livelyActs`. Off in the first episode, which stays as it was approved. */ readonly lively?: boolean | undefined; readonly seconds: number; readonly beats: readonly number[]; readonly screens: readonly Screen[]; /** A product picture */ readonly picture?: string | undefined; /** Words written on things in the scene */ readonly words: readonly string[]};
 type Make = (b: Brief) => Shot;
 
 const set = (where: PlaceName, wears: Outfit, change?: Parameters<typeof makeJessica>[1]) => {
@@ -51,6 +55,14 @@ const set = (where: PlaceName, wears: Outfit, change?: Parameters<typeof makeJes
   const her = makeJessica(wears, change);
   scene.add(...p.things, her.group);
   return {scene, her, light: p.light, finish: p.finish ?? {}, move: p.move ?? (() => undefined)};
+};
+/** One performance: what her body and face do, second by second. `lively` picks how it is played; `swing` is extra movement of loose hair. */
+const perform = (her: Jessica, o: {readonly lively?: boolean | undefined; readonly body: readonly Beat<Plan>[]; readonly face: readonly Beat<Look>[]; readonly seed: number; readonly over?: number; readonly much?: number; readonly cell: number}) => (t: number): Pose => {
+  const {body, face, seed, over = 0.8, much = 1, cell} = o;
+  if (!o.lively) { const p = acts(t, body, over, much); her.pose(p, feels(t, face, seed), cell); return p; }
+  const now = livelyActs(t, body, over, much, seed);
+  her.pose(now, livelyFeels(t, face, seed), cell, trailing(now, livelyActs(t - 0.13, body, over, much, seed)));
+  return now;
 };
 const LAPTOP_AT: V = [0.68, 0.74, 0];
 const laptopOn = (scene: Scene) => {
@@ -204,9 +216,11 @@ const CARDS: readonly {readonly size: readonly [number, number]; readonly at: re
 ];
 
 /** Too much advice, then room to think. Beats: each wave of sheets arriving, then when they go. */
-const tooMuch: Make = ({seconds: d, beats, words}) => {
-  const clear = beats.at(-1) ?? d;
+const tooMuch: Make = ({seconds: d, beats, words, lively}) => {
+  // Livelier: the last beat is when she looks up at us through it all, and the sheets leave just before the cut
+  const clear = lively ? d - 0.05 : (beats.at(-1) ?? d);
   const come = beats.slice(0, -1);
+  const plea = beats.at(-1) ?? d;
   const s = set('kitchen', 'home');
   laptopOn(s.scene);
   s.scene.add(place(casting(makeMug()), [0.5, 0.74, 0.36], 40));
@@ -220,7 +234,13 @@ const tooMuch: Make = ({seconds: d, beats, words}) => {
     const face = solid(new PlaneGeometry(w, h, 1, 1), {color: '#FFFFFF', map: c.make(words), chalk: 0.25, bothSides: true});
     const g = group(face);
     s.scene.add(g);
-    return {...c, g, home: along([0.15, 1.17, 0.02], [right, c.at[0]], [up, c.at[1]], [near, c.at[2]])};
+    return {...c, g, home: along([0.15, 1.17, 0.02], [right, c.at[0] + (lively && c.at[0] > 0.2 ? 0.035 : 0)], [up, c.at[1]], [near, c.at[2]])};
+  });
+  const peek: Plan = {...STANCE.headInHands, lean: 17, nod: 1, look: -15, cock: 7, hands: STANCE.headInHands.hands};
+  const play = perform(s.her, {
+    lively: true, seed: 5, over: 0.5, cell: CLOSE,
+    body: [[0, {...STANCE.chinOnHand, look: 9}], [0.5, {...STANCE.chinOnHand, look: -12, cock: 8}], [(come[1] ?? 1) + 0.1, STANCE.headInHands], [plea - 0.08, peek]],
+    face: [[0, ['puzzled', {gaze: [0.7, -0.1]}]], [0.5, ['eek', {gaze: [-0.75, 0.1], open: 0.12}]], [(come[1] ?? 1) + 0.15, 'overwhelmed'], [plea - 0.08, ['wry', {browIn: 0.7, gaze: [-0.3, 0.12]}]]],
   });
   const face = (Math.atan2(near[0], near[2]) * 180) / Math.PI;
   const warm = {...s.light, sunColor: '#FFC27F', sunPower: 1.02, sky: '#9C9A95', ground: '#86705F'};
@@ -240,7 +260,8 @@ const tooMuch: Make = ({seconds: d, beats, words}) => {
       });
       const calm = ease(t, clear - 0.2, clear + 0.7);
       const light: Light = {...busy, sunColor: blendInk(busy.sunColor, warm.sunColor, calm), sunPower: lerp(busy.sunPower, warm.sunPower, calm), sky: blendInk(busy.sky, warm.sky, calm), ground: blendInk(busy.ground, warm.ground, calm)};
-      s.her.pose(
+      if (lively) play(t);
+      else s.her.pose(
         acts(t, [[0, STANCE.chinOnHand], [(come[1] ?? 1) - 0.1, STANCE.headInHands], [clear - 0.25, {...STANCE.atLaptop, nod: 12, lean: 8, hands: STANCE.leanBack.hands}]], 0.7),
         feels(t, [[0, 'puzzled'], [(come[1] ?? 1) - 0.1, 'overwhelmed'], [clear - 0.3, 'unsure'], [clear + 0.25, ['content', {browIn: 0.35, browOut: 0.3, lids: 1.1}]]], 5),
         CLOSE,
@@ -277,8 +298,121 @@ const atEase: Make = ({seconds: d}) => {
   };
 };
 
+/** The opening. She cannot believe she has done it; then it sinks in. Beat: when it sinks in. */
+const signedUp: Make = ({seconds: d, beats: [sinks = 1.2]}) => {
+  const s = set('kitchen', 'home');
+  laptopOn(s.scene);
+  s.scene.add(place(casting(makeMug()), [0.5, 0.74, 0.36], 40));
+  const clasp = (up: number): Hand => ({at: [0.195, up, 0.068], pole: [-0.3, -0.8, 0.6], fingers: [0.1, 0.8, -0.6], palm: [-0.55, 0.1, -0.8], curl: 0.6});
+  const play = (t: number) => {
+    // She cannot sit still
+    const giddy = Math.sin(t * 15) * (1 - ease(t, sinks - 0.35, sinks));
+    const yes: Plan = {...STANCE.leanBack, lean: 6 + giddy * 0.5, nod: 10, look: -2, shrug: 0.03 + giddy * 0.006, cock: 3 + giddy, hands: [clasp(0.985 + giddy * 0.005), clasp(0.985 + giddy * 0.005)]};
+    perform(s.her, {
+      lively: true, seed: 4, over: 0.5, cell: CLOSE,
+      body: [[0, yes], [sinks, {...yes, lean: -2, nod: 3, look: -21, cock: -4, shrug: 0.04, hands: [clasp(0.95), clasp(0.95)]}]],
+      face: [[0, ['beaming', {gaze: [0, -0.2]}]], [sinks, ['eek', {gaze: [0.6, 0.15], open: 0.2}]], [sinks + 0.55, ['eek', {gaze: [-0.1, 0.02]}]]],
+    })(t);
+  };
+  return {
+    scene: s.scene,
+    at: (t) => {
+      play(t);
+      const k = glide(t, d, 0, 1);
+      return {eye: {at: [lerp(1.72, 1.45, k), 1.26, lerp(0.74, 0.6, k)], to: [0.04, 1.17, 0.01], fov: 34, focus: lerp(1.8, 1.5, k), aperture: 17, lift: -0.2}, light: s.light, finish: {...s.finish, top: 0.5}};
+    },
+  };
+};
+
+/** Meeting her: a turn to us, a small wave and half a smile, as if caught out. Beat: when she looks up. */
+const hello: Make = ({seconds: d, beats: [up = 0.3]}) => {
+  const s = set('kitchen', 'home');
+  laptopOn(s.scene);
+  s.scene.add(place(casting(makeMug()), [0.5, 0.74, 0.36], 40));
+  const base: Plan = {...STANCE.leanBack, lean: 3, nod: 8, look: -4};
+  return {
+    scene: s.scene,
+    at: (t) => {
+      const wag = Math.sin(Math.max(0, t - up - 0.25) * 13) * ease(t, up + 0.2, up + 0.35);
+      const wave: Hand = {at: [0.08, 1.07, 0.285 + wag * 0.012], pole: [-0.15, -1, 0.35], fingers: [0.06, 1, 0.12 + wag * 0.24], palm: [0.75, 0.05, 0.65], curl: 0.12};
+      perform(s.her, {
+        lively: true, seed: 2, over: 0.45, cell: CLOSE,
+        body: [[0, base], [up, {...base, lean: 1, nod: 2, look: -25, cock: 8, shrug: 0.016, hands: [wave, base.hands[1]]}]],
+        face: [[0, ['nervous', {gaze: [0.2, -0.35]}]], [up, ['happy', {skew: 0.35, browIn: 0.5, open: 0.3}]]],
+      })(t);
+      return {eye: {at: [glide(t, d, 2.2, 2.08), 1.34, glide(t, d, 1.18, 1.08)], to: [0.02, 1.27, 0.03], fov: 38, focus: 2.4, aperture: 20, lift: -0.02}, light: s.light, finish: {...s.finish, top: 0.45}};
+    },
+  };
+};
+
+/** It clicks: she reads, lets out the breath she was holding, and smiles. The room warms with her. Beat: the breath. */
+const itClicks: Make = ({seconds: d, beats: [breath = 0.3]}) => {
+  const s = set('kitchen', 'home');
+  laptopOn(s.scene);
+  s.scene.add(place(casting(makeMug()), [0.5, 0.74, 0.36], 40));
+  const lean: Plan = {...STANCE.atLaptop, lean: 13, nod: 10, shrug: 0.03, hands: STANCE.leanBack.hands};
+  const play = perform(s.her, {
+    lively: true, seed: 6, over: 0.5, cell: CLOSE,
+    body: [[0, lean], [breath - 0.2, {...lean, lean: 6, nod: 15, shrug: -0.016, cock: 4}], [breath + 0.3, {...lean, lean: 3, nod: 5, look: -11, cock: 8, shrug: -0.01}]],
+    face: [[0, ['calm', {lids: 1.2, browIn: 0.6, browOut: 0.5, open: 0.12, gaze: [0, -0.25]}]], [breath - 0.2, 'exhale'], [breath + 0.24, ['beaming', {open: 0.62, lids: 1.02, gaze: [-0.1, 0]}]]],
+  });
+  return {
+    scene: s.scene,
+    at: (t) => {
+      play(t);
+      const warm = ease(t, 0, 0.9);
+      return {eye: {at: [glide(t, d, 1.75, 1.6), 1.32, glide(t, d, 0.72, 0.62)], to: [0.04, 1.24, 0.01], fov: 37, focus: glide(t, d, 1.8, 1.66), aperture: 18, lift: -0.05}, light: {...s.light, sunColor: '#FFC588', sunPower: lerp(0.8, 0.92, warm), sky: '#9E9A98'}, finish: {...s.finish, top: 0.5, halo: lerp(0.25, 0.45, warm)}};
+    },
+  };
+};
+
+/** The real website, or the real dashboard, filling her laptop: the camera comes down over her hands and faces it squarely, then goes wherever `screens` says. */
+const closeOnLaptop: Make = ({screens}) => {
+  const s = set('kitchenAcross', 'home');
+  const laptop = laptopOn(s.scene);
+  s.scene.add(place(casting(makeMug()), [0.56, 0.74, -0.34], 200));
+  s.her.head.visible = false; // The camera looks from where her eyes are
+  s.her.pose(plan({...STANCE.atLaptop, lean: -4}), FEEL_READING, 0.007);
+  // The screen leans back 22 degrees, and faces her at -x
+  const [c, n] = [Math.cos(22 * DEG), Math.sin(22 * DEG)];
+  const [front, upright, side]: [V, V, V] = [[-c, n, 0], [n, c, 0], [0, 0, 1]];
+  const middle = along(add(LAPTOP_AT, [-0.003, LAPTOP.h * 0.75, 0]), [upright, 0.107]);
+  const FOV = 46;
+  const across = 2 * Math.tan((FOV / 2) * DEG) * (1080 / 1920);
+  const [w, h] = laptop.display;
+  const pictures = screens.map((x) => screenshot(x.picture));
+  const sizes = pictures.map((p) => p.image as {width: number; height: number});
+  const view = (n: number, at: number) => {
+    const x = screens[n]!;
+    const k = ease(at, x.wait ?? 0, (x.wait ?? 0) + (x.over ?? 1));
+    return {top: lerp(x.top, x.to ?? x.top, k) / sizes[n]!.height, zoom: x.zoom ?? 1, x: lerp(x.x ?? 0.5, x.panX ?? x.x ?? 0.5, k)};
+  };
+  return {
+    scene: s.scene,
+    at: (t) => {
+      const i = Math.max(0, screens.findLastIndex((x) => t >= x.at));
+      const j = Math.max(0, i - 1);
+      const [now, before] = [screens[i]!, screens[j]!];
+      const local = t - now.at;
+      const k = i === 0 ? 1 : ease(local, -0.05, 0.85);
+      const swap = i === 0 ? 1 : ease(local, 0, 0.3);
+      const [a, b] = [view(j, now.at - before.at + local), view(i, local)];
+      const from = swap < 1 ? a : b;
+      const tap = now.tap ? ([now.tap[0], now.tap[1], (local - now.tap[2]) / 0.5] as const) : undefined;
+      laptop.show(pictures[swap < 1 ? j : i]!, {top: from.top, zoom: from.zoom, x: from.x, next: swap, nextTop: b.top, nextZoom: b.zoom, nextX: b.x, glare: 0.35, ...(tap ? {tap} : {})}, swap < 1 ? pictures[i]! : null);
+      const come = settle(Math.min(1, t / 1.0));
+      const turn = (lerp(lerp(before.turn, now.turn, k) - 20, lerp(before.turn, now.turn, k), come) + 0.8 * Math.sin(t * 0.9)) * DEG;
+      const width = lerp(before.width, now.width, k) * (1 + 0.014 * Math.min(local, 4)) * lerp(0.74, 1, come);
+      const edge = lerp(before.edge, now.edge, k);
+      const far = w / (width * across);
+      const eye = along(middle, [front, far * Math.cos(turn)], [side, far * Math.sin(turn)], [upright, (1 - come) * 0.12 + 0.002 * Math.sin(t * 1.3)]);
+      return {eye: {at: eye, to: middle, fov: FOV, focus: far, aperture: 9, lift: -(edge + (width * 1080 * h) / w / 2 - 960) / 1920}, light: s.light, finish: {...s.finish, top: 0.45, grain: CLEAR, halo: 0.04}};
+    },
+  };
+};
+
 /** Her phone in her hand at the kitchen table, close enough to read. It moves smoothly from one screen to the next. */
-const handset = (screens: readonly Screen[], wears: Outfit, seated: boolean): Shot => {
+const handset = (screens: readonly Screen[], wears: Outfit, seated: boolean, lively = false): Shot => {
   const s = set('kitchenAcross', wears);
   const phone = makePhone();
   const laptop = laptopOn(s.scene);
@@ -292,7 +426,8 @@ const handset = (screens: readonly Screen[], wears: Outfit, seated: boolean): Sh
   // The phone lies along her fingers, a little upright, and the camera looks straight at it
   const front = unit(a.palm);
   const upright = unit(add([0, 1, 0], along([0, 0, 0], [front, -front[1]])));
-  const middle = along(a.wrist, [a.fingers, 0.082], [front, 0.036]);
+  // Held lower when the camera is close, so no fingertip shows behind the words above it
+  const middle = along(a.wrist, [a.fingers, lively ? 0.112 : 0.082], [front, 0.036]);
   held(phone.group, {...a, fingers: upright}, [0, 0, 0]);
   phone.group.matrix.setPosition(...middle);
   const side = unit(cross(upright, front));
@@ -318,33 +453,41 @@ const handset = (screens: readonly Screen[], wears: Outfit, seated: boolean): Sh
       const edge = lerp(before.edge, now.edge, k);
       const far = PHONE.w / (width * across);
       const from = along(middle, [front, far * Math.cos(turn)], [side, far * Math.sin(turn)], [upright, 0.004 * Math.sin(t * 1.3)]);
-      return {eye: {at: from, to: middle, fov: FOV, focus: far, aperture: 7, lift: -(edge + (width * 1080 * PHONE.h) / PHONE.w / 2 - 960) / 1920}, light: s.light, finish: {...s.finish, top: 0.45, grain: CLEAR}};
+      return {eye: {at: from, to: middle, fov: FOV, focus: far, aperture: 7, lift: -(edge + (width * 1080 * PHONE.h) / PHONE.w / 2 - 960) / 1920}, light: s.light, finish: {...s.finish, top: 0.45, grain: CLEAR, ...(lively ? {halo: 0.04} : {})}};
     },
   };
 };
 const FEEL_READING = feels(0, [[0, 'content']]);
-const inHerHand: Make = ({screens}) => handset(screens, 'home', true);
+const inHerHand: Make = ({screens, lively}) => handset(screens, 'home', true, lively);
 /** Checking what today is, already in her kit */
 const todaysSession: Make = ({picture}) => handset([{at: 0, picture: picture ?? '', top: 0, width: 0.7, edge: 680, turn: 5}], 'run', false);
 
 // ---- What she has signed up for
 
 /** The edge of a very long pool */
-const poolEdge: Make = ({seconds: d, beats: [gulp = 1]}) => {
+const poolEdge: Make = ({seconds: d, beats: [gulp = 1], lively}) => {
   const s = set('poolside', 'poolside', {goggles: 'brow'});
   const wait: Plan = {...STANCE.stand, hips: [0.36, 0.93, 0], nod: 10, hands: [{at: [0.19, 1.13, -0.1], pole: [-0.3, -0.7, 0.8], fingers: [0.05, 0.3, -1], palm: [-1, 0, 0], curl: 0.35}, {at: [0.04, 0.84, 0.235], curl: 0.5}]};
   const look: Plan = {...wait, nod: 26, lean: 9, shrug: 0.012, tip: 1};
+  const hug: Hand = {at: [0.2, 1.17, -0.11], pole: [-0.3, -0.7, 0.8], fingers: [0.05, 0.45, -1], palm: [-1, 0, 0], curl: 0.45};
+  const play = perform(s.her, {
+    lively: true, seed: 1, over: 0.5, cell: MEDIUM,
+    // Down at the water, all the way along it, and back to us
+    body: [[0, look], [0.45, {...wait, lean: 1, nod: 2, look: 16, shrug: 0.008}], [gulp + 0.1, {...wait, lean: -4, shrug: 0.034, nod: 5, look: -17, cock: 5, hands: [hug, wait.hands[1]]}]],
+    face: [[0, ['unsure', {gaze: [0, -0.5]}]], [0.45, ['calm', {gaze: [0.5, 0.15], browIn: 0.5, browOut: 0.4, lids: 1.2, open: 0.14}]], [gulp + 0.1, ['eek', {gaze: [-0.2, 0]}]]],
+  });
   return {
     scene: s.scene,
     at: (t) => {
-      s.her.pose(acts(t, [[0, wait], [gulp - 0.5, look], [gulp + 0.55, {...wait, lean: -2, shrug: 0.022, nod: 4, look: -12}]], 0.6), feels(t, [[0, ['calm', {gaze: [0, 0.1], browIn: 0.3}]], [gulp - 0.5, ['unsure', {gaze: [0, -0.4]}]], [gulp + 0.5, 'nervous']], 1), MEDIUM);
+      if (lively) play(t);
+      else s.her.pose(acts(t, [[0, wait], [gulp - 0.5, look], [gulp + 0.55, {...wait, lean: -2, shrug: 0.022, nod: 4, look: -12}]], 0.6), feels(t, [[0, ['calm', {gaze: [0, 0.1], browIn: 0.3}]], [gulp - 0.5, ['unsure', {gaze: [0, -0.4]}]], [gulp + 0.5, 'nervous']], 1), MEDIUM);
       return {eye: {at: [glide(t, d, 3.9, 3.5), 0.16, glide(t, d, 1.0, 0.8)], to: [0.1, glide(t, d, 1.2, 1.2), 0], fov: 45, focus: 3.3, aperture: 12, lift: -0.1}, light: s.light, finish: {...s.finish, top: 0.3}};
     },
   };
 };
 
 /** Her own bike, with last month's fairy lights still on it */
-const bikeInTheGarage: Make = ({seconds: d, beats: [shrug = 1]}) => {
+const bikeInTheGarage: Make = ({seconds: d, beats: [shrug = 1], lively}) => {
   const s = set('garage', 'everyday');
   const bike = makeBike();
   bike.turn(118, 0.4);
@@ -356,24 +499,39 @@ const bikeInTheGarage: Make = ({seconds: d, beats: [shrug = 1]}) => {
   const bulbs = Array.from({length: 22}, (_, i) => { const q = curve.getPointAt((i + 0.5) / 22); return solid(new SphereGeometry(0.0115, 10, 8).translate(q.x, q.y - 0.011, q.z), {color: [color.coralLight, '#F6D58C', '#8CCFCB'][i % 3]!, glow: 0.85}); });
   s.scene.add(bike.group, string, ...bulbs);
   const at: Plan = {...STANCE.stand, hips: [-0.43, 0.93, 0.02], nod: 24, lean: 7, look: 6, hands: [{at: [0.4, 0.985, 0.17], pole: [-0.4, -0.5, 0.8], fingers: [0.9, -0.25, 0.1], palm: [0, -1, 0], curl: 0.35}, {at: [0.06, 1.0, 0.2], pole: [-0.35, 0, 1], fingers: [0.8, -0.35, -0.5], palm: [-0.3, 0, -1], curl: 0.45}]};
+  const pat: Hand = {...at.hands[0], at: [0.4, 1.01, 0.17]};
+  const open: Hand = {at: [0.2, 1.06, 0.33], pole: [-0.5, -0.8, 0.3], fingers: [0.5, 0.1, 0.8], palm: [0.1, 1, 0.1], curl: 0.25};
+  const play = perform(s.her, {
+    lively: true, seed: 3, over: 0.42, cell: MEDIUM,
+    // A look over the fairy lights, then an open hand: it is what she has
+    body: [[0, {...at, hands: [pat, at.hands[1]]}], [shrug - 0.1, {...at, lean: 1, nod: 2, look: -19, cock: 9, shrug: 0.04, hands: [at.hands[0], open]}]],
+    face: [[0, ['puzzled', {gaze: [0.1, -0.4]}]], [shrug - 0.1, ['wry', {open: 0.16, smile: 0.6, browIn: 0.6, browOut: 0.35}]]],
+  });
   return {
     scene: s.scene,
     at: (t) => {
-      s.her.pose(acts(t, [[0, at], [shrug, {...at, lean: 2, nod: 3, look: -14, cock: 7, shrug: 0.03}]], 0.5), feels(t, [[0, 'puzzled'], [shrug, ['content', {skew: 0.8, browIn: 0.55, browOut: 0.35, smile: 0.5}]]], 3), MEDIUM);
+      if (lively) play(t);
+      else s.her.pose(acts(t, [[0, at], [shrug, {...at, lean: 2, nod: 3, look: -14, cock: 7, shrug: 0.03}]], 0.5), feels(t, [[0, 'puzzled'], [shrug, ['content', {skew: 0.8, browIn: 0.55, browOut: 0.35, smile: 0.5}]]], 3), MEDIUM);
       return {eye: {at: [glide(t, d, 3.3, 3.1), 1.18, glide(t, d, 0.95, 0.7)], to: [-0.1, 1.2, -0.06], fov: 42, focus: 3.3, aperture: 12}, light: {...s.light, shadow: {at: [0, 0.9, 0], size: 2.7}}, finish: {...s.finish, top: 0.3}};
     },
   };
 };
 
 /** A stand-off with a new pair of shoes */
-const shoesByTheDoor: Make = ({seconds: d}) => {
+const shoesByTheDoor: Make = ({seconds: d, lively}) => {
   const s = set('hallway', 'everyday');
   s.scene.add(place(makeShoe(1), [1.28, 0, 0.16], 158), place(makeShoe(-1), [1.3, 0, -0.01], 192));
   const look: Plan = {...STANCE.stand, hips: [0.36, 0.93, 0.02], nod: 33, lean: 5, hands: STANCE.ready.hands};
+  const play = perform(s.her, {
+    lively: true, seed: 2, over: 0.42, cell: MEDIUM,
+    body: [[0, look], [0.42, {...look, cock: 15, tip: 5, lean: 9, look: 7, shrug: 0.018}]],
+    face: [[0, ['unsure', {gaze: [0, -0.4]}]], [0.42, ['puzzled', {gaze: [-0.1, -0.35], bite: 0.5, skew: 0.9}]]],
+  });
   return {
     scene: s.scene,
     at: (t) => {
-      s.her.pose(acts(t, [[0, look], [0.55, {...look, cock: 11, tip: 4}]], 0.6), feels(t, [[0, 'unsure'], [0.5, 'puzzled']], 2), MEDIUM);
+      if (lively) play(t);
+      else s.her.pose(acts(t, [[0, look], [0.55, {...look, cock: 11, tip: 4}]], 0.6), feels(t, [[0, 'unsure'], [0.5, 'puzzled']], 2), MEDIUM);
       return {eye: {at: [glide(t, d, 2.95, 2.85), 0.34, glide(t, d, 0.55, 0.45)], to: [0.4, glide(t, d, 0.84, 0.85), 0], fov: 62, focus: 1.9, aperture: 10, lift: -0.095}, light: s.light, finish: {...s.finish, top: 0.45}};
     },
   };
@@ -422,7 +580,7 @@ const easyLength: Make = ({seconds: d}) => {
 };
 
 /** A quiet road on the bike she already had */
-const easyRide: Make = ({seconds: d}) => {
+const easyRide: Make = ({seconds: d, lively}) => {
   const s = set('countryRoad', 'ride');
   const bike = makeBike();
   s.scene.add(bike.group);
@@ -433,21 +591,21 @@ const easyRide: Make = ({seconds: d}) => {
       const crank = 60 + t * 390;
       bike.turn(crank, x / 0.338);
       bike.group.position.x = x;
-      s.her.pose(moved(MOVING.ride(crank), [x, 0, 0]), feels(t, [[0, 'happy']], 4), 0.0105, [-0.03, 0.006 * Math.sin(t * 9), 0]);
+      s.her.pose(moved(MOVING.ride(crank), [x, 0, 0]), lively ? livelyFeels(t, [[0, ['content', {gaze: [0.2, 0.1]}]], [0.35, ['beaming', {open: 0.42, gaze: [-0.35, 0.05]}]]], 4, 0.5) : feels(t, [[0, 'happy']], 4), 0.0105, [-0.03, 0.006 * Math.sin(t * 9), 0]);
       return {eye: {at: [x + glide(t, d, 3.1, 2.5), glide(t, d, 0.9, 1.05), glide(t, d, 3.3, 3.5)], to: [x + 0.05, 1.28, 0], fov: 45, focus: 4.1, aperture: 24}, light: {...s.light, shadow: {at: [x, 0.8, 0], size: 4}}, finish: {...s.finish, top: 0.3}};
     },
   };
 };
 
 /** An easy run, slow enough to talk */
-const easyRun: Make = ({seconds: d}) => {
+const easyRun: Make = ({seconds: d, lively}) => {
   const s = set('parkPath', 'run');
   return {
     scene: s.scene,
     at: (t) => {
       const x = gaitSpeed(GAITS.easyJog) * t;
       const phase = 0.2 + (t * GAITS.easyJog.cadence) / 120;
-      s.her.pose(moved(MOVING.jog(phase), [x, 0, 0]), feels(t, [[0, ['happy', {open: 0.3}]]], 2), MEDIUM, bounce(phase));
+      s.her.pose(moved(MOVING.jog(phase), [x, 0, 0]), lively ? livelyFeels(t, [[0, ['puffed', {smile: 0.45, browOut: 0.15}]], [0.4, ['happy', {open: 0.55, smile: 0.95}]]], 2, 0.5) : feels(t, [[0, ['happy', {open: 0.3}]]], 2), MEDIUM, bounce(phase));
       return {eye: {at: [x + glide(t, d, 2.7, 2.5), 1.15, glide(t, d, 2.5, 2.3)], to: [x + 0.02, 1.33, 0], fov: 42, focus: 3.5, aperture: 20}, light: {...s.light, shadow: {at: [x, 0.8, 0], size: 3.4}}, finish: {...s.finish, top: 0.35}};
     },
   };
@@ -505,7 +663,7 @@ const outOfTheDoor: Make = ({seconds: d}) => {
 };
 
 /** On the front step, sun on her face, ready to find out */
-const morningLight: Make = ({seconds: d, beats: [smile = 0.8]}) => {
+const morningLight: Make = ({seconds: d, beats: [smile = 0.8], lively}) => {
   const s = set('frontDoor', 'run');
   const stop = 0.75;
   return {
@@ -517,7 +675,14 @@ const morningLight: Make = ({seconds: d, beats: [smile = 0.8]}) => {
       const on = 1 - ease(t, stop * 0.45, stop + 0.25);
       const w = walking(0.55 + gone * 1.1, on);
       const look = ease(t, smile - 0.5, smile + 0.5);
-      s.her.pose(plan({...STANCE.stand, hips: [-0.5 + gone, 0.93 - w.drop, 0], lean: 2 + 0.4 * Math.sin(t * 1.5), twist: w.twist, nod: lerp(5, -7, look), look: lerp(4, 12, look), facing: -10, cock: lerp(0, 4, look), shrug: 0.006 * Math.sin(t * 1.5), hands: w.hands, feet: w.feet}), feels(t, [[0, 'calm'], [smile - 0.3, 'confident'], [smile + 0.5, 'happy']], 2), 0.0095, bounce(0.55 + gone, on * 0.6));
+      if (lively) {
+        // She stops, closes her eyes, breathes the morning in, and smiles
+        const sip = ease(t, 0.35, 0.95) * (1 - ease(t, smile, smile + 0.7));
+        const play = (u: number) => plan({...STANCE.stand, hips: [-0.5 + gone, 0.93 - w.drop, 0], lean: 2 - 3 * sip, twist: w.twist, nod: lerp(5, -9, ease(u, smile - 0.75, smile + 0.1)) + 0.8 * Math.sin(u * 2.1), look: lerp(6, -7, ease(u, smile - 0.15, smile + 0.5)), facing: -10, cock: lerp(0, 6, ease(u, smile - 0.1, smile + 0.5)), shrug: 0.024 * sip, hands: w.hands, feet: w.feet});
+        const before = play(t - 0.13);
+        const now = play(t);
+        s.her.pose(now, livelyFeels(t, [[0, 'calm'], [0.35, ['exhale', {lids: 0.05, open: 0.05, smile: 0.35}]], [smile, ['happy', {open: 0.3, lids: 0.92}]]], 2, 0.45), 0.0095, add(bounce(0.55 + gone, on * 0.6), trailing(now, before)));
+      } else s.her.pose(plan({...STANCE.stand, hips: [-0.5 + gone, 0.93 - w.drop, 0], lean: 2 + 0.4 * Math.sin(t * 1.5), twist: w.twist, nod: lerp(5, -7, look), look: lerp(4, 12, look), facing: -10, cock: lerp(0, 4, look), shrug: 0.006 * Math.sin(t * 1.5), hands: w.hands, feet: w.feet}), feels(t, [[0, 'calm'], [smile - 0.3, 'confident'], [smile + 0.5, 'happy']], 2), 0.0095, bounce(0.55 + gone, on * 0.6));
       return {eye: {at: [glide(t, d, 2.3, 1.75), glide(t, d, 1.42, 1.5), glide(t, d, 0.95, 0.72)], to: [-0.08, glide(t, d, 1.45, 1.5), 0], fov: 39, focus: glide(t, d, 2.6, 1.95), aperture: 20, lift: -0.07}, light: {...s.light, sun: [0.22, 0.4, 0.88], sunPower: 0.84, sky: '#7F8F9A'}, finish: {...s.finish, top: 0.4}};
     },
   };
@@ -543,6 +708,7 @@ const offSheGoes: Make = ({seconds: d}) => {
 
 /** Every shot by name. An episode's content file picks from these. */
 export const SHOTS = {
+  signedUp, hello, itClicks, closeOnLaptop,
   atTheTable, entryOnScreen, firstNerves, searching, tooMuch, onHerLaptop, atEase, inHerHand,
   poolEdge, bikeInTheGarage, shoesByTheDoor,
   gogglesDown, easyLength, easyRide, easyRun, todaysSession,

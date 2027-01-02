@@ -1,0 +1,339 @@
+{
+  "title": "Meet Jessica. She has no idea where to start.",
+  "reveal": "That's why",
+  "fictional": "Jessica is a fictional beginner triathlete",
+  "lively": true,
+  "tail": 2.3,
+  "audio": true,
+  "shots": [
+    {
+      "shot": "signedUp",
+      "from": "She's just signed",
+      "beats": [
+        "for her first"
+      ]
+    },
+    {
+      "shot": "hello",
+      "from": "Meet Jessica",
+      "beats": [
+        "Jessica"
+      ]
+    },
+    {
+      "shot": "poolEdge",
+      "from": "she's never",
+      "beats": [
+        "few lengths"
+      ]
+    },
+    {
+      "shot": "bikeInTheGarage",
+      "from": "doesn't own",
+      "beats": [
+        "fancy bike"
+      ]
+    },
+    {
+      "shot": "shoesByTheDoor",
+      "from": "and has no"
+    },
+    {
+      "shot": "tooMuch",
+      "from": "how to put",
+      "beats": [
+        "to put",
+        "training plan",
+        "familiar"
+      ],
+      "words": [
+        "Week 1 to 26",
+        "Swim faster!",
+        "More|miles",
+        "Fewer|miles",
+        "FTP?",
+        "Brick?"
+      ]
+    },
+    {
+      "shot": "closeOnLaptop",
+      "from": "That's why",
+      "late": -0.35,
+      "screens": [
+        {
+          "on": "That's why",
+          "picture": "home-laptop",
+          "top": 645,
+          "width": 1.0,
+          "edge": 690,
+          "turn": 0,
+          "zoom": 1.75,
+          "x": 0.3
+        }
+      ]
+    },
+    {
+      "shot": "itClicks",
+      "from": "Try",
+      "beats": [
+        "Try"
+      ],
+      "late": -0.2
+    },
+    {
+      "shot": "inHerHand",
+      "from": "Choose your",
+      "late": -0.1,
+      "screens": [
+        {
+          "on": "Choose your",
+          "picture": "plans-phone",
+          "top": 215,
+          "to": 300,
+          "wait": 0.3,
+          "over": 1.5,
+          "tap": [
+            0.175,
+            0.412,
+            0.85
+          ],
+          "width": 0.94,
+          "edge": 650,
+          "turn": 4
+        },
+        {
+          "on": "set your race",
+          "late": -0.1,
+          "picture": "how-phone",
+          "top": 1000,
+          "to": 1060,
+          "wait": 0.1,
+          "over": 1.4,
+          "tap": [
+            0.79,
+            0.279,
+            0.95
+          ],
+          "width": 1.0,
+          "edge": 650,
+          "turn": 0
+        },
+        {
+          "on": "and know",
+          "late": -0.1,
+          "picture": "how-phone",
+          "top": 2680,
+          "to": 3900,
+          "wait": 0.55,
+          "over": 1.5,
+          "width": 1.02,
+          "edge": 650,
+          "turn": 3
+        }
+      ]
+    },
+    {
+      "shot": "closeOnLaptop",
+      "from": "No monthly",
+      "late": -0.95,
+      "screens": [
+        {
+          "on": "No monthly",
+          "picture": "member-calendar",
+          "top": 0,
+          "width": 0.98,
+          "edge": 660,
+          "turn": 0,
+          "zoom": 1.0
+        },
+        {
+          "on": "No monthly",
+          "late": 0.85,
+          "picture": "calendar-laptop",
+          "top": 605,
+          "to": 605,
+          "wait": 0.3,
+          "over": 2.1,
+          "width": 1.35,
+          "edge": 640,
+          "turn": 0,
+          "zoom": 1.95,
+          "x": 0.27,
+          "panX": 0.72
+        }
+      ]
+    },
+    {
+      "shot": "easyLength",
+      "from": "Just structured",
+      "late": 0.05
+    },
+    {
+      "shot": "easyRide",
+      "from": "a clear"
+    },
+    {
+      "shot": "easyRun",
+      "from": "start",
+      "late": 0.05
+    },
+    {
+      "shot": "outOfTheDoor",
+      "from": "Jessica's journey",
+      "late": 0.05
+    },
+    {
+      "shot": "morningLight",
+      "from": "Where will",
+      "beats": [
+        "take you"
+      ]
+    },
+    {
+      "shot": "offSheGoes",
+      "from": "Everyday Try",
+      "melt": 0.35,
+      "late": -0.1
+    }
+  ],
+  "titles": [
+    {
+      "on": [
+        "She's just",
+        "She's just",
+        "for her",
+        "for her"
+      ],
+      "lines": [
+        "She’s signed up",
+        "for a triathlon.",
+        "She has no idea",
+        "*where to start."
+      ],
+      "size": 98
+    },
+    {
+      "on": "Meet Jessica",
+      "lines": [
+        "Meet",
+        "*Jessica."
+      ],
+      "size": 168
+    },
+    {
+      "on": "she's never",
+      "late": 0.2,
+      "lines": [
+        "What do",
+        "*I train?"
+      ]
+    },
+    {
+      "on": "doesn't own",
+      "late": 0.05,
+      "lines": [
+        "How *often?"
+      ]
+    },
+    {
+      "on": "and has no",
+      "late": 0.05,
+      "lines": [
+        "Where do",
+        "*I start?"
+      ]
+    },
+    {
+      "on": "Sound familiar",
+      "late": 0.05,
+      "until": "That's why",
+      "lines": [
+        "Sound",
+        "*familiar?"
+      ]
+    },
+    {
+      "on": "That's why",
+      "late": -0.1,
+      "lines": [
+        "There’s a",
+        "*simpler way."
+      ]
+    },
+    {
+      "on": "Choose your",
+      "label": "Step 1",
+      "lines": [
+        "Choose your",
+        "*training plan."
+      ]
+    },
+    {
+      "on": "set your race",
+      "label": "Step 2",
+      "lines": [
+        "Set your",
+        "*race date."
+      ]
+    },
+    {
+      "on": "and know",
+      "label": "Step 3",
+      "lines": [
+        "Follow your",
+        "*training calendar."
+      ]
+    },
+    {
+      "on": "No monthly",
+      "late": -0.85,
+      "lines": [
+        "One-off purchase.",
+        "*No subscription."
+      ]
+    },
+    {
+      "on": "No TrainingPeaks",
+      "lines": [
+        "No TrainingPeaks",
+        "*required."
+      ]
+    },
+    {
+      "on": [
+        "Just structured",
+        "clear place"
+      ],
+      "lines": [
+        "Less guesswork.",
+        "*More confidence."
+      ]
+    },
+    {
+      "on": "Jessica's journey",
+      "late": 0.1,
+      "lines": [
+        "Jessica’s journey",
+        "*starts here."
+      ]
+    },
+    {
+      "on": "Where will",
+      "lines": [
+        "Where will",
+        "*yours take you?"
+      ]
+    }
+  ],
+  "end": {
+    "from": "Everyday Try",
+    "line": "Built for",
+    "lines": [
+      "Built for beginners.",
+      "Made for real life."
+    ],
+    "action": "Find your training plan.",
+    "url": "everydaytri.com",
+    "note": ""
+  }
+}

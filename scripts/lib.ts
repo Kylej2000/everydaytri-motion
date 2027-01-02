@@ -21,8 +21,8 @@ export const flag = (name: string): string | undefined => {
 };
 
 /** Videos that contain Three.js. Cloud machines have no graphics card, and drawing 3D in software makes every frame about 4x slower, so only these pay for it. */
-export const USES_3D = ['Course3D', 'LabEpisode01', 'LabEpisode01Sheet', 'WhatIfYouDid', 'WhatIfYouDidSheet', 'StoryViews', 'StoryGear', 'ShotTest', 'JessicaFace', 'JessicaPlaces', 'JessicaRooms', 'JessicaOutside', 'JessicaCharacter', 'JessicaTurns', 'JessicaFaces', 'JessicaClothes', 'JessicaDoing', 'PromoFigures', 'PromoDesk', 'PromoAthletes', 'SignedUpNowWhat', 'SignedUpNowWhatSheet', 'MeetJessica', 'MeetJessicaSheet'];
+export const USES_3D = ['Course3D', 'LabEpisode01', 'LabEpisode01Sheet', 'WhatIfYouDid', 'WhatIfYouDidSheet', 'StoryViews', 'StoryGear', 'ShotTest', 'JessicaFace', 'JessicaPlaces', 'JessicaRooms', 'JessicaOutside', 'JessicaCharacter', 'JessicaTurns', 'JessicaFaces', 'JessicaClothes', 'JessicaDoing', 'PromoFigures', 'PromoDesk', 'PromoAthletes', 'SignedUpNowWhat', 'SignedUpNowWhatSheet', 'MeetJessica', 'MeetJessicaSheet', 'MeetJessicaV2', 'MeetJessicaV2Sheet'];
 export const chromiumOptionsFor = (id: string) => ({gl: USES_3D.includes(id) ? ('swangle' as const) : null});
 
 /** Videos that are 3D in every frame. One browser draws 3D on a single core, so these are rendered in parts, each in its own browser, and joined. */
-export const IN_PARTS = ['WhatIfYouDid', 'SignedUpNowWhat', 'MeetJessica'];
+export const IN_PARTS = ['WhatIfYouDid', 'SignedUpNowWhat', 'MeetJessica', 'MeetJessicaV2'];

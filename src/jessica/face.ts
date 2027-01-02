@@ -52,6 +52,14 @@ export const FEELING = {
   confident: face({smile: 0.55, skew: 0.3, squint: 0.25, browOut: 0.12, browIn: -0.05, blush: 0.6}),
   tired: face({smile: -0.12, lids: 0.66, browIn: 0.35, browOut: -0.3, blush: 0.3}),
   puffed: face({smile: 0.12, open: 0.34, wide: -0.2, browIn: 0.3, lids: 0.85, blush: 1}),
+  /** A grin she cannot hold back */
+  beaming: face({smile: 1, open: 0.72, squint: 0.6, lids: 1.08, browIn: 0.45, browOut: 0.45, blush: 0.85, wide: 1}),
+  /** "What have I done?" Teeth, wide eyes, brows up in the middle */
+  eek: face({smile: 0.06, open: 0.42, wide: 1, lids: 1.28, browIn: 1, browOut: -0.15, blush: 0.75}),
+  /** One brow, half a smile: she sees the funny side */
+  wry: face({smile: 0.42, skew: 0.95, squint: 0.2, browIn: 0.25, browOut: 0.05, browLeft: 0.8, wide: 0.1, blush: 0.6}),
+  /** The long breath out when something turns out to be easy */
+  exhale: face({smile: 0.22, open: 0.26, wide: -0.55, lids: 0.34, browIn: 0.55, browOut: 0.1, blush: 0.55}),
 } as const satisfies Record<string, Expression>;
 export type Feeling = keyof typeof FEELING;
 

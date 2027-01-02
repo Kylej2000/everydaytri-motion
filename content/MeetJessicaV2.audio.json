@@ -1,0 +1,105 @@
+{
+  "voice": {
+    "voiceId": "EvfUC5EzfWjmoPWebkXG",
+    "modelId": "eleven_v4",
+    "stability": 0.35,
+    "similarityBoost": 0.75,
+    "speed": 1
+  },
+  "narration": [
+    {
+      "id": "narration",
+      "startSeconds": 0,
+      "text": "[warmly] [storytelling] Meet Jessica.\n\n[smiling] She's just signed up for her first triathlon.\n\n[playfully] Exciting, right?\n\n[lightly amused] Except she's never swum more than a few lengths, doesn't own a fancy bike and has absolutely no idea how to put a training plan together.\n\n[knowingly] Sound familiar?\n\n[warmly] That's why we built Everyday Try.\n\n[reassuring] Choose your training plan, set your race date and know what to train, week by week.\n\n[matter-of-fact] No monthly subscription. No TrainingPeaks required.\n\n[reassuring] Just structured training and a clear place to start.\n\n[warmly] Jessica's journey starts here.\n\n[gently curious] Where will yours take you?\n\n[warmly] Everyday Try. Built for beginners. Made for real life.",
+      "pauses": [
+        {
+          "after": "triathlon.",
+          "seconds": 0.2
+        },
+        {
+          "after": "Jessica.",
+          "seconds": 0.1
+        },
+        {
+          "after": "bike",
+          "seconds": 0.08
+        },
+        {
+          "after": "familiar?",
+          "seconds": 0.3
+        },
+        {
+          "after": "Try.",
+          "seconds": 0.35
+        },
+        {
+          "after": "plan,",
+          "seconds": 0.75
+        },
+        {
+          "after": "date",
+          "seconds": 0.85
+        },
+        {
+          "after": "week.",
+          "seconds": 1.0
+        },
+        {
+          "after": "subscription.",
+          "seconds": 0.1
+        },
+        {
+          "after": "required.",
+          "seconds": 0.25
+        },
+        {
+          "after": "start.",
+          "seconds": 0.7
+        },
+        {
+          "after": "here.",
+          "seconds": 0.3
+        },
+        {
+          "after": "you?",
+          "seconds": 0.3
+        },
+        {
+          "after": "Try.",
+          "seconds": 0.15
+        }
+      ],
+      "parts": [
+        {
+          "say": "She's just signed up for her first triathlon."
+        },
+        {
+          "say": "Meet Jessica."
+        },
+        {
+          "say": "she's never swum more than a few lengths, doesn't own a fancy bike and has"
+        },
+        {
+          "say": "no idea how to put a training plan together. Sound familiar? That's why we built Everyday Try. Choose your training plan, set your race date and know what to train, week by week. No monthly subscription. No TrainingPeaks required. Just structured training and a clear place to start. Jessica's journey starts here. Where will yours take you? Everyday Try. Built for beginners. Made for real life.",
+          "from": 10.305
+        }
+      ]
+    }
+  ],
+  "music": {
+    "prompt": "Create a warm, contemporary instrumental soundtrack for a premium short-form animated story about an ordinary person beginning an exciting new challenge.\n\nBegin with gentle, curious melodic elements, soft piano or warm acoustic textures and understated rhythmic movement.\n\nIntroduce subtle playful elements that reflect everyday uncertainty and relatable humour.\n\nGradually develop into an optimistic, uplifting rhythm as the character gains clarity and confidence.\n\nUse tasteful organic percussion, warm bass and subtle modern electronic textures.\n\nThe soundtrack should feel human, friendly, sophisticated and hopeful.\n\nNo vocals, no lyrics, no aggressive EDM, no epic orchestral trailer music, no childish cartoon music and no generic corporate advertising sound.\n\nMaintain enough space for conversational narration while gently supporting the emotional progression of the story.\n\nTiming, steady 100 BPM throughout: 0:00 to 0:07 soft felt piano and warm acoustic guitar, curious and friendly, light movement from the first beat. 0:07 to 0:17 subtly playful: plucked strings and soft finger snaps, a little hesitant, unresolved. 0:17 the harmony resolves and warm bass arrives with gentle organic percussion. 0:17 to 0:31 optimistic, easy momentum, adding one light layer every four bars. 0:31 to 0:43 the fullest and warmest part, hopeful melody on guitar and piano together. 0:43 to 0:50 settles to piano and guitar and one warm final chord that rings out to silence.",
+    "durationSeconds": 50,
+    "volume": 0.5,
+    "arrange": [
+      [
+        7.24,
+        26.39
+      ],
+      [
+        31.19,
+        50
+      ]
+    ]
+  },
+  "effects": []
+}
