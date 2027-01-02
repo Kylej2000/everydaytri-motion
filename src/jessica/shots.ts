@@ -448,8 +448,8 @@ const handset = (screens: readonly Screen[], wears: Outfit, seated: boolean, liv
       const tap = now.tap ? ([now.tap[0], now.tap[1], (local - now.tap[2]) / 0.5] as const) : undefined;
       phone.show(pictures[swap < 1 ? j : i]!, {top: swap < 1 ? scroll(j, now.at - before.at) : scroll(i, local), next: swap, nextTop: scroll(i, local), glare: 0.6, ...(tap ? {tap} : {})}, swap < 1 ? pictures[i]! : null);
       const arrive = settle(Math.min(1, t / 1.1));
-      const turn = (lerp(lerp(before.turn, now.turn, k) + 26, lerp(before.turn, now.turn, k), arrive) + 1.6 * Math.sin(t * 0.9)) * DEG;
-      const width = lerp(before.width, now.width, k) * (1 + 0.012 * Math.min(local, 4)) * lerp(0.8, 1, arrive);
+      const turn = (lerp(lerp(before.turn, now.turn, k) + (lively ? 11 : 26), lerp(before.turn, now.turn, k), arrive) + 1.6 * Math.sin(t * 0.9)) * DEG;
+      const width = lerp(before.width, now.width, k) * (1 + 0.012 * Math.min(local, 4)) * lerp(lively ? 1.07 : 0.8, 1, arrive);
       const edge = lerp(before.edge, now.edge, k);
       const far = PHONE.w / (width * across);
       const from = along(middle, [front, far * Math.cos(turn)], [side, far * Math.sin(turn)], [upright, 0.004 * Math.sin(t * 1.3)]);

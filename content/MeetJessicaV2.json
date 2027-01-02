@@ -89,12 +89,12 @@
           "on": "Choose your",
           "picture": "plans-phone",
           "top": 215,
-          "to": 300,
+          "to": 280,
           "wait": 0.3,
           "over": 1.5,
           "tap": [
             0.175,
-            0.412,
+            0.418,
             0.85
           ],
           "width": 0.94,
