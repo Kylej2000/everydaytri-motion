@@ -1,0 +1,84 @@
+name: Make carousel
+
+on:
+  workflow_dispatch:
+    inputs:
+      carousel:
+        description: Which carousel
+        type: choice
+        default: PlansLaunch
+        options:
+          - PlansLaunch
+  # Every change to a carousel makes the newest one again. Videos are left alone.
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'carousels/**'
+      - 'src/carousel/**'
+      - 'scripts/carousel.ts'
+      - '.github/workflows/carousel.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: carousel-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The carousel made automatically after a push
+  CAROUSEL: ${{ inputs.carousel || 'PlansLaunch' }}
+
+jobs:
+  make:
+    name: Make the images
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      images: ${{ steps.list.outputs.images }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Reuse the render browser
+        uses: actions/cache@v6
+        with:
+          path: node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: remotion-browser-${{ runner.os }}-
+      - run: npx remotion browser ensure
+      - name: Make
+        run: npm run carousel -- "$CAROUSEL" --out out/images
+      - name: List
+        id: list
+        run: echo "images=$(ls out/images | jq -Rsc 'split("\n") | map(select(. != ""))')" >> "$GITHUB_OUTPUT"
+      - name: All of them in one zip
+        uses: actions/upload-artifact@v7
+        with:
+          name: All-images-zip
+          path: out/images
+          if-no-files-found: error
+          retention-days: 14
+
+  # One plain .png for each slide, so iPhone needs no unzip step
+  image:
+    name: Image
+    needs: make
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        image: ${{ fromJSON(needs.make.outputs.images) }}
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: All-images-zip
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ matrix.image }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 14

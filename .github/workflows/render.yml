@@ -30,9 +30,11 @@ on:
     branches: ['claude/**']
     paths:
       - 'src/**'
+      - '!src/carousel/**'
       - 'content/**'
       - 'public/**'
       - 'scripts/*.ts'
+      - '!scripts/carousel.ts'
       - 'package-lock.json'
       - '.github/workflows/render.yml'
 

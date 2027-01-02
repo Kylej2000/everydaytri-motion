@@ -1,0 +1,38 @@
+{
+  "slides": [
+    {
+      "layout": "athletes",
+      "lines": ["Thinking about", "your first", "*triathlon?"],
+      "lead": "We’ve built something for you."
+    },
+    {
+      "layout": "questions",
+      "lines": ["Knowing where", "to start", "shouldn’t be the", "*hardest part."],
+      "items": [
+        {"art": "signpost", "text": "What to train."},
+        {"art": "week", "text": "When to train."},
+        {"art": "bars", "text": "How much to train."}
+      ]
+    },
+    {
+      "layout": "product",
+      "lines": ["Triathlon training.", "*Made simpler."],
+      "points": ["Structured training plans.", "Your own training dashboard.", "Training aligned to your race date."],
+      "laptop": {"picture": "member-calendar"},
+      "phone": {"picture": "how-phone", "top": 2668}
+    },
+    {
+      "layout": "claims",
+      "claims": [["*No monthly", "subscription."], ["*No TrainingPeaks", "required."], ["One-off", "plan purchase."]],
+      "lead": "Just structured training and a clear place to start."
+    },
+    {
+      "layout": "announce",
+      "lines": ["The wait is", "almost over."],
+      "news": ["Training plans", "launch *tomorrow."],
+      "date": "04.01.2027",
+      "lead": ["Built for beginners.", "Made for real life."],
+      "url": "everydaytri.com"
+    }
+  ]
+}

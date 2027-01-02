@@ -55,6 +55,10 @@ Leave the `cues` part alone. It tells the video which spoken words start each sc
 
 To make another bike, swim or run episode, describe the session to Claude: each series has its own template.
 
+## Carousels
+
+Tap **Make carousel** instead of **Render video**. Each slide is a separate PNG under **Artifacts**. See [CAROUSEL.md](CAROUSEL.md).
+
 ## Ask Claude for something new
 
 Open this repository in Claude on your phone and describe the video. Each time Claude pushes a change to its branch, the newest video renders by itself at full size and appears under **Actions**.

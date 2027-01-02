@@ -7,6 +7,7 @@ A video studio for EverydayTri that runs entirely in the cloud. Videos are writt
 - **Make the next swim or run episode:** [docs/SWIM.md](docs/SWIM.md), [docs/RUN.md](docs/RUN.md)
 - **Make the next Lab film:** [docs/LAB.md](docs/LAB.md)
 - **Make the next film:** [docs/STORY.md](docs/STORY.md)
+- **Make an Instagram and TikTok carousel:** [docs/CAROUSEL.md](docs/CAROUSEL.md)
 - **Brand rules:** [docs/BRAND.md](docs/BRAND.md)
 - **Narration and music:** [docs/AUDIO.md](docs/AUDIO.md)
 - **Notes for Claude when making a new video:** [CLAUDE.md](CLAUDE.md)
