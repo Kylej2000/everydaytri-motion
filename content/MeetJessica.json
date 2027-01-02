@@ -1,0 +1,59 @@
+{
+  "title": "Meet Jessica. Her first triathlon starts here.",
+  "reveal": "That's why",
+  "fictional": "Jessica is a fictional beginner triathlete",
+  "tail": 2,
+  "audio": true,
+  "shots": [
+    {"shot": "atTheTable", "from": "Meet Jessica", "beats": ["Jessica"]},
+    {"shot": "entryOnScreen", "from": "She's just signed", "words": ["You’re in!", "Your first sprint triathlon", "Swim|750 m", "Bike|20 km", "Run|5 km"]},
+    {"shot": "firstNerves", "from": "Exciting", "late": -0.25, "beats": ["right"]},
+    {"shot": "poolEdge", "from": "Except she's", "beats": ["few lengths"]},
+    {"shot": "bikeInTheGarage", "from": "doesn't own", "beats": ["fancy bike"]},
+    {"shot": "shoesByTheDoor", "from": "and has absolutely"},
+    {"shot": "searching", "from": "no idea", "words": ["how do I train for a triathlon", "…with a full-time job", "…if I can barely swim", "…on an ordinary bike", "…and where do I start"]},
+    {"shot": "tooMuch", "from": "training plan together", "beats": ["training plan", "plan together", "Sound familiar", "That's why"], "words": ["Week 1 to 26", "Swim faster!", "More|miles", "Fewer|miles", "FTP?", "Brick?"]},
+    {"shot": "onHerLaptop", "from": "built Everyday", "picture": "home-laptop"},
+    {"shot": "inHerHand", "from": "Choose your", "late": -0.15, "screens": [
+      {"on": "Choose your", "picture": "plans-phone", "top": 0, "to": 2560, "wait": 0.95, "over": 0.9, "tap": [0.165, 0.513, 0.42], "width": 0.74, "edge": 660, "turn": 7},
+      {"on": "set your race", "late": -0.1, "picture": "how-phone", "top": 760, "to": 1020, "wait": 0.1, "over": 0.9, "tap": [0.79, 0.29, 1.05], "width": 0.84, "edge": 660, "turn": 2},
+      {"on": "and know", "late": -0.1, "picture": "how-phone", "top": 1020, "to": 4060, "wait": 0, "over": 1.05, "tap": [0.5, 0.265, 1.15], "width": 0.78, "edge": 660, "turn": 6},
+      {"on": "and know", "late": 1.35, "picture": "workout-phone", "top": 0, "width": 0.84, "edge": 660, "turn": 1}
+    ]},
+    {"shot": "onHerLaptop", "from": "No monthly", "late": -0.95, "picture": "member-calendar"},
+    {"shot": "atEase", "from": "No TrainingPeaks"},
+    {"shot": "gogglesDown", "from": "Just structured"},
+    {"shot": "easyLength", "from": "and a clear"},
+    {"shot": "easyRide", "from": "place to start"},
+    {"shot": "easyRun", "from": "start", "late": 0.6},
+    {"shot": "todaysSession", "from": "start", "late": 1.5, "picture": "workout-phone"},
+    {"shot": "outOfTheDoor", "from": "Jessica's journey", "late": 0.1},
+    {"shot": "morningLight", "from": "Where will", "beats": ["take you"]},
+    {"shot": "offSheGoes", "from": "Everyday Try", "melt": 0.35, "late": -0.1}
+  ],
+  "titles": [
+    {"on": "Meet Jessica", "lines": ["Meet", "*Jessica."], "size": 168},
+    {"on": "She's just signed", "lines": ["She’s just signed up", "for her first", "*triathlon."]},
+    {"on": "Except she's", "late": 0.35, "lines": ["What do", "*I train?"]},
+    {"on": "doesn't own", "late": 0.15, "lines": ["*How often?"]},
+    {"on": "and has absolutely", "late": 0.1, "lines": ["Where do", "*I start?"]},
+    {"on": "training plan together", "late": 0.1, "lines": ["Excited.", "But not quite sure", "*where to start."]},
+    {"on": "That's why", "late": 0.15, "lines": ["There’s a", "*simpler way."]},
+    {"on": "Choose your", "label": "Step 1", "lines": ["Choose your", "*training plan."]},
+    {"on": "set your race", "label": "Step 2", "lines": ["Set your", "*race date."]},
+    {"on": "and know", "label": "Step 3", "lines": ["Follow your", "*training calendar."]},
+    {"on": "No monthly", "late": -0.85, "lines": ["One-off purchase.", "*No subscription."]},
+    {"on": "No TrainingPeaks", "lines": ["No TrainingPeaks", "*required."]},
+    {"on": ["Just structured", "clear place"], "lines": ["Less guesswork.", "*More confidence."]},
+    {"on": "Jessica's journey", "late": 0.1, "lines": ["Jessica’s journey", "*starts here."]},
+    {"on": "Where will", "lines": ["Where will", "*yours take you?"]}
+  ],
+  "end": {
+    "from": "Everyday Try",
+    "line": "Built for",
+    "lines": ["Built for beginners.", "Made for real life."],
+    "action": "Find your training plan.",
+    "url": "everydaytri.com",
+    "note": "Plans launch January 2027"
+  }
+}

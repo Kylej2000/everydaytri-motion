@@ -79,12 +79,22 @@ export type Paint = {
   /** How strongly the edge against the light catches the sun */
   readonly rim?: number;
   readonly fade?: 'none' | 'edges';
+  /** Brush marks belong to the thing itself and travel with it, instead of to the place it stands in */
+  readonly own?: boolean;
+  /** A picture laid on from the front (+x), such as a face: how wide and tall it is in metres, and the [height, side] of its middle */
+  readonly front?: {readonly map: Texture; readonly size: readonly [number, number]; readonly middle: readonly [y: number, z: number]};
 };
 
 const vertex = /* glsl */ `
 varying vec3 vP; varying vec3 vN; varying vec3 vO; varying vec2 vUv2; varying vec3 vTint;
 uniform float uTime; uniform float uSway;
+#ifdef HAS_FRONT
+varying vec3 vNO;
+#endif
 void main(){
+  #ifdef HAS_FRONT
+  vNO = normal;
+  #endif
   vec4 p = vec4(position, 1.); vec3 n = normal;
   vTint = vec3(1.);
   #ifdef USE_INSTANCING
@@ -123,6 +133,9 @@ uniform vec4 uLampAt[2]; uniform vec3 uLampCol[2];
 #ifdef HAS_MAP
 uniform sampler2D uMap;
 #endif
+#ifdef HAS_FRONT
+uniform sampler2D uFront; uniform vec4 uFrontAt; varying vec3 vNO;
+#endif
 ${NOISE}
 ${AIR}
 float shade(vec3 P, vec3 N, float speck){
@@ -142,11 +155,19 @@ void main(){
   if (dot(N, V) < 0.) N = -N;
   #endif
   float speck = hash12(floor(gl_FragCoord.xy / 1.35) + uTick * 17.);
+  #ifdef OWN
+  vec3 q = vO / uPatch;
+  #else
   vec3 q = vP / uPatch;
+  #endif
   float patchy = vnoise(q) * .6 + vnoise(q * 2.7 + 9.) * .4;
   vec3 base = mix(uColor, uWith, smoothstep(.35, .68, patchy + (speck - .5) * .22) * uPatchAmt) * vTint;
   #ifdef HAS_MAP
   vec4 mapped = texture2D(uMap, vUv2); base *= mapped.rgb;
+  #endif
+  #ifdef HAS_FRONT
+  vec2 fuv = vec2(.5 - (vO.z - uFrontAt.w) / uFrontAt.x, .5 + (vO.y - uFrontAt.z) / uFrontAt.y);
+  if (vO.x > .02 && all(greaterThan(fuv, vec2(0.))) && all(lessThan(fuv, vec2(1.)))) { vec4 drawn = texture2D(uFront, fuv); base = mix(base, drawn.rgb / max(drawn.a, .004), drawn.a * smoothstep(-.02, .16, vNO.x)); }
   #endif
   float brush = vnoise(vP * 23.) - .5;
   float nl = dot(N, uKey);
@@ -195,7 +216,7 @@ export const paint = (p: Paint) =>
   new ShaderMaterial({
     vertexShader: vertex,
     fragmentShader: fragment,
-    defines: {...(p.map ? {HAS_MAP: 1} : {}), ...(p.bothSides ? {TWO_SIDES: 1} : {}), ...(p.noAir ? {NO_AIR: 1} : {}), ...(p.fade === 'edges' ? {FADE_EDGES: 1} : {})},
+    defines: {...(p.map ? {HAS_MAP: 1} : {}), ...(p.bothSides ? {TWO_SIDES: 1} : {}), ...(p.noAir ? {NO_AIR: 1} : {}), ...(p.fade === 'edges' ? {FADE_EDGES: 1} : {}), ...(p.own ? {OWN: 1} : {}), ...(p.front ? {HAS_FRONT: 1} : {})},
     side: p.bothSides ? DoubleSide : FrontSide,
     transparent: (p.opacity ?? 1) < 1 || p.fade === 'edges' || !!p.map,
     depthWrite: (p.opacity ?? 1) >= 1 && p.fade !== 'edges',
@@ -213,6 +234,7 @@ export const paint = (p: Paint) =>
       uRimOwn: {value: p.rim ?? 1},
       uSway: {value: p.sway ?? 0},
       uMap: {value: p.map ?? null},
+      ...(p.front ? {uFront: {value: p.front.map}, uFrontAt: {value: new Vector4(...p.front.size, ...p.front.middle)}} : {}),
     },
   });
 

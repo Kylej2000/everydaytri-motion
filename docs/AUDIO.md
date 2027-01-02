@@ -1,6 +1,6 @@
 # Narration, music and sound effects
 
-`FirstBikeWorkoutV2`, `SwimSeries01`, `RunSeries01`, `LabEpisode01`, `WhatIfYouDid` and `SignedUpNowWhat` have their finished ElevenLabs sound. It is saved in this repository, so **rendering it again never costs credits**.
+`FirstBikeWorkoutV2`, `SwimSeries01`, `RunSeries01`, `LabEpisode01`, `WhatIfYouDid`, `SignedUpNowWhat` and `MeetJessica` have their finished ElevenLabs sound. It is saved in this repository, so **rendering it again never costs credits**.
 
 ## What was made
 
@@ -21,6 +21,8 @@ One take of each was made, on 1 January 2027, through the ElevenLabs connector i
 `WhatIfYouDid` has its own narration, score and two effects: 1,496 credits, listed in [STORY.md](STORY.md).
 
 `SignedUpNowWhat` has its own narration and the promotional music: 1,357 credits, listed in [PROMO.md](PROMO.md). Later promotional films reuse the music.
+
+`MeetJessica` has its own narration, the music for all of Jessica's stories and four new small sounds (typing, a mug, a freewheel, a quiet room): 1,582 credits, listed in [JESSICA.md](JESSICA.md). Later episodes reuse everything but the narration.
 
 ## Where things are
 

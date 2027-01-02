@@ -6,8 +6,9 @@ on:
       video:
         description: Which video
         type: choice
-        default: SignedUpNowWhat
+        default: MeetJessica
         options:
+          - MeetJessica
           - SignedUpNowWhat
           - WhatIfYouDid
           - LabEpisode01
@@ -44,7 +45,7 @@ concurrency:
 
 env:
   # The video rendered automatically after a push
-  VIDEO: ${{ inputs.video || 'SignedUpNowWhat' }}
+  VIDEO: ${{ inputs.video || 'MeetJessica' }}
   QUALITY: ${{ inputs.quality || 'final' }}
   # Matches the file names in scripts/render.ts
   SIZE: ${{ inputs.quality == 'draft' && 'PREVIEW-540x960' || 'FINAL-1080x1920' }}
@@ -53,7 +54,7 @@ jobs:
   render:
     name: Render
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

@@ -7,8 +7,9 @@ on:
       video:
         description: Which video
         type: choice
-        default: SignedUpNowWhat
+        default: MeetJessica
         options:
+          - MeetJessica
           - SignedUpNowWhat
           - WhatIfYouDid
           - LabEpisode01

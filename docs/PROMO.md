@@ -1,5 +1,7 @@
 # EverydayTri promotional films
 
+> New promotional films follow Jessica's story instead: see [JESSICA.md](JESSICA.md). This film and its wireframe people are kept as they are. The product pictures and claims below are still the reference for both.
+
 Short films that show what EverydayTri is and how it works. White wireframe people, a real-looking room, road and pool, and the **actual website** on the phone and laptop. `SignedUpNowWhat` is the first: *Signed up for a triathlon. Now what?*
 
 ## What makes it a promotional film

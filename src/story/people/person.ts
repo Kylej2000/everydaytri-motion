@@ -23,6 +23,10 @@ export type Look = {
   readonly socks?: Paint;
   /** Feet are inside something drawn separately */
   readonly noFeet?: boolean;
+  /** The head and hair are drawn separately, for someone with a face */
+  readonly noHead?: boolean;
+  /** Something worn over the top and open down the front, as wide as `open` in metres */
+  readonly over?: {readonly paint: Paint; readonly loose: number; readonly hem: number; readonly open: number};
 };
 
 /** The parts of a look that shape a body, without its clothes */
@@ -150,7 +154,7 @@ export const neckAndHead = (p: Pose, look: Build): Solid[] => {
   ];
 };
 
-const hairSolids = (p: Pose, look: Look): {solids: Solid[]; cuts: {at: V; out: V}[]} => {
+export const hairSolids = (p: Pick<Pose, 'head'>, look: Pick<Look, 'hair'>): {solids: Solid[]; cuts: {at: V; out: V}[]} => {
   const {ear, face, crown, right} = p.head;
   const h = (x: number, y: number, z = 0): V => along(ear, [face, x], [crown, y], [right, z]);
   const way = (x: number, y: number): V => unit(along([0, 0, 0], [face, x], [crown, y]));
@@ -203,6 +207,7 @@ export const makePerson = (look: Look): Person => {
   const upper = add(look.shoes?.upper);
   const sole = add(look.shoes?.sole);
   const socks = add(look.socks);
+  const over = add(look.over?.paint);
   casting(group);
 
   const pose = (given: Pose, cell = 0.014) => {
@@ -215,7 +220,7 @@ export const makePerson = (look: Look): Person => {
     const arms = p.arms.map((a) => arm(a, look, detail));
     const feet = p.legs.map((l) => footSolids(l, look.shoes ? 0.003 : -0.004));
     const bare = look.shoes || look.noFeet ? [] : feet.flatMap((f) => f.upper);
-    skin.form.shape([...body, ...neckAndHead(p, look), ...arms.flat(), ...legs.flat(), ...bare], cell);
+    skin.form.shape([...body, ...(look.noHead ? neckAndHead(p, look).slice(0, 2).map((s, i) => (i ? {...s, ra: s.ra * 0.88, rb: s.rb * 0.8} : s)) : neckAndHead(p, look)), ...arms.flat(), ...legs.flat(), ...bare], cell);
 
     if (top && look.top) {
       const {sleeve, loose = 0.3} = look.top;
@@ -229,13 +234,24 @@ export const makePerson = (look: Look): Person => {
       });
       // Cloth hangs straight from the widest part instead of following the waist
       const drape = limb(along(p.hips, [p.axis, 0.28]), along(p.hips, [p.axis, -0.03], [p.low.belly, 0.004]), 0.1 + 0.05 * look.heft - 0.01 * look.curve, 0.104 + 0.05 * look.heft + loose * 0.012, 0.06, {flat: {dir: unit(mix(p.low.right, p.high.right, 0.5)), by: 1.32}});
-      const neck = limb(along(p.chest, [p.axis, 0.03], [p.high.belly, 0.03]), along(p.chest, [p.axis, 0.13], [p.high.belly, 0.04]), 0.073 + 0.008 * look.heft, 0.095, 0.006, {carve: true});
+      const neck = limb(along(p.chest, [p.axis, 0.03], [p.high.belly, 0.03]), along(p.chest, [p.axis, 0.13], [p.high.belly, 0.04]), (look.noHead ? 0.064 : 0.073) + 0.008 * look.heft, look.noHead ? 0.086 : 0.095, look.noHead ? 0.014 : 0.006, {carve: true});
       // The shirt always falls outside whatever is worn below it, whichever way the legs go
       const under = 0.008 + 0.003 * loose + (look.bottom.loose ?? 0.3) * 0.012;
       const over = look.bottom.leg === 'brief' ? [] : [...body.slice(-4, -2).map((s) => swell(s, under)), ...p.legs.map((l, i) => limb(legs[i]![0]!.a, along(l.hip, [unit(sub(l.knee, l.hip)), 0.13]), legs[i]![0]!.ra + under, legs[i]![0]!.ra + under, 0.05))];
       const trunk = [...body.map((s) => swell(s, ease)), ...over, drape, swell(neckAndHead(p, look)[0]!, 0.006)];
       const hemAt = along(p.hips, [p.axis, -(look.top.hem ?? (sleeve === 'none' ? 0.05 : 0.1))]);
       top.form.shape([...trunk.map((s) => ({...s, cut: {at: hemAt, out: mul(p.axis, -1)}})), ...sleeves, neck], cell);
+    }
+    if (over && look.over) {
+      const {loose, hem, open} = look.over;
+      const ease = 0.013 + loose * 0.01;
+      const front = unit(mix(p.low.belly, p.high.belly, 0.6));
+      const sleeves = arms.flatMap((a, i) => { const fore = unit(sub(p.arms[i]!.wrist, p.arms[i]!.elbow)); return a.slice(0, 4).map((s, j) => (j === 2 ? {...swell(s, ease + 0.002), cut: {at: along(p.arms[i]!.wrist, [fore, -0.018]), out: fore}} : swell(s, ease)))});
+      const drape = limb(along(p.hips, [p.axis, 0.28]), along(p.hips, [p.axis, -0.05], [p.low.belly, 0.004]), 0.108 + 0.05 * look.heft, 0.114 + 0.05 * look.heft + loose * 0.014, 0.06, {flat: {dir: unit(mix(p.low.right, p.high.right, 0.5)), by: 1.34}});
+      const hips = body.slice(-4, -2).map((s) => swell(s, ease + 0.006));
+      const down = (k: number, out: number) => along(mix(p.chest, p.hips, k), [front, out]);
+      const gap = [limb(down(-0.16, 0.06), down(0.3, 0.165), open * 0.7, open * 0.8, 0.006, {carve: true}), limb(down(0.3, 0.165), down(0.75, 0.155), open * 0.8, open, 0.006, {carve: true}), limb(down(0.75, 0.155), down(1.4, 0.15), open, open * 1.4, 0.006, {carve: true}), limb(along(p.chest, [p.axis, 0.02], [front, 0.02]), along(p.chest, [p.axis, 0.14], [front, 0.03]), 0.072, 0.1, 0.01, {carve: true})];
+      over.form.shape([...[...body.map((s) => swell(s, ease)), ...hips, drape, swell(neckAndHead(p, look)[0]!, 0.012)].map((s) => ({...s, cut: {at: along(p.hips, [p.axis, -hem]), out: mul(p.axis, -1)}})), ...sleeves, ...gap], cell);
     }
     if (bottom) {
       const {leg, loose = 0.3} = look.bottom;

@@ -15,6 +15,8 @@ export type Eye = {
   readonly focus?: number;
   readonly aperture?: number;
   readonly roll?: number;
+  /** Moves the picture up by a share of its height without tilting the camera, to make room for words */
+  readonly lift?: number;
 };
 
 /** The finish of the print */
@@ -52,7 +54,8 @@ export const casting = <T extends Object3D>(o: T): T => {
   return o;
 };
 
-let press: ReturnType<typeof build> | null = null;
+/** One printing press for each size of picture on the page */
+const presses = new Map<string, ReturnType<typeof build>>();
 const SHADOW = 2048;
 
 const build = (width: number, height: number) => {
@@ -135,7 +138,9 @@ void main(){
 
 /** Draws one moment of a shot and returns the canvas it is on */
 export const develop = (shot: Shot, seconds: number, width: number, height: number): HTMLCanvasElement => {
-  const p = (press ??= build(width, height));
+  const size = `${width}x${height}`;
+  const p = presses.get(size) ?? build(width, height);
+  presses.set(size, p);
   world.uTick.value = Math.floor(seconds * TICKS + 1e-4) % 997;
   world.uTime.value = seconds;
   const {eye, light, finish = {}} = shot.at(seconds);
@@ -169,6 +174,7 @@ export const develop = (shot: Shot, seconds: number, width: number, height: numb
   c.position.set(...eye.at);
   c.lookAt(...eye.to);
   if (eye.roll) c.rotateZ((eye.roll * Math.PI) / 180);
+  c.setViewOffset(width, height, 0, (eye.lift ?? 0) * height, width, height);
   c.updateProjectionMatrix();
   c.updateMatrixWorld();
   world.uEye.value = new Vector3(...eye.at);

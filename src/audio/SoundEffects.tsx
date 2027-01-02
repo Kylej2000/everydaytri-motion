@@ -4,7 +4,7 @@ import library from '../../public/audio/library/library.json';
 import {gain} from './mix';
 
 /** Sounds from the shared library in public/audio/library. Free to use again in any video. */
-export type SoundId = 'road' | 'drivetrain' | 'chime' | 'chime-2' | 'chime-3' | 'sting' | 'whoosh' | 'whoosh-low' | 'swish' | 'impact' | 'click' | 'underwater' | 'poolside' | 'splash' | 'countryside' | 'run-step' | 'walk-step' | 'heartbeat' | 'grains' | 'microscopic' | 'settle' | 'dive' | 'lab-signature' | 'finish-crowd' | 'laces';
+export type SoundId = 'road' | 'drivetrain' | 'chime' | 'chime-2' | 'chime-3' | 'sting' | 'whoosh' | 'whoosh-low' | 'swish' | 'impact' | 'click' | 'underwater' | 'poolside' | 'splash' | 'countryside' | 'run-step' | 'walk-step' | 'heartbeat' | 'grains' | 'microscopic' | 'settle' | 'dive' | 'lab-signature' | 'finish-crowd' | 'laces' | 'typing' | 'mug' | 'freewheel' | 'home';
 
 export type SoundCue = {
   readonly name: string;

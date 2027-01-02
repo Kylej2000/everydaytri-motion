@@ -1,5 +1,11 @@
+import {JessicaSheet} from './jessica/CharacterSheet';
+import {JessicaPlaces} from './jessica/PlacesSheet';
+import {JessicaFace} from './jessica/JessicaViews';
 import {PROMO_SHEET_FRAMES, PromoSheet, PromoVideo, promoMetadata} from './videos/promo/PromoVideo';
 import {PROMOS} from './videos/promo/promos';
+import {EPISODE_SHEET_FRAMES, JessicaSheetOf, JessicaVideo, episodeMetadata} from './videos/jessica/JessicaVideo';
+import {EPISODES} from './videos/jessica/episodes';
+import {episodeSchema} from './videos/jessica/schema';
 import {promoSchema} from './videos/promo/schema';
 import {PromoAthletes, PromoDesk, PromoFigures} from './promo/PromoViews';
 import whatIfYouDid from '../content/WhatIfYouDid.json';
@@ -198,6 +204,31 @@ export const Root: React.FC = () => (
           />
         </Fragment>
       ))}
+      {Object.entries(EPISODES).map(([id, content]) => (
+        <Fragment key={id}>
+          <Composition
+            id={id}
+            component={JessicaVideo}
+            durationInFrames={1200}
+            fps={30}
+            width={1080}
+            height={1920}
+            schema={episodeSchema.extend({id: z.string()})}
+            defaultProps={{...content, id}}
+            calculateMetadata={episodeMetadata(id)}
+          />
+          <Composition
+            id={`${id}Sheet`}
+            component={JessicaSheetOf}
+            durationInFrames={1200}
+            fps={30}
+            {...sheetSize(EPISODE_SHEET_FRAMES)}
+            schema={episodeSchema.extend({id: z.string()})}
+            defaultProps={{...content, id}}
+            calculateMetadata={episodeMetadata(id)}
+          />
+        </Fragment>
+      ))}
       <Composition
         id="WhatIfYouDid"
         component={WhatIfYouDid}
@@ -254,6 +285,15 @@ export const Root: React.FC = () => (
       <Composition id="StoryViews" component={StoryViews} width={1080} height={1920} fps={30} durationInFrames={180} />
       <Composition id="StoryGear" component={StoryGear} width={1080} height={1920} fps={30} durationInFrames={180} />
       <Composition id="ShotTest" component={ShotTest} width={1080} height={1920} fps={30} durationInFrames={3300} />
+      <Composition id="JessicaCharacter" component={JessicaSheet} width={2160} height={4100} fps={30} durationInFrames={120} />
+      <Composition id="JessicaTurns" component={JessicaSheet} defaultProps={{only: "turns" as const}} width={2160} height={1300} fps={30} durationInFrames={120} />
+      <Composition id="JessicaFaces" component={JessicaSheet} defaultProps={{only: "faces" as const}} width={2160} height={1130} fps={30} durationInFrames={120} />
+      <Composition id="JessicaClothes" component={JessicaSheet} defaultProps={{only: "clothes" as const}} width={2160} height={1050} fps={30} durationInFrames={120} />
+      <Composition id="JessicaDoing" component={JessicaSheet} defaultProps={{only: "doing" as const}} width={2160} height={1850} fps={30} durationInFrames={120} />
+      <Composition id="JessicaPlaces" component={JessicaPlaces} width={2160} height={2880} fps={30} durationInFrames={120} />
+      <Composition id="JessicaRooms" component={JessicaPlaces} defaultProps={{only: ['kitchen', 'livingRoom', 'homeOffice', 'bedroom', 'garage', 'hallway'] as const}} width={3240} height={960} fps={30} durationInFrames={120} />
+      <Composition id="JessicaOutside" component={JessicaPlaces} defaultProps={{only: ['poolside', 'countryRoad', 'parkPath', 'workplace', 'eventMorning'] as const}} width={2700} height={960} fps={30} durationInFrames={120} />
+      <Composition id="JessicaFace" component={JessicaFace} width={2160} height={1080} fps={30} durationInFrames={180} />
       <Composition id="PromoFigures" component={PromoFigures} width={1080} height={1920} fps={30} durationInFrames={180} />
       <Composition id="PromoDesk" component={PromoDesk} width={1080} height={1920} fps={30} durationInFrames={180} />
       <Composition id="PromoAthletes" component={PromoAthletes} width={1080} height={1920} fps={30} durationInFrames={180} />
