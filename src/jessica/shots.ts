@@ -77,7 +77,7 @@ const atTheTable: Make = ({seconds: d, beats: [up = 0.5]}) => {
     scene: s.scene,
     at: (t) => {
       s.her.pose(acts(t, [[0, reading], [up, hello]], 0.75), feels(t, [[0, 'happy'], [up + 0.1, ['happy', {gaze: [-0.2, 0.05], open: 0.2}]]], 2), CLOSE);
-      return {eye: {at: [glide(t, d, 2.25, 1.95), 1.36, glide(t, d, 1.3, 1.08)], to: [0.02, 1.33, glide(t, d, -0.02, 0)], fov: 38, focus: glide(t, d, 2.5, 2.2), aperture: 20}, light: s.light, finish: {...s.finish, top: 0.3}};
+      return {eye: {at: [glide(t, d, 2.25, 1.95), 1.36, glide(t, d, 1.3, 1.08)], to: [0.02, 1.33, glide(t, d, -0.02, 0)], fov: 38, focus: glide(t, d, 2.5, 2.2), aperture: 20}, light: s.light, finish: {...s.finish, top: 0.45}};
     },
   };
 };
@@ -87,13 +87,13 @@ const firstNerves: Make = ({seconds: d, beats: [gulp = 0.8]}) => {
   const s = set('kitchen', 'home');
   laptopOn(s.scene);
   s.scene.add(place(casting(makeMug()), [0.5, 0.74, 0.36], 40));
-  const fists: Hand = {at: [0.2, 1.0, 0.07], pole: [-0.3, -0.8, 0.6], fingers: [0.25, 0.85, -0.5], palm: [-0.3, 0.2, -1], curl: 0.85};
+  const fists: Hand = {at: [0.2, 1.0, 0.07], pole: [-0.3, -0.8, 0.6], fingers: [0.1, 0.8, -0.6], palm: [-0.55, 0.1, -0.8], curl: 0.6};
   const glad: Plan = {...STANCE.leanBack, lean: 1, nod: 2, shrug: 0.02, hands: [fists, fists]};
   return {
     scene: s.scene,
     at: (t) => {
       s.her.pose(acts(t, [[0, glad], [gulp + 0.1, {...glad, nod: 9, look: 9, shrug: 0.034, cock: 3}]], 0.45), feels(t, [[0, 'excited'], [gulp, ['nervous', {gaze: [0.35, -0.05], lids: 1.12}]]], 5), CLOSE);
-      return {eye: {at: [glide(t, d, 1.72, 1.6), 1.35, glide(t, d, 0.72, 0.62)], to: [0.02, 1.27, 0.01], fov: 36, focus: 1.75, aperture: 17}, light: s.light, finish: {...s.finish, top: 0.35}};
+      return {eye: {at: [glide(t, d, 1.72, 1.6), 1.35, glide(t, d, 0.72, 0.62)], to: [0.02, 1.27, 0.01], fov: 36, focus: 1.75, aperture: 17}, light: s.light, finish: {...s.finish, top: 0.48}};
     },
   };
 };
@@ -224,7 +224,7 @@ const tooMuch: Make = ({seconds: d, beats, words}) => {
   });
   const face = (Math.atan2(near[0], near[2]) * 180) / Math.PI;
   const warm = {...s.light, sunColor: '#FFC27F', sunPower: 1.02, sky: '#9C9A95', ground: '#86705F'};
-  const busy = {...s.light, sunColor: '#E9C9A8', sunPower: 0.6, sky: '#7F8C94', ground: '#67605C'};
+  const busy = {...s.light, sunColor: '#E9C9A8', sunPower: 0.6, sky: '#858A8C', ground: '#7C6357'};
   return {
     scene: s.scene,
     at: (t) => {
@@ -245,7 +245,7 @@ const tooMuch: Make = ({seconds: d, beats, words}) => {
         feels(t, [[0, 'puzzled'], [(come[1] ?? 1) - 0.1, 'overwhelmed'], [clear - 0.3, 'unsure'], [clear + 0.25, ['content', {browIn: 0.35, browOut: 0.3, lids: 1.1}]]], 5),
         CLOSE,
       );
-      return {eye: {at: [glide(t, d, eye0[0], 2.02), glide(t, d, eye0[1], 1.34), glide(t, d, eye0[2], 0.52)], to: to0, fov: 37, focus: 2.1, aperture: 13}, light, finish: {...s.finish, top: 0.42, vignette: lerp(0.36, 0.22, calm), halo: lerp(0.15, 0.4, calm)}};
+      return {eye: {at: [glide(t, d, eye0[0], 2.02), glide(t, d, eye0[1], 1.34), glide(t, d, eye0[2], 0.52)], to: to0, fov: 37, focus: 2.1, aperture: 13}, light, finish: {...s.finish, top: 0.52, vignette: lerp(0.36, 0.22, calm), halo: lerp(0.15, 0.4, calm)}};
     },
   };
 };
@@ -254,7 +254,7 @@ const blendInk = (a: string, b: string, k: number) => `#${[1, 3, 5].map((i) => M
 
 /** The real website, or the real dashboard, on her laptop. The camera goes from the room into the screen. */
 const onHerLaptop: Make = ({seconds, picture}) =>
-  overShoulder({seconds, quick: 1.5, fov: 43, lift: 0.07, from: [[-0.42, 1.4, 0.56], [0.72, 1.06, -0.02]], to: [[0.1, 1.13, 0.17], [0.72, 1.03, 0]], look: {...STANCE.atLaptop, lean: 6}, show: (l) => l.show(screenshot(picture ?? ''), {glare: 0.5})});
+  overShoulder({seconds, quick: 1.5, fov: 46, lift: 0.07, from: [[-0.42, 1.4, 0.56], [0.72, 1.06, -0.02]], to: [[0.1, 1.13, 0.17], [0.72, 1.03, 0]], look: {...STANCE.atLaptop, lean: 6}, show: (l) => l.show(screenshot(picture ?? ''), {glare: 0.5})});
 
 /** Sitting back with a warm mug, now that she knows what to do */
 const atEase: Make = ({seconds: d}) => {
@@ -272,7 +272,7 @@ const atEase: Make = ({seconds: d}) => {
       const middle = mix(along(a.wrist, [a.fingers, 0.085], [a.palm, 0.035]), along(b.wrist, [b.fingers, 0.085], [b.palm, 0.035]), 0.5);
       place(mug, [middle[0], middle[1] - 0.05, middle[2]], 90);
       s.her.pose(p, feels(t, [[0, 'relieved'], [0.5, 'happy']], 4), CLOSE);
-      return {eye: {at: [glide(t, d, 2.1, 2.25), 1.34, glide(t, d, 0.75, 0.95)], to: [0.02, 1.3, 0], fov: 38, focus: 2.25, aperture: 20}, light: {...s.light, sunColor: '#FFC588', sunPower: 0.95, sky: '#9A9A98'}, finish: {...s.finish, top: 0.3, halo: 0.42}};
+      return {eye: {at: [glide(t, d, 2.1, 2.25), 1.34, glide(t, d, 0.75, 0.95)], to: [0.02, 1.3, 0], fov: 38, focus: 2.25, aperture: 20}, light: {...s.light, sunColor: '#FFC588', sunPower: 0.95, sky: '#9A9A98'}, finish: {...s.finish, top: 0.5, halo: 0.42}};
     },
   };
 };
@@ -374,7 +374,7 @@ const shoesByTheDoor: Make = ({seconds: d}) => {
     scene: s.scene,
     at: (t) => {
       s.her.pose(acts(t, [[0, look], [0.55, {...look, cock: 11, tip: 4}]], 0.6), feels(t, [[0, 'unsure'], [0.5, 'puzzled']], 2), MEDIUM);
-      return {eye: {at: [glide(t, d, 2.95, 2.85), 0.34, glide(t, d, 0.55, 0.45)], to: [0.4, glide(t, d, 0.84, 0.85), 0], fov: 62, focus: 1.9, aperture: 10, lift: -0.07}, light: s.light, finish: {...s.finish, top: 0.3}};
+      return {eye: {at: [glide(t, d, 2.95, 2.85), 0.34, glide(t, d, 0.55, 0.45)], to: [0.4, glide(t, d, 0.84, 0.85), 0], fov: 62, focus: 1.9, aperture: 10, lift: -0.095}, light: s.light, finish: {...s.finish, top: 0.45}};
     },
   };
 };

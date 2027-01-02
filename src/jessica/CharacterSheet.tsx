@@ -102,7 +102,7 @@ const Row: React.FC<{readonly heading: string; readonly of: readonly View[]; rea
         {of.map((v) => (
           <div key={v.name} style={{position: 'relative', width, height, overflow: 'hidden'}}>
             <Picture name={`sheet ${heading} ${v.name}`} make={v.make} from={0} width={width} height={height} />
-            <div style={{position: 'absolute', bottom: 8, left: 0, right: 0, textAlign: 'center', ...text.body, fontWeight: 600, fontSize: 25, color: '#37474F'}}>{v.name}</div>
+            <div style={{position: 'absolute', bottom: 8, left: 0, right: 0, textAlign: 'center', textShadow: '0 0 6px #EFE3CF, 0 0 6px #EFE3CF, 0 0 10px #EFE3CF, 0 0 10px #EFE3CF', ...text.body, fontWeight: 600, fontSize: 25, color: '#37474F'}}>{v.name}</div>
           </div>
         ))}
       </div>
