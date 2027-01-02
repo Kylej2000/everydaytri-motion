@@ -6,8 +6,9 @@ on:
       carousel:
         description: Which carousel
         type: choice
-        default: ThankYou
+        default: ThankYouLaunch
         options:
+          - ThankYouLaunch
           - ThankYou
           - PlansLaunch
   # Every change to a carousel makes the newest one again. Videos are left alone.
@@ -28,7 +29,7 @@ concurrency:
 
 env:
   # The carousel made automatically after a push
-  CAROUSEL: ${{ inputs.carousel || 'ThankYou' }}
+  CAROUSEL: ${{ inputs.carousel || 'ThankYouLaunch' }}
 
 jobs:
   make:

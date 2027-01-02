@@ -54,6 +54,6 @@ Edit `carousels/<Name>.json` on the GitHub website and commit. Words after a `*`
 | No TrainingPeaks required | FAQ: "Do I need TrainingPeaks to use the paid plans? No." |
 | Plans launch on 4 January 2027 | The owner. The site said only "January 2027" |
 
-"Tomorrow" is true only on 3 January 2027, here and in ThankYou.
+"Tomorrow" is true only on 3 January 2027, here, in ThankYou and in ThankYouLaunch.
 
-ThankYou repeats these claims in softer words. "Beginner-friendly training support" and "More helpful content every week" are the owner's own promises.
+ThankYou repeats these claims in softer words. ThankYouLaunch is ThankYou with the dashboard and one-off purchase slides of PlansLaunch. "Beginner-friendly training support" and "More helpful content every week" are the owner's own promises.
